@@ -9,6 +9,7 @@ const STORAGE_KEYS = {
   RECIPES: 'chunk_kitchen_recipes_v1',
   LOGS: 'chunk_kitchen_logs_v1',
   SETTINGS: 'chunk_kitchen_settings_v1',
+  DIARIES: 'chunk_kitchen_diaries_v1',
 };
 
 const DEFAULT_RECIPES = [
@@ -425,6 +426,21 @@ function saveSettings(settings) {
   localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
 }
 
+function loadDiaries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.DIARIES);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveDiaries(diaries) {
+  localStorage.setItem(STORAGE_KEYS.DIARIES, JSON.stringify(diaries));
+}
+
 // IndexedDB for user-uploaded real human audio clips (no 5MB localStorage limit!)
 const AUDIO_DB_NAME = 'ChunkKitchenAudioDB';
 const AUDIO_STORE = 'clips';
@@ -501,7 +517,7 @@ async function listCustomAudioIds() {
 }
 
 // ===== audio.js =====
-// Audio Engine: Edge Natural US Voices + Custom Human Audio + Kitchen SFX + Mic Waveform & Speech Recognition
+// Audio Engine: Edge Natural / Native Mobile US Voices + Optional Custom Human Audio + Kitchen SFX + Mic Waveform
 
 const PREFERRED_US_VOICES = [
   'Jenny Online (Natural)',
@@ -526,8 +542,19 @@ const PREFERRED_US_VOICES = [
 ];
 
 let cachedVoices = [];
-let activeAudioEl = null;
+let sharedAudioEl = null;
+let activeBlobUrl = null;
+let activeUtterance = null;
 let sfxCtx = null;
+
+function getSharedAudio() {
+  if (!sharedAudioEl) {
+    sharedAudioEl = new Audio();
+    sharedAudioEl.preload = 'auto';
+    sharedAudioEl.setAttribute('playsinline', '');
+  }
+  return sharedAudioEl;
+}
 
 function getSfxContext() {
   if (!sfxCtx) {
@@ -588,50 +615,93 @@ function pickVoice(voiceName = 'auto', { randomizeFriend = false } = {}) {
 }
 
 function stopPlayback() {
-  if ('speechSynthesis' in window) {
+  if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
     window.speechSynthesis.cancel();
   }
-  if (activeAudioEl) {
-    activeAudioEl.pause();
-    activeAudioEl.currentTime = 0;
-    activeAudioEl = null;
+  activeUtterance = null;
+  if (sharedAudioEl) {
+    sharedAudioEl.onended = null;
+    sharedAudioEl.onerror = null;
+    sharedAudioEl.pause();
+    try {
+      sharedAudioEl.currentTime = 0;
+    } catch {
+      // ignore if media not loaded yet
+    }
+  }
+  if (activeBlobUrl) {
+    URL.revokeObjectURL(activeBlobUrl);
+    activeBlobUrl = null;
   }
 }
 
-/**
- * Speak an English phrase. If recipeId has custom human audio in IndexedDB, plays that first!
- * Returns { isCustomAudio: boolean, voiceLabel: string }
- */
-async function playPhrase(text, { recipeId = null, voiceName = 'auto', rate = 0.96, randomizeFriend = false, forceTts = false } = {}) {
-  stopPlayback();
+function playAudioUrlSync(url, { rate = 0.96, isCustomAudio = false, voiceLabel = '内置美式原声', onFail = null } = {}) {
+  return new Promise((resolve) => {
+    const audio = getSharedAudio();
+    let settled = false;
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      audio.onended = null;
+      audio.onerror = null;
+      resolve(result);
+    };
 
-  if (recipeId && !forceTts) {
-    const custom = await getCustomAudio(recipeId);
-    if (custom?.blob) {
-      return new Promise((resolve) => {
-        const url = URL.createObjectURL(custom.blob);
-        const audio = new Audio(url);
-        audio.playbackRate = Math.max(0.75, Math.min(1.25, rate));
-        activeAudioEl = audio;
-        const cleanup = () => {
-          URL.revokeObjectURL(url);
-          if (activeAudioEl === audio) activeAudioEl = null;
-        };
-        audio.onended = () => {
-          cleanup();
-          resolve({ isCustomAudio: true, voiceLabel: `私人真人原声 (${custom.name || '音频'})` });
-        };
-        audio.onerror = () => {
-          cleanup();
-          // Fallback to Edge Natural TTS if blob fails
-          playTts(text, { voiceName, rate, randomizeFriend }).then(resolve);
-        };
-        audio.play().catch(() => {
-          cleanup();
-          playTts(text, { voiceName, rate, randomizeFriend }).then(resolve);
-        });
+    audio.onended = () => finish({ isCustomAudio, voiceLabel });
+    audio.onerror = () => {
+      if (onFail) {
+        onFail().then(finish);
+      } else {
+        finish({ isCustomAudio, voiceLabel });
+      }
+    };
+
+    audio.src = url;
+    audio.playbackRate = Math.max(0.75, Math.min(1.25, rate));
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        if (onFail) {
+          onFail().then(finish);
+        } else {
+          finish({ isCustomAudio, voiceLabel });
+        }
       });
     }
+  });
+}
+
+/**
+ * Synchronous-start phrase playback (mobile Safari / Chrome friendly — zero await before speechSynthesis.speak!).
+ * If recipe has user-uploaded custom audio (hasCustomAudio === true), plays that first; otherwise uses browser US voices.
+ */
+function playPhrase(
+  text,
+  {
+    recipeId = null,
+    hasCustomAudio = false,
+    voiceName = 'auto',
+    rate = 0.96,
+    randomizeFriend = false,
+    forceTts = false,
+  } = {}
+) {
+  stopPlayback();
+
+  if (recipeId && hasCustomAudio && !forceTts) {
+    return getCustomAudio(recipeId).then((custom) => {
+      if (custom?.blob) {
+        const blobUrl = URL.createObjectURL(custom.blob);
+        activeBlobUrl = blobUrl;
+        return playAudioUrlSync(blobUrl, {
+          rate,
+          isCustomAudio: true,
+          voiceLabel: `私人真人原声 (${custom.name || '音频'})`,
+          onFail: () => playTts(text, { voiceName, rate, randomizeFriend }),
+        });
+      }
+      return playTts(text, { voiceName, rate, randomizeFriend });
+    });
   }
 
   return playTts(text, { voiceName, rate, randomizeFriend });
@@ -643,7 +713,9 @@ function playTts(text, { voiceName = 'auto', rate = 0.96, randomizeFriend = fals
       resolve({ isCustomAudio: false, voiceLabel: '当前浏览器不支持朗读' });
       return;
     }
+
     const utter = new SpeechSynthesisUtterance(text);
+    activeUtterance = utter; // prevent mobile Safari/Chrome GC mid-speech
     const chosen = pickVoice(voiceName, { randomizeFriend });
     if (chosen) {
       utter.voice = chosen;
@@ -660,6 +732,8 @@ function playTts(text, { voiceName = 'auto', rate = 0.96, randomizeFriend = fals
 
     utter.onend = () => resolve({ isCustomAudio: false, voiceLabel: label });
     utter.onerror = () => resolve({ isCustomAudio: false, voiceLabel: label });
+
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
     window.speechSynthesis.speak(utter);
   });
 }
@@ -1081,6 +1155,7 @@ function scheduleServerBackup() {
         updatedAt: Date.now(),
         recipes: JSON.parse(localStorage.getItem(STORAGE_KEYS.RECIPES) || '[]'),
         settings: JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}'),
+        diaries: JSON.parse(localStorage.getItem(STORAGE_KEYS.DIARIES) || '{}'),
         logs: store,
       };
       await fetch('/api/backup', {
@@ -1111,6 +1186,10 @@ async function tryHydrateFromServerBackup() {
     }
     if (!localStorage.getItem(STORAGE_KEYS.RECIPES) && Array.isArray(data.recipes) && data.recipes.length) {
       localStorage.setItem(STORAGE_KEYS.RECIPES, JSON.stringify(data.recipes));
+      hydrated = true;
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.DIARIES) && data.diaries && typeof data.diaries === 'object') {
+      localStorage.setItem(STORAGE_KEYS.DIARIES, JSON.stringify(data.diaries));
       hydrated = true;
     }
     return hydrated;
@@ -1211,6 +1290,7 @@ function getDailySummary(dateKey = getLocalDateKey()) {
     revealCount: 0,
     dictationCount: 0,
     dictationWins: 0,
+    diaryCount: 0,
     customEdits: 0,
     activeSeconds: day.activeSeconds || 0,
     maxCombo: day.maxCombo || 0,
@@ -1233,6 +1313,7 @@ function getDailySummary(dateKey = getLocalDateKey()) {
     'reveal_answer',
     'dictation_check',
     'dictation_pass',
+    'diary_write',
     'add_chunk',
     'edit_chunk',
     'upload_audio',
@@ -1287,6 +1368,9 @@ function getDailySummary(dateKey = getLocalDateKey()) {
       case 'dictation_pass':
         summary.dictationCount++;
         summary.dictationWins++;
+        break;
+      case 'diary_write':
+        summary.diaryCount++;
         break;
       case 'add_chunk':
       case 'edit_chunk':
@@ -1369,6 +1453,8 @@ function describeEvent(ev) {
       return { time, icon: '✍️', text: `顺手听写了 ${phrase}（命中 ${ev.hitRate || ''}%）` };
     case 'dictation_pass':
       return { time, icon: '🌟', text: `听写一字不差命中！${phrase}` };
+    case 'diary_write':
+      return { time, icon: '📔', text: `写了一篇今日小日记（${ev.mood || '📝'} · ${ev.chars || 0} 字）` };
     case 'add_chunk':
       return { time, icon: '➕', text: `给厨房添了新菜谱 ${phrase}` };
     case 'edit_chunk':
@@ -1387,6 +1473,7 @@ function exportAllDataJson() {
       exportedAt: new Date().toISOString(),
       recipes: JSON.parse(localStorage.getItem(STORAGE_KEYS.RECIPES) || '[]'),
       settings: JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}'),
+      diaries: JSON.parse(localStorage.getItem(STORAGE_KEYS.DIARIES) || '{}'),
       logs: store,
     },
     null,
@@ -1405,6 +1492,9 @@ function importAllDataJson(jsonText) {
   }
   if (data.settings && typeof data.settings === 'object') {
     localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(data.settings));
+  }
+  if (data.diaries && typeof data.diaries === 'object') {
+    localStorage.setItem(STORAGE_KEYS.DIARIES, JSON.stringify(data.diaries));
   }
   scheduleServerBackup();
 }
@@ -1516,6 +1606,14 @@ function computeDailyBadges(summary) {
         summary.dictationWins >= 1
           ? `顺手听写 ${summary.dictationCount} 次，全对 ${summary.dictationWins} 句！`
           : `额外挑战了 ${summary.dictationCount} 次盲听听写`,
+    });
+  }
+  if (summary.diaryCount >= 1) {
+    badges.push({
+      id: 'diary-keeper',
+      icon: '📔',
+      name: '认真生活记录家',
+      desc: `今天还抽空写了小日记`,
     });
   }
   return badges;
@@ -1680,6 +1778,14 @@ function generateDetailedPraise(summary, requestedStyle = 'random') {
     );
   }
 
+  if (summary.diaryCount >= 1) {
+    highlights.push(
+      isWarm
+        ? `今天你还安静地打开日记本，记录下了此刻的心情与想法。愿意认真记录自己成长的人，生活一定会被你越过越有光。`
+        : `不仅嘴上练得飞起，今天还顺手写了一篇日记！这精神状态和执行力，简直是把日子过成了高分美剧主角！`
+    );
+  }
+
   if (summary.dictationCount >= 1) {
     highlights.push(
       isWarm
@@ -1770,6 +1876,9 @@ const state = {
 
   reportSelectedDate: getLocalDateKey(),
   reportPraiseStyle: 'random',
+  diaries: {},
+  diarySelectedDate: getLocalDateKey(),
+  diaryMood: '😊 开心',
 };
 
 // =========================================================================
@@ -1782,6 +1891,7 @@ const el = {
   hudComboPill: document.getElementById('hudComboPill'),
   hudActionDot: document.getElementById('hudActionDot'),
   openReportBtn: document.getElementById('openReportBtn'),
+  openDiaryBtn: document.getElementById('openDiaryBtn'),
   openRecipeBtn: document.getElementById('openRecipeBtn'),
 
   voiceQualityBadge: document.getElementById('voiceQualityBadge'),
@@ -1821,6 +1931,16 @@ const el = {
 
   reportDialog: document.getElementById('reportDialog'),
   reportDialogBody: document.getElementById('reportDialogBody'),
+
+  diaryDialog: document.getElementById('diaryDialog'),
+  diaryDateInput: document.getElementById('diaryDateInput'),
+  diaryMoodBtns: [...document.querySelectorAll('#diaryDialog .mood-btn')],
+  diaryChunkChips: document.getElementById('diaryChunkChips'),
+  diaryTextarea: document.getElementById('diaryTextarea'),
+  diaryCharCount: document.getElementById('diaryCharCount'),
+  diarySaveBtn: document.getElementById('diarySaveBtn'),
+  diaryDeleteBtn: document.getElementById('diaryDeleteBtn'),
+  diaryArchiveList: document.getElementById('diaryArchiveList'),
 
   recipeDialog: document.getElementById('recipeDialog'),
   toggleAddFormBtn: document.getElementById('toggleAddFormBtn'),
@@ -2174,7 +2294,7 @@ function populateVoiceSelect(voices) {
   }
 
   const prevVal = state.settings.voiceName || 'auto';
-  el.voiceSelect.innerHTML = `<option value="auto">自动优选 Edge 自然美音</option>`;
+  el.voiceSelect.innerHTML = `<option value="auto">自动优选系统自然美音</option>`;
   voices.slice(0, 18).forEach((v) => {
     const opt = document.createElement('option');
     opt.value = v.name;
@@ -2204,8 +2324,10 @@ function syncToolbarToggles() {
 // =========================================================================
 
 async function handleListen(text, { recipeId = null, randomizeFriend = false, silentLog = false } = {}) {
+  const hasCustomAudio = Boolean(recipeId && state.customAudioIds.has(recipeId));
   const res = await playPhrase(text, {
     recipeId,
+    hasCustomAudio,
     voiceName: state.settings.voiceName,
     rate: state.settings.speechRate,
     randomizeFriend,
@@ -2992,6 +3114,12 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
       <summary>📜 查看 ${dateKey} 全部自动记录的操作明细（${summary.recentEvents.length} 条）</summary>
       <ul class="timeline-list">${timelineHtml}</ul>
     </details>
+
+    <div style="margin-top:16px; display:flex; justify-content:center;">
+      <button type="button" class="hud-btn hud-btn-diary" id="reportToDiaryBtn" style="width:100%; justify-content:center;">
+        📔 顺手去写一笔今日小日记
+      </button>
+    </div>
   `;
 
   el.reportDialogBody.querySelectorAll('.day-pill').forEach((btn) => {
@@ -3013,6 +3141,110 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
     recordAction('reroll_praise', {});
     renderReportDialog(state.reportSelectedDate, state.reportPraiseStyle);
   });
+
+  document.getElementById('reportToDiaryBtn')?.addEventListener('click', () => {
+    el.reportDialog.close();
+    openDiaryForDate(state.reportSelectedDate);
+  });
+}
+
+// =========================================================================
+// Modal 3: Cozy Daily Diary
+// =========================================================================
+
+function syncDiaryMoodButtons() {
+  el.diaryMoodBtns.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mood === state.diaryMood));
+  });
+}
+
+function updateDiaryCharCount() {
+  const len = (el.diaryTextarea.value || '').trim().length;
+  el.diaryCharCount.textContent = `${len} 字 · 保存在本设备（导出备份也会包含日记）`;
+}
+
+function renderDiaryChunkChips() {
+  const todaySummary = getDailySummary(getLocalDateKey());
+  const practiced = Object.keys(todaySummary.phraseTally || {}).slice(0, 4);
+  const fallback = ["That's such a turn-off.", "I'm having a hard time ", 'I ended up ', 'Count me in!', 'Tell me about it!'];
+  const chips = practiced.length ? practiced : fallback;
+
+  el.diaryChunkChips.innerHTML = chips
+    .map((text) => `<button type="button" class="diary-chunk-chip" data-insert="${escapeHtml(text)}">+ ${escapeHtml(text)}</button>`)
+    .join('');
+
+  el.diaryChunkChips.querySelectorAll('.diary-chunk-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const snippet = btn.dataset.insert || '';
+      const area = el.diaryTextarea;
+      const start = area.selectionStart ?? area.value.length;
+      const end = area.selectionEnd ?? area.value.length;
+      const before = area.value.slice(0, start);
+      const after = area.value.slice(end);
+      const padBefore = before && !/\s$/.test(before) ? ' ' : '';
+      const padAfter = after && !/^\s/.test(after) ? ' ' : '';
+      area.value = `${before}${padBefore}${snippet}${padAfter}${after}`;
+      const nextPos = (before + padBefore + snippet).length;
+      area.focus();
+      area.setSelectionRange(nextPos, nextPos);
+      updateDiaryCharCount();
+      playSoftPop(state.settings.sfxEnabled);
+    });
+  });
+}
+
+function renderDiaryArchive() {
+  const keys = Object.keys(state.diaries || {}).sort().reverse();
+  if (!keys.length) {
+    el.diaryArchiveList.innerHTML = `<p class="field-hint" style="margin:0;">还没有写过日记哦，今天来记下第一篇吧！</p>`;
+    return;
+  }
+
+  el.diaryArchiveList.innerHTML = keys
+    .map((dateKey) => {
+      const entry = state.diaries[dateKey];
+      return `
+        <button type="button" class="diary-archive-card${dateKey === state.diarySelectedDate ? ' active' : ''}" data-diary-date="${escapeHtml(dateKey)}">
+          <div class="diary-archive-head">
+            <span>📅 ${escapeHtml(dateKey)} · ${escapeHtml(entry.mood || '😊 开心')}</span>
+            <span>${(entry.text || '').trim().length} 字</span>
+          </div>
+          <div class="diary-archive-preview">${escapeHtml(entry.text || '')}</div>
+        </button>`;
+    })
+    .join('');
+
+  el.diaryArchiveList.querySelectorAll('.diary-archive-card').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      loadDiaryIntoEditor(btn.dataset.diaryDate);
+      playSoftPop(state.settings.sfxEnabled);
+    });
+  });
+}
+
+function loadDiaryIntoEditor(dateKey) {
+  state.diarySelectedDate = dateKey || getLocalDateKey();
+  el.diaryDateInput.value = state.diarySelectedDate;
+  const entry = state.diaries[state.diarySelectedDate];
+  if (entry) {
+    state.diaryMood = entry.mood || '😊 开心';
+    el.diaryTextarea.value = entry.text || '';
+    el.diaryDeleteBtn.hidden = false;
+  } else {
+    state.diaryMood = '😊 开心';
+    el.diaryTextarea.value = '';
+    el.diaryDeleteBtn.hidden = true;
+  }
+  syncDiaryMoodButtons();
+  updateDiaryCharCount();
+  renderDiaryArchive();
+}
+
+function openDiaryForDate(dateKey = getLocalDateKey()) {
+  state.diaries = loadDiaries();
+  renderDiaryChunkChips();
+  loadDiaryIntoEditor(dateKey);
+  el.diaryDialog.showModal();
 }
 
 // =========================================================================
@@ -3276,7 +3508,7 @@ function bindEvents() {
   // Spacebar shortcut to toggle mic when not typing in form/dialog
   window.addEventListener('keydown', (e) => {
     if (e.code !== 'Space' || e.repeat) return;
-    if (el.reportDialog.open || el.recipeDialog.open) return;
+    if (el.reportDialog.open || el.recipeDialog.open || el.diaryDialog.open) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A') return;
     e.preventDefault();
@@ -3312,6 +3544,61 @@ function bindEvents() {
     recordAction('view_report', {});
     renderReportDialog(getLocalDateKey(), state.settings.praiseStyle || 'random');
     el.reportDialog.showModal();
+  });
+
+  // Diary Dialog
+  el.openDiaryBtn.addEventListener('click', () => {
+    openDiaryForDate(getLocalDateKey());
+  });
+
+  el.diaryDateInput.addEventListener('change', () => {
+    if (el.diaryDateInput.value) {
+      loadDiaryIntoEditor(el.diaryDateInput.value);
+    }
+  });
+
+  el.diaryMoodBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.diaryMood = btn.dataset.mood;
+      syncDiaryMoodButtons();
+      playSoftPop(state.settings.sfxEnabled);
+    });
+  });
+
+  el.diaryTextarea.addEventListener('input', updateDiaryCharCount);
+
+  el.diarySaveBtn.addEventListener('click', () => {
+    const text = (el.diaryTextarea.value || '').trim();
+    const dateKey = el.diaryDateInput.value || getLocalDateKey();
+    if (!text) {
+      showToast('先随便写两句心情或英文再保存吧~');
+      el.diaryTextarea.focus();
+      return;
+    }
+    state.diaries[dateKey] = {
+      text,
+      mood: state.diaryMood,
+      updatedAt: Date.now(),
+    };
+    saveDiaries(state.diaries);
+    recordAction('diary_write', { mood: state.diaryMood, chars: text.length });
+    scheduleServerBackup();
+    updateHud();
+    el.diaryDeleteBtn.hidden = false;
+    renderDiaryArchive();
+    playKitchenBell(1, state.settings.sfxEnabled);
+    showToast(`📔 ${dateKey} 的日记已保存！`, { celebrate: true });
+  });
+
+  el.diaryDeleteBtn.addEventListener('click', () => {
+    const dateKey = state.diarySelectedDate;
+    if (!state.diaries[dateKey]) return;
+    if (!window.confirm(`确定删除 ${dateKey} 这篇日记吗？`)) return;
+    delete state.diaries[dateKey];
+    saveDiaries(state.diaries);
+    scheduleServerBackup();
+    loadDiaryIntoEditor(dateKey);
+    showToast('已删除该篇日记');
   });
 
   // Recipe Manager Dialog
@@ -3497,6 +3784,7 @@ async function boot() {
   await tryHydrateFromServerBackup();
   state.recipes = loadRecipes();
   state.settings = loadSettings();
+  state.diaries = loadDiaries();
   state.customAudioIds = await listCustomAudioIds();
 
   initVoices(populateVoiceSelect);

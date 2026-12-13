@@ -35,8 +35,12 @@
           </div>
           <button type="button" class="hud-btn hud-btn-praise" id="openReportBtn">
             <span aria-hidden="true">🏆</span>
-            <span>今日战报 &amp; 领夸夸</span>
+            <span>领夸夸</span>
             <span class="praise-dot" id="hudActionDot">0</span>
+          </button>
+          <button type="button" class="hud-btn hud-btn-diary" id="openDiaryBtn">
+            <span aria-hidden="true">📔</span>
+            <span>写日记</span>
           </button>
           <button type="button" class="hud-btn" id="openRecipeBtn">
             <span aria-hidden="true">📖</span>
@@ -199,7 +203,7 @@
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
     <!-- Modal 1: Daily Activity Report & Praise Machine -->
-    <dialog id="reportDialog" closedby="any" aria-labelledby="reportDialogTitle">
+    <dialog id="reportDialog" class="dialog-spacious" closedby="any" aria-labelledby="reportDialogTitle">
       <div class="dialog-head">
         <h1 id="reportDialogTitle">🏆 今日厨房战报 &amp; 专属夸夸</h1>
         <form method="dialog">
@@ -207,6 +211,57 @@
         </form>
       </div>
       <div class="dialog-body" id="reportDialogBody"></div>
+    </dialog>
+
+    <!-- Modal 3: Cozy Daily Diary -->
+    <dialog id="diaryDialog" class="dialog-spacious" closedby="any" aria-labelledby="diaryDialogTitle">
+      <div class="dialog-head">
+        <h1 id="diaryDialogTitle">📔 每日小日记 · 随手记心情/造句</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭日记弹窗">✕</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <div class="diary-meta-row">
+          <label class="diary-date-label">
+            <span>📅 日期</span>
+            <input type="date" id="diaryDateInput" class="diary-date-input" />
+          </label>
+          <div class="mood-strip" role="radiogroup" aria-label="今日心情">
+            <button type="button" class="mood-btn" data-mood="😊 开心" aria-pressed="true">😊 开心</button>
+            <button type="button" class="mood-btn" data-mood="🔥 干劲满" aria-pressed="false">🔥 干劲满</button>
+            <button type="button" class="mood-btn" data-mood="😌 平静" aria-pressed="false">😌 平静</button>
+            <button type="button" class="mood-btn" data-mood="😴 有点累" aria-pressed="false">😴 有点累</button>
+            <button type="button" class="mood-btn" data-mood="🤯 想吐槽" aria-pressed="false">🤯 想吐槽</button>
+          </div>
+        </div>
+
+        <div class="diary-inspire-box">
+          <div class="diary-inspire-label">✨ 灵感加料（可选 · 点一下直接塞进日记，中英混写超好玩）：</div>
+          <div class="diary-chips-row" id="diaryChunkChips"></div>
+        </div>
+
+        <label for="diaryTextarea" class="visually-hidden">今日日记内容</label>
+        <textarea
+          id="diaryTextarea"
+          class="diary-textarea"
+          rows="7"
+          placeholder="今天发生了什么有意思的事？或者随手用刚学的英文语块吐槽两句~（纯中文、纯英文、中英夹杂都可以！）"
+        ></textarea>
+
+        <div class="diary-action-bar">
+          <span class="field-hint" id="diaryCharCount">0 字 · 保存在本设备</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="secondary-btn" id="diaryDeleteBtn" hidden>🗑️ 删除这篇</button>
+            <button type="button" class="hud-btn hud-btn-praise" id="diarySaveBtn">💾 保存日记</button>
+          </div>
+        </div>
+
+        <div class="diary-archive-section">
+          <h2 class="diary-archive-title">📚 往期日记本（点任意一篇查看或修改）</h2>
+          <div class="diary-archive-list" id="diaryArchiveList"></div>
+        </div>
+      </div>
     </dialog>
 
     <!-- Modal 2: Private Recipe Manager + Real Human Audio Upload -->
