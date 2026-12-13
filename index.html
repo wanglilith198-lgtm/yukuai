@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff6b35" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="口语厨房" />
+    <title>口语预制菜厨房 · Chunk Kitchen</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="kitchen-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🍳</div>
+          <div>
+            <p class="brand-title">口语预制菜厨房</p>
+            <p class="brand-sub">不切土豆切大葱 · 美国日常高频语块开口训练</p>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-pill" title="今日已出餐道数">
+            <span aria-hidden="true">🍽️</span>
+            <span>今日出餐 <strong id="hudDishes">0</strong></span>
+          </div>
+          <div class="hud-pill" id="hudComboPill" title="当前连击数">
+            <span aria-hidden="true">🔥</span>
+            <span>连击 <strong id="hudCombo">x0</strong></span>
+          </div>
+          <button type="button" class="hud-btn hud-btn-praise" id="openReportBtn">
+            <span aria-hidden="true">🏆</span>
+            <span>今日战报 &amp; 领夸夸</span>
+            <span class="praise-dot" id="hudActionDot">0</span>
+          </button>
+          <button type="button" class="hud-btn" id="openRecipeBtn">
+            <span aria-hidden="true">📖</span>
+            <span>私房菜谱</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- Voice & Speed Strip -->
+      <section class="voice-strip" aria-label="语音与音效设置">
+        <div class="voice-strip-left">
+          <span class="voice-badge" id="voiceQualityBadge">🎙️ 正在匹配 Edge 自然美音…</span>
+          <label for="voiceSelect" class="visually-hidden">选择朗读声音</label>
+          <select id="voiceSelect" class="voice-select" aria-label="选择美式朗读声音">
+            <option value="auto">自动优选 Edge 自然美音</option>
+          </select>
+        </div>
+        <div class="voice-strip-right">
+          <button type="button" class="mini-toggle" id="speedToggleBtn" aria-pressed="false">
+            🐢 语速：常速 0.96x
+          </button>
+          <button type="button" class="mini-toggle" id="sfxToggleBtn" aria-pressed="true">
+            🔔 出餐音效：开
+          </button>
+        </div>
+      </section>
+
+      <!-- Three Chunk Windows -->
+      <div class="window-tabs" role="tablist" aria-label="三大语块训练窗口">
+        <button
+          type="button"
+          class="window-tab"
+          role="tab"
+          data-mode="blindspot"
+          aria-selected="true"
+        >
+          <span class="tab-top">
+            <span>💣 排雷窗口 · 表达盲区</span>
+            <span class="tab-count" id="tabCountBlindspot">6道</span>
+          </span>
+          <span class="tab-desc">初中词说出地道情绪，打破中式硬翻</span>
+        </button>
+
+        <button
+          type="button"
+          class="window-tab"
+          role="tab"
+          data-mode="template"
+          aria-selected="false"
+        >
+          <span class="tab-top">
+            <span>🥘 加料流水线 · 万能模板</span>
+            <span class="tab-count" id="tabCountTemplate">5套</span>
+          </span>
+          <span class="tab-desc">焊死万能底料，换个配料连出十句</span>
+        </button>
+
+        <button
+          type="button"
+          class="window-tab"
+          role="tab"
+          data-mode="reflex"
+          aria-selected="false"
+        >
+          <span class="tab-top">
+            <span>⚡ 3秒快反 · 条件反射</span>
+            <span class="tab-count" id="tabCountReflex">7组</span>
+          </span>
+          <span class="tab-desc">老外抛梗立刻接话，不经大脑脱口而出</span>
+        </button>
+      </div>
+
+      <!-- Main Interactive Kitchen Stage -->
+      <section class="stage-card" id="stageCard" data-mode="blindspot" aria-live="polite">
+        <div class="stage-meta">
+          <div class="stage-pill-row" id="stagePillRow"></div>
+          <span class="stage-progress-text" id="stageProgressText">第 1 / 6 道</span>
+        </div>
+
+        <!-- Dynamic Stage Content (rendered by app.js per mode) -->
+        <div id="stageDynamicArea"></div>
+
+        <!-- Optional Dictation Pad (Available on all 3 windows, completely non-mandatory) -->
+        <div class="dictation-box" aria-label="选填顺手听写区">
+          <div class="dictation-header">
+            <div class="dictation-title-group">
+              <span class="dictation-title">✍️ 顺手听写小本子</span>
+              <span class="dictation-opt-tag">选填 · 想写就写，不强制</span>
+            </div>
+            <button type="button" class="mini-toggle" id="dictationReplayBtn">
+              🔊 再听一遍当前句
+            </button>
+          </div>
+          <div class="dictation-row">
+            <label for="dictationInput" class="visually-hidden">听写英文句子</label>
+            <input
+              type="text"
+              id="dictationInput"
+              class="dictation-input"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="边盲听边敲下听到的英文… 按回车核对（不写也可以直接下面开口出餐）"
+            />
+            <button type="button" class="action-chip-btn primary-listen" id="dictationCheckBtn">
+              🔎 核对拼写
+            </button>
+            <button type="button" class="action-chip-btn" id="dictationClearBtn">
+              🧹 清空
+            </button>
+          </div>
+          <div id="dictationResult" class="dictation-result" hidden></div>
+        </div>
+
+        <!-- Unified Speaking Console -->
+        <div class="speak-console">
+          <div class="speak-main-row">
+            <button type="button" class="mic-btn" id="micBtn">
+              <span aria-hidden="true" id="micBtnIcon">🎙️</span>
+              <span id="micBtnLabel">点击开口说（说完再点结束）</span>
+            </button>
+
+            <button type="button" class="manual-pass-btn" id="manualPassBtn">
+              <span aria-hidden="true">✅</span>
+              <span>我刚大声说完了 · 出餐！</span>
+            </button>
+
+            <button type="button" class="secondary-btn" id="playbackSelfBtn" hidden>
+              <span aria-hidden="true">🔁</span>
+              <span>回放我的声音</span>
+            </button>
+          </div>
+
+          <div class="wave-and-caption">
+            <div class="wave-bars" id="waveBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="speak-feedback neutral" id="speakFeedback">
+              先听一遍地道美音，或者直接点橙色大按钮开口说！（也可以按住键盘空格键直接说）
+            </div>
+          </div>
+
+          <div class="stage-nav-row">
+            <span class="nav-hint">💡 提示：你的每次点听、开口、回放和出餐，后台都会自动记下来放进今日夸夸里！</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="secondary-btn" id="prevCardBtn">⬅️ 上一道</button>
+              <button type="button" class="secondary-btn" id="randomCardBtn">🎲 随机抽一道</button>
+              <button type="button" class="secondary-btn" id="nextCardBtn">下一道 ➡️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Toast & Confetti Layers -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <!-- Modal 1: Daily Activity Report & Praise Machine -->
+    <dialog id="reportDialog" closedby="any" aria-labelledby="reportDialogTitle">
+      <div class="dialog-head">
+        <h1 id="reportDialogTitle">🏆 今日厨房战报 &amp; 专属夸夸</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭战报弹窗">✕</button>
+        </form>
+      </div>
+      <div class="dialog-body" id="reportDialogBody"></div>
+    </dialog>
+
+    <!-- Modal 2: Private Recipe Manager + Real Human Audio Upload -->
+    <dialog id="recipeDialog" closedby="any" aria-labelledby="recipeDialogTitle">
+      <div class="dialog-head">
+        <h1 id="recipeDialogTitle">📖 私房菜谱管理 &amp; 真人原声</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭菜谱管理弹窗">✕</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <div class="recipe-toolbar">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="hud-btn" id="toggleAddFormBtn">➕ 添一道新菜谱</button>
+            <select id="recipeFilterSelect" class="voice-select" aria-label="按分类筛选菜谱">
+              <option value="all">全部三类菜谱</option>
+              <option value="blindspot">💣 表达盲区型</option>
+              <option value="template">🥘 万能模板型</option>
+              <option value="reflex">⚡ 条件反射型</option>
+            </select>
+          </div>
+          <span class="field-hint">支持给任意一道菜绑定你自己的真人音频（mp3 / m4a / wav）</span>
+        </div>
+
+        <!-- Add / Edit Form -->
+        <form id="recipeForm" class="recipe-form" hidden novalidate>
+          <input type="hidden" id="editRecipeId" value="" />
+          <div class="form-field">
+            <label for="recipeCategory">语块类型</label>
+            <select id="recipeCategory" required>
+              <option value="blindspot">💣 表达盲区型（中式直觉排雷）</option>
+              <option value="template">🥘 万能模板型（固定骨架 + 多个配料）</option>
+              <option value="reflex">⚡ 条件反射型（老外抛梗 + 3秒接话）</option>
+            </select>
+          </div>
+
+          <!-- Fields for Blindspot & Reflex -->
+          <div id="simpleRecipeFields">
+            <div class="form-field">
+              <label for="recipeZh" id="labelRecipeZh">接地气中文表达 / 场景意图</label>
+              <span class="field-hint" id="hintRecipeZh">比如：这也太下头了吧！</span>
+              <input
+                type="text"
+                id="recipeZh"
+                required
+                data-error="errRecipeZh"
+                placeholder="输入你想说的中文感觉"
+              />
+              <div id="errRecipeZh" class="error-msg">❌ 请先写一句你想表达的中文意思。</div>
+            </div>
+
+            <div class="form-field" style="margin-top: 10px;">
+              <label for="recipeEn" id="labelRecipeEn">地道英文语块</label>
+              <span class="field-hint">比如：That's such a turn-off.</span>
+              <input
+                type="text"
+                id="recipeEn"
+                required
+                data-error="errRecipeEn"
+                placeholder="输入对应的地道美语语块"
+              />
+              <div id="errRecipeEn" class="error-msg">❌ 请填写对应的地道英文句子。</div>
+            </div>
+
+            <div class="form-field" style="margin-top: 10px;" id="extraFieldWrap1">
+              <label for="recipeExtra1" id="labelExtra1">画面感拆解 / 老外抛梗英文句</label>
+              <input
+                type="text"
+                id="recipeExtra1"
+                placeholder="选填：帮自己秒记住的画面感，或朋友先说的一句英文"
+              />
+            </div>
+
+            <div class="form-field" style="margin-top: 10px;" id="extraFieldWrap2">
+              <label for="recipeExtra2" id="labelExtra2">延伸彩蛋 / 备选接话（用 / 分隔）</label>
+              <input
+                type="text"
+                id="recipeExtra2"
+                placeholder="选填：如 That's a real turn-on. 或 You're kidding! / Get out of here!"
+              />
+            </div>
+          </div>
+
+          <!-- Fields for Template -->
+          <div id="templateRecipeFields" hidden>
+            <div class="form-field">
+              <label for="tplFrame">万能模板骨架（用 [ ___ ] 表示配料槽）</label>
+              <span class="field-hint">比如：I'm having a hard time [ ___ ].</span>
+              <input
+                type="text"
+                id="tplFrame"
+                data-error="errTplFrame"
+                placeholder="例如：I'm so glad [ ___ ]."
+              />
+              <div id="errTplFrame" class="error-msg">❌ 请填写万能模板骨架。</div>
+            </div>
+
+            <div class="form-field" style="margin-top: 10px;">
+              <label for="tplFrameZh">模板中文含义</label>
+              <input type="text" id="tplFrameZh" placeholder="例如：我太庆幸/太开心…" />
+            </div>
+
+            <div class="form-field" style="margin-top: 10px;">
+              <label for="tplSlots">配料清单（每行一条，格式：中文 | 配料 | 完整英文句）</label>
+              <span class="field-hint">每行用竖线 | 隔开，至少填 1 行</span>
+              <textarea
+                id="tplSlots"
+                rows="4"
+                data-error="errTplSlots"
+                placeholder="我太开心你来了 | you came | I'm so glad you came.&#10;幸好我带伞了 | I brought an umbrella | I'm so glad I brought an umbrella."
+              ></textarea>
+              <div id="errTplSlots" class="error-msg">❌ 请至少填写一行配料（中文 | 配料 | 完整英文句）。</div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="recipeAudioFile">🎵 选填：绑定私人真人原声（mp3 / m4a / wav）</label>
+            <span class="field-hint">上传后这道菜将优先播放你的真人音频，没上传则自动使用 Edge 自然美音</span>
+            <input type="file" id="recipeAudioFile" accept="audio/*" />
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="secondary-btn" id="cancelFormBtn">取消</button>
+            <button type="submit" class="hud-btn hud-btn-praise">💾 保存到厨房菜单</button>
+          </div>
+        </form>
+
+        <!-- Existing Recipes List -->
+        <div class="recipe-list" id="recipeList"></div>
+
+        <!-- Backup / Export / Reset Footer -->
+        <div class="backup-footer">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="secondary-btn" id="exportDataBtn">💾 导出全部记录与菜谱 (.json)</button>
+            <label class="file-label-btn">
+              📂 导入备份
+              <input type="file" id="importDataInput" accept="application/json,.json" />
+            </label>
+          </div>
+          <button type="button" class="secondary-btn" id="resetDefaultBtn">🔄 重置初始菜单</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script defer src="./kitchen.js"></script>
+  </body>
+</html>
