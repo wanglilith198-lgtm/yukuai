@@ -3061,11 +3061,9 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
     : `<li><span>今天还没有操作记录，等你来开第一把火！</span></li>`;
 
   el.reportDialogBody.innerHTML = `
-    <div class="week-strip" aria-label="最近7天练习日历">${weekHtml}</div>
-
     <div class="rank-banner">
-      <div>${rank.emoji} ${dateKey === getLocalDateKey() ? '今日' : dateKey}厨师称号：<strong>${escapeHtml(rank.title)}</strong></div>
-      <div>🔥 连续开张 <strong>${summary.streakDays} 天</strong> · 总动作 <strong>${summary.totalActions} 次</strong></div>
+      <div>${rank.emoji} ${dateKey === getLocalDateKey() ? '今日' : dateKey}称号：<strong>${escapeHtml(rank.title)}</strong></div>
+      <div>🔥 连续 <strong>${summary.streakDays} 天</strong> · 动作 <strong>${summary.totalActions} 次</strong></div>
     </div>
 
     <div class="praise-card style-${praise.style}">
@@ -3073,7 +3071,7 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
         <div class="praise-speaker">
           <div class="praise-avatar" aria-hidden="true">${praise.avatar}</div>
           <div>
-            <div style="font-weight:900; font-size:0.96rem;">${escapeHtml(praise.speaker)}</div>
+            <div style="font-weight:900; font-size:1rem;">${escapeHtml(praise.speaker)}</div>
             <span class="praise-badge">${escapeHtml(praise.badge)}</span>
           </div>
         </div>
@@ -3106,6 +3104,9 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
         <div class="stat-label">${summary.maxCombo > 0 ? `🔥 最高连击 · ${mins}分钟` : '⏱️ 专注时长'}</div>
       </div>
     </div>
+
+    <h3 style="margin:0 0 8px; font-size:0.94rem; font-weight:900;">📅 最近 7 天打卡（点日期切回看）</h3>
+    <div class="week-strip" aria-label="最近7天练习日历">${weekHtml}</div>
 
     <h3 style="margin:0 0 10px; font-size:0.96rem; font-weight:900;">🏅 当日解锁限定勋章</h3>
     <div class="badges-grid">${badgesHtml}</div>
