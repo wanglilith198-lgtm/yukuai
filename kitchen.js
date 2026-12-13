@@ -3,7 +3,7 @@
 
 // ===== data.js =====
 // Curated starter menu: Everyday American English ("American kid / chatting with friends" level)
-// Organized by the 3 core lexical chunk categories.
+// Clean, emoji-free, scannable data organized by the 3 core lexical chunk categories.
 
 const STORAGE_KEYS = {
   RECIPES: 'chunk_kitchen_recipes_v1',
@@ -14,18 +14,18 @@ const STORAGE_KEYS = {
 
 const DEFAULT_RECIPES = [
   // =========================================================================
-  // 1. 表达盲区型 (blindspot) - Simple middle-school words, authentic feelings
+  // 1. 表达盲区型 (blindspot)
   // =========================================================================
   {
     id: 'bs-turn-off',
     category: 'blindspot',
-    zhPrompt: '这也太下头了吧！',
-    zhSub: '约会/聊天时对方干了件让你瞬间没兴致的事',
-    trap: '容易卡壳硬翻：It makes my head down / I suddenly lose interest',
+    zhPrompt: '这也太下头了吧',
+    zhSub: '对方做了让你瞬间没兴致的事',
+    trap: 'It makes my head down / I suddenly lose interest',
     en: "That's such a turn-off.",
     bonusEn: "That's a real turn-on.",
-    bonusZh: '反义彩蛋：这真的太让我心动/上头了！',
-    insight: '初中就学过 turn off（关电器开关）。下头 = 老娘的心门“啪”一下关机断电了！',
+    bonusZh: '反义：太让我心动 / 上头',
+    insight: 'turn off = 关电器开关，心门啪一下断电了',
     dialoguePrompt: 'He was super rude to the waiter on our first date.',
     dialoguePromptZh: '他第一次约会就对服务员特别没礼貌。',
     keywords: ['turn', 'off'],
@@ -34,28 +34,28 @@ const DEFAULT_RECIPES = [
   {
     id: 'bs-count-me-in',
     category: 'blindspot',
-    zhPrompt: '算我一个！带我一个！',
-    zhSub: '朋友约吃饭、看电影、拼单，你想立刻加入',
-    trap: '容易硬翻：Add me one / Calculate me inside',
+    zhPrompt: '算我一个',
+    zhSub: '朋友约饭、拼单或聚会，立刻入局',
+    trap: 'Add me one / Calculate me inside',
     en: 'Count me in!',
     bonusEn: 'Count me out.',
-    bonusZh: '反义彩蛋：算了吧，别算我（我不去了）。',
-    insight: 'count 是“数数”，in 是“在局里”。数人头的时候把我数进去 = 算我一个！',
+    bonusZh: '反义：算了，别算我',
+    insight: 'count（数数）+ in（在局里），数人头把我算上',
     dialoguePrompt: "We're grabbing tacos after work. Wanna join?",
-    dialoguePromptZh: '我们下班去吃塔可，你要来吗？',
+    dialoguePromptZh: '下班去吃塔可，你要来吗？',
     keywords: ['count', 'me', 'in'],
     tags: ['约饭', '高频'],
   },
   {
     id: 'bs-make-do',
     category: 'blindspot',
-    zhPrompt: '算了，先凑合着用吧 / 将就一下',
-    zhSub: '东西不够完美，但懒得折腾了',
-    trap: '容易硬翻：I will use it roughly / Just manage it barely',
+    zhPrompt: '先凑合着用吧',
+    zhSub: '东西不完美，懒得折腾将就一下',
+    trap: 'I will use it roughly / Just manage it barely',
     en: "I'll just make do with it.",
     bonusEn: "We'll make do.",
-    bonusZh: '极简版：咱先将就着过吧。',
-    insight: 'make + do 两个小学一年级词拼一起：“让它勉强能干活（do）就行”= 凑合将就！',
+    bonusZh: '简短版：咱先将就着',
+    insight: 'make + do，让它勉强能干活就行',
     dialoguePrompt: "Sorry, we're out of milk for your coffee.",
     dialoguePromptZh: '不好意思，咖啡牛奶用完了。',
     keywords: ['make', 'do'],
@@ -64,43 +64,43 @@ const DEFAULT_RECIPES = [
   {
     id: 'bs-give-me-a-break',
     category: 'blindspot',
-    zhPrompt: '得了吧你！/ 饶了我吧！',
-    zhSub: '朋友吹牛、找借口，或者遇到离谱破事想翻白眼',
-    trap: '容易硬翻：Don\'t fool me / Please forgive me',
+    zhPrompt: '得了吧 / 饶了我吧',
+    zhSub: '朋友吹牛找借口，或者遇到离谱事',
+    trap: "Don't fool me / Please forgive me",
     en: 'Give me a break!',
     bonusEn: 'Cut me some slack.',
-    bonusZh: '延伸表达：放我一马吧 / 别对我这么严苛。',
-    insight: 'break 就是“课间休息”。“求你给我歇口气吧”——白眼一翻，自带美式吐槽魂！',
+    bonusZh: '延伸：放我一马 / 别太苛刻',
+    insight: 'break = 课间休息，求你给我喘口气',
     dialoguePrompt: "I swear I'm starting my diet tomorrow for real!",
-    dialoguePromptZh: '我发誓我明天真的开始减肥！',
+    dialoguePromptZh: '我发誓明天真的开始减肥。',
     keywords: ['give', 'me', 'break'],
     tags: ['吐槽', '损友'],
   },
   {
     id: 'bs-keep-to-yourself',
     category: 'blindspot',
-    zhPrompt: '你可别往外说啊 / 憋在自己肚子里',
-    zhSub: '跟朋友分享小秘密，或者让爱吐槽的人闭嘴',
-    trap: '容易硬翻：Don\'t tell other people about this thing',
+    zhPrompt: '别往外说 / 烂在肚子里',
+    zhSub: '分享秘密或提醒别人管住嘴',
+    trap: "Don't tell other people about this thing",
     en: 'Keep it to yourself.',
     bonusEn: "Don't let it slip.",
-    bonusZh: '延伸表达：千万别说漏嘴了。',
-    insight: 'keep（留着）+ to yourself（只给自己）——留着自己消化，别往外倒！',
+    bonusZh: '延伸：别说漏嘴了',
+    insight: 'keep（留着）+ to yourself（只给自己）',
     dialoguePrompt: "I'm gonna tell you a huge secret, okay?",
-    dialoguePromptZh: '我要跟你说个惊天大秘密，行不？',
+    dialoguePromptZh: '跟你说个大秘密，行不？',
     keywords: ['keep', 'yourself'],
     tags: ['八卦', '保密'],
   },
   {
     id: 'bs-down-for-whatever',
     category: 'blindspot',
-    zhPrompt: '我都行，随便吃啥玩啥都可以！',
-    zhSub: '朋友问“今晚吃啥/去哪”，你想表达“我特随和，你定就行”',
-    trap: '容易硬翻：I am casual / Anything is okay for me',
+    zhPrompt: '我都行，随便',
+    zhSub: '被问吃啥玩啥，表达随和配合',
+    trap: 'I am casual / Anything is okay for me',
     en: "I'm down for whatever.",
     bonusEn: "I'm totally down!",
-    bonusZh: '高频变体：我超愿意！冲！',
-    insight: '美式口语里 I\'m down 不是“我emo了”，而是“我人已经入局上车了”！加上 whatever 就是“啥都行”。',
+    bonusZh: '变体：我超愿意 / 冲',
+    insight: "美式口语 I'm down = 我入局上车了",
     dialoguePrompt: 'Pizza, ramen, or burgers tonight?',
     dialoguePromptZh: '今晚吃披萨、拉面还是汉堡？',
     keywords: ['down', 'whatever'],
@@ -108,36 +108,36 @@ const DEFAULT_RECIPES = [
   },
 
   // =========================================================================
-  // 2. 万能模板型 (template) - 1 frame, swap toppings for 10x output
+  // 2. 万能模板型 (template)
   // =========================================================================
   {
     id: 'tp-hard-time',
     category: 'template',
     frame: "I'm having a hard time [ ___ ].",
-    frameZh: '我最近很难搞定… / 一直…不了',
-    grammarTip: '万能底料：方框里直接填 动词-ing（比如 sleeping / focusing），不用抠任何语法！',
-    tags: ['情绪', '视频同款'],
+    frameZh: '很难搞定… / 一直…不了',
+    grammarTip: '槽位直接填 动词-ing',
+    tags: ['情绪', '高频'],
     slots: [
       {
-        zh: '我最近老睡不着觉',
+        zh: '最近老睡不着觉',
         topping: 'falling asleep',
         en: "I'm having a hard time falling asleep.",
         keywords: ['hard', 'time', 'falling', 'asleep'],
       },
       {
-        zh: '我有点融不进新圈子',
+        zh: '有点融不进新圈子',
         topping: 'fitting in',
         en: "I'm having a hard time fitting in.",
         keywords: ['hard', 'time', 'fitting', 'in'],
       },
       {
-        zh: '我老是集中不了注意力',
+        zh: '老是集中不了注意力',
         topping: 'focusing',
         en: "I'm having a hard time focusing.",
         keywords: ['hard', 'time', 'focusing'],
       },
       {
-        zh: '我还是有点放不下 / 走不出来',
+        zh: '还是有点放不下',
         topping: 'moving on',
         en: "I'm having a hard time moving on.",
         keywords: ['hard', 'time', 'moving', 'on'],
@@ -148,30 +148,30 @@ const DEFAULT_RECIPES = [
     id: 'tp-not-into',
     category: 'template',
     frame: "I'm not really into [ ___ ].",
-    frameZh: '我对…不太感冒 / 没啥兴趣',
-    grammarTip: '万能底料：比生硬地说 I don\'t like 礼貌地道一万倍！后面加名词或 动词-ing 都行。',
+    frameZh: '对…不太感冒 / 没兴趣',
+    grammarTip: '比 I don\'t like 更委婉自然，接名词或 -ing',
     tags: ['喜好', '拒绝'],
     slots: [
       {
-        zh: '我对吃辣不太感冒',
+        zh: '对吃辣不太感冒',
         topping: 'spicy food',
         en: "I'm not really into spicy food.",
         keywords: ['not', 'into', 'spicy'],
       },
       {
-        zh: '我不太爱看恐怖片',
+        zh: '不太爱看恐怖片',
         topping: 'horror movies',
         en: "I'm not really into horror movies.",
         keywords: ['not', 'into', 'horror'],
       },
       {
-        zh: '我不太热衷逛街',
+        zh: '不太热衷逛街',
         topping: 'shopping',
         en: "I'm not really into shopping.",
         keywords: ['not', 'into', 'shopping'],
       },
       {
-        zh: '我对早起真的无感',
+        zh: '对早起无感',
         topping: 'waking up early',
         en: "I'm not really into waking up early.",
         keywords: ['not', 'into', 'waking'],
@@ -182,30 +182,30 @@ const DEFAULT_RECIPES = [
     id: 'tp-ended-up',
     category: 'template',
     frame: 'I ended up [ ___ ].',
-    frameZh: '结果最后我居然…',
-    grammarTip: '万能底料：跟朋友聊“本来打算干嘛，结果阴差阳错干了啥”的讲故事神句！',
+    frameZh: '结果最后居然…',
+    grammarTip: '原本计划 A，结果阴差阳错干了 B，接 -ing',
     tags: ['唠嗑', '日常'],
     slots: [
       {
-        zh: '结果我最后在家躺了一整天',
+        zh: '结果在家躺了一整天',
         topping: 'staying home all day',
         en: 'I ended up staying home all day.',
         keywords: ['ended', 'up', 'staying', 'home'],
       },
       {
-        zh: '结果我最后还是点了外卖',
+        zh: '结果还是点了外卖',
         topping: 'ordering takeout',
         en: 'I ended up ordering takeout.',
         keywords: ['ended', 'up', 'ordering', 'takeout'],
       },
       {
-        zh: '结果我最后睡过头了',
+        zh: '结果睡过头了',
         topping: 'oversleeping',
         en: 'I ended up oversleeping.',
         keywords: ['ended', 'up', 'oversleeping'],
       },
       {
-        zh: '结果我还是把它买下来了',
+        zh: '结果还是买下来了',
         topping: 'buying it anyway',
         en: 'I ended up buying it anyway.',
         keywords: ['ended', 'up', 'buying'],
@@ -216,30 +216,30 @@ const DEFAULT_RECIPES = [
     id: 'tp-takes-forever',
     category: 'template',
     frame: 'It takes forever to [ ___ ].',
-    frameZh: '干这事太费劲了 / 等得花儿都谢了',
-    grammarTip: '万能底料：后面直接跟动词原形，吐槽排队慢、加载慢、起床难超级有画面感！',
+    frameZh: '干这事太费劲 / 等太久',
+    grammarTip: '接动词原形，夸张吐槽慢或费劲',
     tags: ['吐槽', '高频'],
     slots: [
       {
-        zh: '等公交简直等到天荒地老',
+        zh: '等公交等到天荒地老',
         topping: 'wait for the bus',
         en: 'It takes forever to wait for the bus.',
         keywords: ['takes', 'forever', 'wait', 'bus'],
       },
       {
-        zh: '我早上爬起床太费劲了',
+        zh: '早上爬起床太费劲',
         topping: 'get out of bed',
         en: 'It takes forever to get out of bed.',
         keywords: ['takes', 'forever', 'get', 'bed'],
       },
       {
-        zh: '这视频加载半天都出不来',
+        zh: '视频加载半天出不来',
         topping: 'load this video',
         en: 'It takes forever to load this video.',
         keywords: ['takes', 'forever', 'load', 'video'],
       },
       {
-        zh: '找个停车位能找一年',
+        zh: '找停车位能找一年',
         topping: 'find a parking spot',
         en: 'It takes forever to find a parking spot.',
         keywords: ['takes', 'forever', 'find', 'parking'],
@@ -250,30 +250,30 @@ const DEFAULT_RECIPES = [
     id: 'tp-let-me-know',
     category: 'template',
     frame: 'Let me know if [ ___ ].',
-    frameZh: '如果…记得跟我说一声',
-    grammarTip: '万能底料：日常关心、约局收尾万能句，直接接一个简单小句子就能出餐！',
+    frameZh: '如果…记得告诉我一声',
+    grammarTip: '接简单小句子，日常关心和约局常用',
     tags: ['社交', '暖心'],
     slots: [
       {
-        zh: '你饿了就跟我说一声',
+        zh: '饿了就跟我说一声',
         topping: "you're hungry",
         en: "Let me know if you're hungry.",
         keywords: ['let', 'know', 'hungry'],
       },
       {
-        zh: '你需要搭把手就叫我',
+        zh: '需要帮忙就叫我',
         topping: 'you need a hand',
         en: 'Let me know if you need a hand.',
         keywords: ['let', 'know', 'hand'],
       },
       {
-        zh: '你到家了报个平安',
+        zh: '到家了报个平安',
         topping: 'you get home safe',
         en: 'Let me know if you get home safe.',
         keywords: ['let', 'know', 'home'],
       },
       {
-        zh: '你要是改主意了随时告诉我',
+        zh: '改主意了随时告诉我',
         topping: 'you change your mind',
         en: 'Let me know if you change your mind.',
         keywords: ['let', 'know', 'mind'],
@@ -282,68 +282,68 @@ const DEFAULT_RECIPES = [
   },
 
   // =========================================================================
-  // 3. 条件反射型 (reflex) - Instant zero-thinking conversational reactions
+  // 3. 条件反射型 (reflex)
   // =========================================================================
   {
     id: 'rf-no-way',
     category: 'reflex',
-    mood: '🤯 震惊吃瓜',
+    mood: '震惊',
     speakerName: 'Maya',
     incomingEn: 'Guess what? I just ran into my ex at the grocery store!',
-    incomingZh: '猜怎么着？我刚在超市买菜撞见我前任了！',
-    zhIntent: '脱口而出表达“不会吧！真的假的？！”',
+    incomingZh: '猜怎么着？刚在超市撞见我前任了。',
+    zhIntent: '不会吧，真的假的',
     en: 'No way! For real?',
     alts: ["You're kidding!", 'Get out of here!'],
     keywords: ['no', 'way', 'for', 'real', 'kidding', 'get', 'out'],
-    tags: ['吃瓜', '视频同款'],
+    tags: ['吃瓜', '高频'],
   },
   {
     id: 'rf-makes-sense',
     category: 'reflex',
-    mood: '💡 恍然大悟',
+    mood: '恍然大悟',
     speakerName: 'Alex',
     incomingEn: "I only got three hours of sleep, that's why I'm so zoned out today.",
-    incomingZh: '我昨晚只睡了三小时，怪不得今天整个人都在发呆。',
-    zhIntent: '接一句“哦~那这就说得通了 / 怪不得呢”',
+    incomingZh: '昨晚只睡了三小时，怪不得今天一直在发呆。',
+    zhIntent: '那这就说得通了',
     en: 'That makes sense.',
     alts: ['I see what you mean.', 'Makes total sense.'],
     keywords: ['makes', 'sense', 'see', 'mean'],
-    tags: ['接话', '视频同款'],
+    tags: ['接话', '高频'],
   },
   {
     id: 'rf-tell-me-about-it',
     category: 'reflex',
-    mood: '😩 深有同感',
+    mood: '深有同感',
     speakerName: 'Sam',
     incomingEn: 'Mondays are literally the worst. I need three coffees just to survive.',
-    incomingZh: '周一简直要命了，我得灌三杯咖啡才能续命。',
-    zhIntent: '强烈共鸣接一句“可不是嘛！谁说不是呢！”',
+    incomingZh: '周一最要命了，得灌三杯咖啡续命。',
+    zhIntent: '可不是嘛 / 谁说不是呢',
     en: 'Tell me about it!',
     alts: ['I hear you.', "You're telling me!"],
     keywords: ['tell', 'me', 'about', 'hear', 'telling'],
-    tags: ['共鸣', '视频同款'],
+    tags: ['共鸣', '高频'],
   },
   {
     id: 'rf-agree-more',
     category: 'reflex',
-    mood: '🙌 狂点头赞同',
+    mood: '完全同意',
     speakerName: 'Chloe',
     incomingEn: 'Honestly, staying in on a rainy Friday beats going out.',
     incomingZh: '说真的，下雨的周五宅在家比出门爽多了。',
-    zhIntent: '顺嘴接一句“我再同意不过了！”',
+    zhIntent: '我再同意不过了',
     en: "I couldn't agree more.",
     alts: ['Exactly my point!', '100 percent!'],
     keywords: ['agree', 'more', 'exact', 'point', 'hundred'],
-    tags: ['赞同', '视频同款'],
+    tags: ['赞同', '高频'],
   },
   {
     id: 'rf-fair-enough',
     category: 'reflex',
-    mood: '🤷 行吧有道理',
+    mood: '随和接受',
     speakerName: 'Jake',
     incomingEn: "I'm way too tired to cook, so I'm just having cereal for dinner.",
-    incomingZh: '我太累懒得做饭了，晚饭直接吃麦片算了。',
-    zhIntent: '随和接一句“行吧，也说得过去 / 倒也是”',
+    incomingZh: '太累懒得做饭，晚饭直接吃麦片了。',
+    zhIntent: '行吧，也有道理',
     en: 'Fair enough.',
     alts: ['That works.', 'I get that.'],
     keywords: ['fair', 'enough', 'works', 'get'],
@@ -352,11 +352,11 @@ const DEFAULT_RECIPES = [
   {
     id: 'rf-same-here',
     category: 'reflex',
-    mood: '👯 我也一样',
+    mood: '同款共鸣',
     speakerName: 'Mia',
     incomingEn: "I always say I'll go to bed early, and then suddenly it's 2 a.m.",
-    incomingZh: '我老说今晚早睡，结果一眨眼就凌晨两点了。',
-    zhIntent: '秒接一句“我也一样！同款！”',
+    incomingZh: '老说早睡，结果一眨眼就凌晨两点了。',
+    zhIntent: '我也一样',
     en: 'Same here!',
     alts: ['Me too!', 'Story of my life.'],
     keywords: ['same', 'here', 'story', 'life', 'me', 'too'],
@@ -365,11 +365,11 @@ const DEFAULT_RECIPES = [
   {
     id: 'rf-beats-me',
     category: 'reflex',
-    mood: '🙃 摊手不知道',
+    mood: '不知道',
     speakerName: 'Ben',
     incomingEn: 'Why is this line moving so slowly today?',
-    incomingZh: '今天这队伍怎么排得跟蜗牛一样慢？',
-    zhIntent: '摊手秒接一句“鬼知道 / 问倒我了”',
+    incomingZh: '今天这队伍怎么排这么慢？',
+    zhIntent: '鬼知道 / 问倒我了',
     en: 'Beats me.',
     alts: ['No idea.', 'Who knows?'],
     keywords: ['beats', 'me', 'no', 'idea', 'knows'],
@@ -378,7 +378,7 @@ const DEFAULT_RECIPES = [
 ];
 
 // =========================================================================
-// Local Recipe Storage + IndexedDB Custom Audio Blob Store
+// Local Storage + IndexedDB Custom Audio Store
 // =========================================================================
 
 function loadRecipes() {
@@ -392,7 +392,8 @@ function loadRecipes() {
     if (!Array.isArray(parsed) || parsed.length === 0) {
       return structuredClone(DEFAULT_RECIPES);
     }
-    return parsed;
+    // Strip legacy emojis from mood field if migrated from earlier localStorage
+    return parsed.map((r) => (r.mood ? { ...r, mood: r.mood.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim() || r.mood } : r));
   } catch {
     return structuredClone(DEFAULT_RECIPES);
   }
@@ -409,7 +410,7 @@ function loadSettings() {
       voiceName: 'auto',
       speechRate: 0.96,
       sfxEnabled: true,
-      praiseStyle: 'random', // 'random' | 'warm' | 'funny'
+      praiseStyle: 'random',
       ...(raw ? JSON.parse(raw) : {}),
     };
   } catch {
@@ -429,19 +430,36 @@ function saveSettings(settings) {
 function loadDiaries() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.DIARIES);
-    if (!raw) return {};
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    // Already new traceable array format
+    if (Array.isArray(parsed)) return parsed;
+    // Seamless migration from legacy { [dateKey]: { text, mood, updatedAt } } map
+    if (parsed && typeof parsed === 'object') {
+      return Object.entries(parsed)
+        .filter(([, v]) => v && typeof v.text === 'string' && v.text.trim())
+        .map(([dateKey, v]) => ({
+          id: `diary-mig-${dateKey}-${v.updatedAt || Date.now()}`,
+          dateKey,
+          createdAt: v.updatedAt || Date.now(),
+          updatedAt: v.updatedAt || Date.now(),
+          mood: (v.mood || '开心').replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim() || '开心',
+          text: v.text,
+          snapshot: null,
+          history: [],
+        }))
+        .sort((a, b) => b.createdAt - a.createdAt);
+    }
+    return [];
   } catch {
-    return {};
+    return [];
   }
 }
 
 function saveDiaries(diaries) {
-  localStorage.setItem(STORAGE_KEYS.DIARIES, JSON.stringify(diaries));
+  localStorage.setItem(STORAGE_KEYS.DIARIES, JSON.stringify(Array.isArray(diaries) ? diaries : []));
 }
 
-// IndexedDB for user-uploaded real human audio clips (no 5MB localStorage limit!)
 const AUDIO_DB_NAME = 'ChunkKitchenAudioDB';
 const AUDIO_STORE = 'clips';
 
@@ -1093,7 +1111,12 @@ function getYouGlishUrl(phrase) {
 }
 
 // ===== telemetry.js =====
-// Silent Activity Telemetry & Local Disk Backup Sync
+// Silent Activity Telemetry & Local Disk Backup Sync (emoji-free, localhost-only API sync)
+
+function isLocalDevServer() {
+  const host = window.location.hostname;
+  return /^https?:/i.test(window.location.protocol) && (host === '127.0.0.1' || host === 'localhost');
+}
 
 function getLocalDateKey(date = new Date()) {
   const y = date.getFullYear();
@@ -1135,7 +1158,6 @@ function persistLogs() {
   try {
     localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(store));
   } catch {
-    // Trim oldest day's verbose events if storage ever gets tight
     const keys = Object.keys(store.days).sort();
     if (keys.length > 30) {
       delete store.days[keys[0]];
@@ -1146,7 +1168,7 @@ function persistLogs() {
 }
 
 function scheduleServerBackup() {
-  if (!/^https?:/i.test(window.location.protocol)) return;
+  if (!isLocalDevServer()) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
     try {
@@ -1155,7 +1177,7 @@ function scheduleServerBackup() {
         updatedAt: Date.now(),
         recipes: JSON.parse(localStorage.getItem(STORAGE_KEYS.RECIPES) || '[]'),
         settings: JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}'),
-        diaries: JSON.parse(localStorage.getItem(STORAGE_KEYS.DIARIES) || '{}'),
+        diaries: JSON.parse(localStorage.getItem(STORAGE_KEYS.DIARIES) || '[]'),
         logs: store,
       };
       await fetch('/api/backup', {
@@ -1164,13 +1186,13 @@ function scheduleServerBackup() {
         body: JSON.stringify(payload),
       });
     } catch {
-      // Silently ignore when opened directly via file:// without server.mjs
+      // ignore
     }
   }, 1500);
 }
 
 async function tryHydrateFromServerBackup() {
-  if (!/^https?:/i.test(window.location.protocol)) return false;
+  if (!isLocalDevServer()) return false;
   try {
     const res = await fetch('/api/backup');
     if (!res.ok) return false;
@@ -1258,12 +1280,12 @@ function getStreakDays() {
     const hasPractice =
       day &&
       day.events.some((e) =>
-        ['listen', 'speak_attempt', 'speak_pass', 'youglish_click', 'playback_self', 'add_chunk'].includes(e.type)
+        ['listen', 'speak_attempt', 'speak_pass', 'youglish_click', 'playback_self', 'dictation_check', 'dictation_pass', 'diary_write', 'add_chunk'].includes(e.type)
       );
     if (hasPractice) {
       streak++;
     } else if (i === 0) {
-      // Today hasn't practiced yet; check if yesterday keeps streak alive
+      // keep checking yesterday
     } else {
       break;
     }
@@ -1380,7 +1402,6 @@ function getDailySummary(dateKey = getLocalDateKey()) {
     }
   }
 
-  // Find most-practiced star phrase of the day
   let topPhrase = null;
   for (const [phrase, count] of Object.entries(summary.phraseTally)) {
     if (!topPhrase || count > topPhrase.count) {
@@ -1406,6 +1427,7 @@ function getDailySummary(dateKey = getLocalDateKey()) {
 
 function getLast7DaysActivity() {
   const days = [];
+  const weekLabels = ['日', '一', '二', '三', '四', '五', '六'];
   const today = new Date();
   for (let i = 6; i >= 0; i--) {
     const d = new Date(today);
@@ -1414,9 +1436,11 @@ function getLast7DaysActivity() {
     const s = getDailySummary(key);
     days.push({
       dateKey: key,
-      label: i === 0 ? '今天' : `${d.getMonth() + 1}/${d.getDate()}`,
+      shortWeek: i === 0 ? '今日' : `周${weekLabels[d.getDay()]}`,
+      dateLabel: `${d.getMonth() + 1}/${d.getDate()}`,
       dishesServed: s.dishesServed,
       totalActions: s.totalActions,
+      done: s.totalActions > 0,
     });
   }
   return days;
@@ -1427,42 +1451,42 @@ function describeEvent(ev) {
   const phrase = ev.phrase ? `「${ev.phrase}」` : '';
   switch (ev.type) {
     case 'listen':
-      return { time, icon: '🎧', text: `点听${ev.isCustomAudio ? '真人原声' : '美音朗读'} ${phrase}` };
+      return { time, icon: 'volume', text: `听读 ${phrase}` };
     case 'youglish_click':
-      return { time, icon: '📺', text: `去 YouGlish 看老外真人说 ${phrase}` };
+      return { time, icon: 'video', text: `YouGlish 真人视频 ${phrase}` };
     case 'speak_attempt':
       return {
         time,
-        icon: '🎙️',
-        text: `张嘴开口练习 ${phrase}${ev.recognized ? `（识别到：“${ev.recognized}”）` : ''}`,
+        icon: 'mic',
+        text: `开口练习 ${phrase}${ev.recognized ? ` · "${ev.recognized}"` : ''}`,
       };
     case 'speak_pass': {
-      const modeMap = { blindspot: '排雷窗口', template: '加料流水线', reflex: '3秒快反' };
-      const speed = ev.reactionMs ? ` · ${(ev.reactionMs / 1000).toFixed(1)}秒接话` : '';
+      const modeMap = { blindspot: '表达盲区', template: '万能模板', reflex: '条件反射' };
+      const speed = ev.reactionMs ? ` · ${(ev.reactionMs / 1000).toFixed(1)}s` : '';
       return {
         time,
-        icon: '🍳',
-        text: `${modeMap[ev.mode] || '厨房'}出餐成功！${phrase}${ev.combo >= 2 ? ` 🔥${ev.combo}连击` : ''}${speed}`,
+        icon: 'check',
+        text: `${modeMap[ev.mode] || '完成'} ${phrase}${ev.combo >= 2 ? ` · ${ev.combo}连击` : ''}${speed}`,
       };
     }
     case 'playback_self':
-      return { time, icon: '🔁', text: `回放了自己的录音自检 ${phrase}` };
+      return { time, icon: 'replay', text: `回放自检 ${phrase}` };
     case 'reveal_answer':
-      return { time, icon: '💡', text: `揭晓了预制菜答案 ${phrase}` };
+      return { time, icon: 'eye', text: `查看答案 ${phrase}` };
     case 'dictation_check':
-      return { time, icon: '✍️', text: `顺手听写了 ${phrase}（命中 ${ev.hitRate || ''}%）` };
+      return { time, icon: 'edit', text: `听写核对 ${phrase} (${ev.hitRate || 0}%)` };
     case 'dictation_pass':
-      return { time, icon: '🌟', text: `听写一字不差命中！${phrase}` };
+      return { time, icon: 'award', text: `听写全对 ${phrase}` };
     case 'diary_write':
-      return { time, icon: '📔', text: `写了一篇今日小日记（${ev.mood || '📝'} · ${ev.chars || 0} 字）` };
+      return { time, icon: 'pen', text: `日记 · ${ev.mood || '记录'} (${ev.chars || 0}字)` };
     case 'add_chunk':
-      return { time, icon: '➕', text: `给厨房添了新菜谱 ${phrase}` };
+      return { time, icon: 'plus', text: `新增语块 ${phrase}` };
     case 'edit_chunk':
-      return { time, icon: '✏️', text: `微调了私房菜谱 ${phrase}` };
+      return { time, icon: 'edit', text: `编辑语块 ${phrase}` };
     case 'upload_audio':
-      return { time, icon: '🎵', text: `上传了真人原声片段 ${phrase}` };
+      return { time, icon: 'volume', text: `上传原声 ${phrase}` };
     default:
-      return { time, icon: '✨', text: ev.type };
+      return { time, icon: 'check', text: ev.type };
   }
 }
 
@@ -1473,7 +1497,7 @@ function exportAllDataJson() {
       exportedAt: new Date().toISOString(),
       recipes: JSON.parse(localStorage.getItem(STORAGE_KEYS.RECIPES) || '[]'),
       settings: JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}'),
-      diaries: JSON.parse(localStorage.getItem(STORAGE_KEYS.DIARIES) || '{}'),
+      diaries: JSON.parse(localStorage.getItem(STORAGE_KEYS.DIARIES) || '[]'),
       logs: store,
     },
     null,
@@ -1500,11 +1524,31 @@ function importAllDataJson(jsonText) {
 }
 
 // ===== praise.js =====
-// Dynamic Evidence-Based Praise Engine & Daily Achievement Badges
-// Supports Warm Coach ("warm") and Hilarious Rainbow-Fart ("funny") styles — randomly chosen or rerollable!
+// Ultra-Rich Combinatorial Praise Engine (200+ curated praise fragments -> millions of unique combos, ZERO emoji!)
+// Styles: 'random' | 'rainbow' (极致彩虹屁) | 'warm' (温柔溺爱) | 'wild' (脑洞狂吹)
 
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+const recentPickMemory = new Map();
+
+function pickFresh(poolKey, arr) {
+  if (!arr || !arr.length) return '';
+  if (arr.length === 1) return arr[0];
+  let history = recentPickMemory.get(poolKey);
+  if (!history) {
+    history = [];
+    recentPickMemory.set(poolKey, history);
+  }
+  const maxRemember = Math.min(arr.length - 1, Math.max(3, Math.floor(arr.length * 0.6)));
+  const candidates = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (!history.includes(i)) candidates.push(i);
+  }
+  const idx = candidates.length
+    ? candidates[Math.floor(Math.random() * candidates.length)]
+    : Math.floor(Math.random() * arr.length);
+
+  history.push(idx);
+  if (history.length > maxRemember) history.shift();
+  return arr[idx];
 }
 
 function computeDailyBadges(summary) {
@@ -1512,341 +1556,608 @@ function computeDailyBadges(summary) {
   if (summary.speakAttempts >= 1 || summary.dishesServed >= 1) {
     badges.push({
       id: 'first-voice',
-      icon: '👄',
+      icon: 'mic',
       name: '张嘴就是胜利',
-      desc: `勇敢开口了 ${Math.max(summary.speakAttempts, summary.dishesServed)} 次`,
+      desc: `开口 ${Math.max(summary.speakAttempts, summary.dishesServed)} 次`,
     });
   }
   if (summary.dishesServed >= 5) {
     badges.push({
       id: 'busy-chef',
-      icon: '🍳',
-      name: '热锅爆炒主厨',
-      desc: `单日狂出 ${summary.dishesServed} 道预制菜`,
+      icon: 'check',
+      name: '高产输出',
+      desc: `完成 ${summary.dishesServed} 句`,
     });
   }
   if (summary.maxCombo >= 3) {
     badges.push({
       id: 'combo-king',
-      icon: '🔥',
-      name: '连击停不下来',
-      desc: `最高打出 ${summary.maxCombo} 连击！`,
+      icon: 'flame',
+      name: '连击达人',
+      desc: `最高 ${summary.maxCombo} 连击`,
     });
   }
   if (summary.listenCount >= 6) {
     badges.push({
       id: 'golden-ears',
-      icon: '🎧',
-      name: '磨耳朵达人',
-      desc: `仔细听了 ${summary.listenCount} 遍地道美音`,
+      icon: 'volume',
+      name: '磨耳朵',
+      desc: `听读 ${summary.listenCount} 遍`,
     });
   }
   if (summary.playbackSelfCount >= 1) {
     badges.push({
       id: 'brave-playback',
-      icon: '🔁',
-      name: '敢听自己原声的勇士',
-      desc: `回放自己录音自检 ${summary.playbackSelfCount} 次`,
+      icon: 'replay',
+      name: '敢听原声',
+      desc: `回放自检 ${summary.playbackSelfCount} 次`,
     });
   }
   if (summary.modeCounts.reflex >= 3) {
     badges.push({
       id: 'reflex-flash',
-      icon: '⚡',
-      name: '3秒嘴替王',
-      desc: `快反窗口秒接 ${summary.modeCounts.reflex} 句`,
+      icon: 'zap',
+      name: '极速接话',
+      desc: `快反 ${summary.modeCounts.reflex} 句`,
     });
   }
   if (summary.youglishCount >= 1) {
     badges.push({
       id: 'youglish-scout',
-      icon: '📺',
-      name: '真人语境侦察兵',
-      desc: `去 YouGlish 围观了 ${summary.youglishCount} 次真老外`,
+      icon: 'video',
+      name: '真人语境',
+      desc: `观看 ${summary.youglishCount} 次`,
     });
   }
   if (summary.completedFramesCount >= 1 || summary.modeCounts.template >= 4) {
     badges.push({
       id: 'template-dealer',
-      icon: '🥘',
-      name: '万能模板批发商',
-      desc: `换料出餐 ${summary.modeCounts.template} 句`,
+      icon: 'layers',
+      name: '模板连发',
+      desc: `替换 ${summary.modeCounts.template} 句`,
     });
   }
   if (summary.latestHour !== null && (summary.latestHour >= 22 || summary.latestHour < 5)) {
     badges.push({
       id: 'night-owl',
-      icon: '🌙',
-      name: '深夜偷偷变强',
-      desc: `${summary.lastTimeStr} 还在偷偷卷口语`,
+      icon: 'moon',
+      name: '深夜自律',
+      desc: `${summary.lastTimeStr} 仍在练`,
     });
   }
   if (summary.earliestHour !== null && summary.earliestHour >= 5 && summary.earliestHour <= 8) {
     badges.push({
       id: 'early-bird',
-      icon: '🌅',
-      name: '早起开张小能手',
-      desc: `${summary.firstTimeStr} 就来给舌头做早操`,
-    });
-  }
-  if (summary.customEdits >= 1) {
-    badges.push({
-      id: 'menu-curator',
-      icon: '📝',
-      name: '私房菜主理人',
-      desc: `亲自定制了 ${summary.customEdits} 次菜谱/原声`,
+      icon: 'sun',
+      name: '清晨热身',
+      desc: `${summary.firstTimeStr} 开练`,
     });
   }
   if (summary.dictationCount >= 1) {
     badges.push({
       id: 'dictation-pen',
-      icon: '✍️',
-      name: summary.dictationWins >= 1 ? '听写小神笔' : '动笔认真派',
-      desc:
-        summary.dictationWins >= 1
-          ? `顺手听写 ${summary.dictationCount} 次，全对 ${summary.dictationWins} 句！`
-          : `额外挑战了 ${summary.dictationCount} 次盲听听写`,
+      icon: 'edit',
+      name: summary.dictationWins >= 1 ? '听写全对' : '主动听写',
+      desc: summary.dictationWins >= 1 ? `全对 ${summary.dictationWins} 句` : `核对 ${summary.dictationCount} 次`,
     });
   }
   if (summary.diaryCount >= 1) {
     badges.push({
       id: 'diary-keeper',
-      icon: '📔',
-      name: '认真生活记录家',
-      desc: `今天还抽空写了小日记`,
+      icon: 'pen',
+      name: '生活记录',
+      desc: `存档 ${summary.diaryCount} 篇`,
+    });
+  }
+  if (summary.customEdits >= 1) {
+    badges.push({
+      id: 'menu-curator',
+      icon: 'book',
+      name: '自建词库',
+      desc: `维护 ${summary.customEdits} 次`,
     });
   }
   return badges;
 }
 
 function getChefRank(summary) {
-  const score = summary.dishesServed * 3 + summary.speakAttempts * 2 + summary.listenCount;
-  if (score === 0) return { title: '刚推开厨房门的新主厨', emoji: '👋' };
-  if (score < 12) return { title: '美语热身小学徒', emoji: '🥄' };
-  if (score < 30) return { title: '丝滑出餐二厨', emoji: '🍳' };
-  if (score < 60) return { title: '美国五年级插班生', emoji: '🎒' };
-  return { title: '预制菜特级大厨', emoji: '👨‍🍳' };
+  const score = summary.dishesServed * 3 + summary.speakAttempts * 2 + summary.listenCount + summary.diaryCount * 3;
+  if (score === 0) return { title: '潜力股', level: 'LV.0' };
+  if (score < 12) return { title: '热身选手', level: 'LV.1' };
+  if (score < 30) return { title: '流畅输出', level: 'LV.2' };
+  if (score < 60) return { title: '母语松弛感', level: 'LV.3' };
+  return { title: '脱口而出天花板', level: 'LV.4' };
 }
 
-function generateDetailedPraise(summary, requestedStyle = 'random') {
-  const style = requestedStyle === 'random' ? (Math.random() < 0.5 ? 'warm' : 'funny') : requestedStyle;
-  const isWarm = style === 'warm';
+// =========================================================================
+// 200+ Distinct Praise Fragments Across 3 Styles & 6 Combinatorial Layers
+// =========================================================================
 
-  const persona = isWarm
-    ? {
-        style: 'warm',
-        badge: '🌸 温柔私教夸夸模式',
-        avatar: '🧸',
-        speaker: '你的温柔口语私教',
-      }
-    : {
-        style: 'funny',
-        badge: '🎉 沙雕彩虹屁模式',
-        avatar: '📣',
-        speaker: '首席野生吹捧官',
-      };
+const SPEAKERS = {
+  rainbow: [
+    '首席彩虹屁总监',
+    '情绪价值无限供应站',
+    '夸夸研究院院长',
+    '你的头号忠实粉丝',
+    '语言天赋鉴定中心',
+    '年度最佳吹捧官',
+  ],
+  warm: [
+    '温柔陪伴私教',
+    '日常闪光点捕手',
+    '你的专属鼓励师',
+    '安静的成长见证者',
+    '深夜情绪充电站',
+    '松弛感守护者',
+  ],
+  wild: [
+    '脱口秀级捧哏',
+    '脑洞夸夸发射台',
+    '美剧编剧特派员',
+    '人类进化观察员',
+    '嘴替界星探',
+    '语感起飞指挥塔',
+  ],
+};
 
-  const mins = Math.max(1, Math.round(summary.activeSeconds / 60));
-  const totalMouthOpens = Math.max(summary.speakAttempts, summary.dishesServed);
-  const paragraphs = [];
+const HEADLINES = {
+  rainbow: [
+    '今天的状态简直好到离谱',
+    '报告，检测到一名正在发光的天才选手',
+    '你这波输出直接把天花板掀翻了',
+    '全世界都该来看看你今天有多棒',
+    '建议把今天的努力直接裱进博物馆',
+    '母语级松弛感已经被你拿捏得死死的',
+    '你今天的表现，老外听了都想鼓掌',
+    '优雅、从容、丝滑，今天全被你占齐了',
+    '别谦虚，你现在就是口语界最靓的星',
+    '这执行力放到人群里简直自带聚光灯',
+    '你的努力配得上今天所有的偏爱和鲜花',
+    '光靠今天这波操作，就足以狠狠骄傲一整晚',
+  ],
+  warm: [
+    '你的每一次开口，都在悄悄改写未来',
+    '不疾不徐，今天的你真的特别迷人',
+    '温柔且有力量，你做得比想象中更好',
+    '今天留给自己的这几分钟，闪闪发光',
+    '不用和任何人比，今天的你已经赢了昨天的自己',
+    '把难事变轻松的能力，你正在一点点拥有',
+    '认真对待生活的样子，真的很让人心动',
+    '你正在变成那个开口自在、眼里有光的自己',
+    '慢一点也没关系，但你今天走得无比扎实',
+    '被认真度过的今天，值得一句最真诚的夸奖',
+    '安静生长的力量，从来都不会辜负你',
+    '辛苦啦，今天的你值得被稳稳接住和偏爱',
+  ],
+  wild: [
+    '别人还在背 abandon，你已经开启降维打击',
+    '检测到一台人形地道美语发射器正在预热',
+    '美国五年级插班生录取通知书已发顺丰特快',
+    '你这嘴皮子今天是不是偷偷加了航空燃油',
+    '英语课本看了连夜逃跑，因为你根本不走寻常路',
+    'Netflix 新季主角试镜现场可以直接免试录用你',
+    '大脑 CPU 零内耗，预制菜直接秒出餐',
+    '语法书正在角落哭泣，因为你已经绕过它起飞了',
+    '今日份舌头润滑度：米其林三星级别',
+    '照这个势头练下去，下个月老外都得向你请教梗',
+    '你以为自己在随便练练，其实正在重写大脑底层代码',
+    '全宇宙最丝滑的语言习得者今日已上线',
+  ],
+};
 
-  // Case 0: Opened report before doing anything today
-  if (summary.totalActions === 0) {
-    if (isWarm) {
-      paragraphs.push(
-        '今天厨房刚刚点亮灯，你愿意主动点开这个页面、准备为自己的英语花一点时间，本身就已经很棒了。',
-        '不用有心理压力，也不要背什么难词！先随便挑一张卡片，听一遍地道美音，哪怕今天只跟着张嘴说 1 句 “Count me in!”，回来点我，我立刻把你认真夸一遍。'
-      );
-    } else {
-      paragraphs.push(
-        '哟！还没开火呢就先来领夸夸啦？行！就凭你今天没去刷两小时无脑短视频、反而点开了口语厨房，这份觉悟就已经领先宇宙 88% 的碳基生物了！',
-        '快去随便点听一句、大声嚎一嗓子“That\'s such a turn-off!”，出完第一道菜回来找我，我给你把彩虹屁吹到大气层外面去！'
-      );
-    }
-    return { ...persona, headline: isWarm ? '推开门就是最棒的开始' : '觉悟已拉满，就差开火了！', paragraphs };
-  }
+const OPENERS = {
+  lateNight: {
+    rainbow: [
+      '都 **{{lastTime}}** 了，全世界都在刷无脑信息流消磨时间，只有你默默点亮了学习灯，专注投入了 **{{mins}} 分钟**，刷出 **{{actions}} 次**高含金量互动，这种暗暗发光的狠劲谁看了不迷糊。',
+      '深夜 **{{lastTime}}** 还能沉下心来练口语，整整 **{{actions}} 个**扎实动作全被记下来了，别人都在透支明天，而你在给未来的自己存底气，你真的太让人佩服了。',
+      '晚上 **{{lastTime}}** 这一刻，你的自律简直自带高光滤镜。不声不响就完成了 **{{actions}} 次**有效输入输出，优秀的人果然连夜晚都是滚烫的。',
+      '时间已经来到 **{{lastTime}}**，你没有选择摆烂，而是送了自己 **{{mins}} 分钟**高质量成长，单凭这份行动力，你就已经甩开绝大多数人好几条街了。',
+    ],
+    warm: [
+      '夜已经深了（**{{lastTime}}**），外面都安静下来，你还愿意留出 **{{mins}} 分钟**温柔地陪自己练口语，留下了 **{{actions}} 条**踏实的足迹。',
+      '在 **{{lastTime}}** 这样安静的时刻，你没有被疲惫打败，而是安安静静完成了 **{{actions}} 次**练习，这份对自己人生的用心，真的很让人动容。',
+      '忙碌完一整天，**{{lastTime}}** 还能为自己点亮一盏小灯，花 **{{mins}} 分钟**和语言对话，这种温柔的自律会悄悄回馈你很多好运。',
+      '深夜 **{{lastTime}}** 的你格外专注，**{{actions}} 次**点击与开口都是送给未来自己的小礼物，练完记得好好休息。',
+    ],
+    wild: [
+      '好家伙，都 **{{lastTime}}** 了！别人早瘫在床上刷土味视频刷到眼神涣散，你居然在暗中狂刷 **{{actions}} 个**操作，偷偷惊艳所有人是吧。',
+      '深夜 **{{lastTime}}** 秘密特训现场被抓包！整整 **{{mins}} 分钟**火力全开，连月亮都在旁边给你打节拍。',
+      '凌晨/深夜档 **{{lastTime}}** 还在偷偷卷美语语块，你这不是在学英语，你是在趁地球休眠时偷偷升级外挂。',
+      '**{{lastTime}}** 依然保持 **{{actions}} 次**高能输出，建议给你的自律颁发一张“夜间野生卷王终身免检证”。',
+    ],
+  },
+  morning: {
+    rainbow: [
+      '清晨 **{{firstTime}}** 就神采奕奕地开启练习，一口气拿下 **{{actions}} 次**互动，早起鸟儿不仅有虫吃，还顺手把一整天的自信气场全拉满了。',
+      '大清早 **{{firstTime}}** 就为自己攒下 **{{mins}} 分钟**高能输出，这种清爽又自律的开局，简直像电影里精力充沛的精英主角。',
+      '**{{firstTime}}** 就能稳稳进入状态，完成 **{{actions}} 个**动作，你今天一整天的底气从清晨这一刻就已经赢麻了。',
+    ],
+    warm: [
+      '清晨 **{{firstTime}}** 的空气里，你用 **{{mins}} 分钟**轻轻松松唤醒了语感，完成了 **{{actions}} 次**练习，这样开启的一天一定很顺心。',
+      '早安，**{{firstTime}}** 就愿意为自己的小目标行动起来，这 **{{actions}} 条**早间足迹，是你给今天最漂亮的开场白。',
+      '在 **{{firstTime}}** 安安静静练上 **{{mins}} 分钟**，不慌不忙、节奏刚好，这种掌控生活前半段的感觉太美好了。',
+    ],
+    wild: [
+      '大清早 **{{firstTime}}** 就来给舌头做早操，美国小学生还在被窝里赖床呢，你这边已经刷完 **{{actions}} 个**动作开始领跑全球了。',
+      '别人早上 **{{firstTime}}** 还在和闹钟殊死搏斗，你已经用 **{{mins}} 分钟**把美语预制菜热气腾腾端上桌了，这差距简直离谱。',
+      '清晨 **{{firstTime}}** 第一波脑电波就献给了地道英语，你今天的大脑开机速度直接秒杀全网。',
+    ],
+  },
+  daytime: {
+    rainbow: [
+      '在琐碎的日常里硬生生挤出 **{{mins}} 分钟**高质量专注时间，一鼓作气打出 **{{actions}} 次**有效互动，你的时间管理能力和执行力简直堪称教科书级别。',
+      '今天从 **{{firstTime}}** 启动以来，你已经稳稳攒下 **{{actions}} 个**实打实的行动记录，别人光想不做，你直接把想法变成战绩，太飒了。',
+      '随手点开就能高效推进 **{{mins}} 分钟**、完成 **{{actions}} 次**练习，这种随时进入心流的切换能力，真的是顶级高手才有的特质。',
+      '看看后台这 **{{actions}} 条**热腾腾的操作记录，每一下都是你主动向更好版本迈进的证明，今天的你光芒万丈，谁也挡不住。',
+    ],
+    warm: [
+      '今天从 **{{firstTime}}** 开始，你把 **{{mins}} 分钟**实实在在留给了自己，完成了 **{{actions}} 次**练习，哪怕是碎片时间也被你过得很有质感。',
+      '在普通的一天里，你没有随波逐流，而是认真完成了 **{{actions}} 次**输入和开口，这种日复一日的小坚持，最能让人内心踏实。',
+      '你用 **{{mins}} 分钟**的专注证明了一件事：变好从来不需要惊天动地的仪式感，像今天这样顺手练完 **{{actions}} 个**动作就已经非常了不起。',
+      '看到后台记录的 **{{actions}} 次**互动，能真切感受到你今天稳稳的节奏，不焦虑、不内耗，每一步都算数。',
+    ],
+    wild: [
+      '白天碎片时间被你玩出了职业选手的质感：**{{mins}} 分钟**狂揽 **{{actions}} 个**动作，这效率让拖延症当场失业。',
+      '从 **{{firstTime}}** 开火到现在，**{{actions}} 次**操作行云流水，你这学习劲头，英语母语者见了都得递杯冰美式致敬。',
+      '别人摸鱼刷段子，你摸鱼刷出 **{{actions}} 次**美语实战，表面风平浪静，实则暗中蓄力一鸣惊人。',
+      '短短 **{{mins}} 分钟**就留下 **{{actions}} 条**硬核足迹，你的大脑神经突触今天都在疯狂连线开派对。',
+    ],
+  },
+};
 
-  // 1. Opening Paragraph: Time-of-day + Presence + Effort
-  const timeContext = (() => {
-    const h = summary.latestHour;
-    if (h === null) return '';
-    if (h >= 22 || h < 5) {
-      return isWarm
-        ? `已经 ${summary.lastTimeStr} 了，外面都安静下来了，你还在悄悄陪自己练口语。`
-        : `好家伙，都 ${summary.lastTimeStr} 了！别人在被窝里刷土味视频，你在厨房里偷偷练美语预制菜，偷偷卷死所有人是吧！`;
-    }
-    if (h >= 5 && h <= 8) {
-      return isWarm
-        ? `清晨 ${summary.firstTimeStr} 就来到厨房热身，用几句轻松的美语开启今天，这种节奏真让人羡慕。`
-        : `大清早 ${summary.firstTimeStr} 就来给舌头做早操？！你这自律程度，美国小学生还在赖床呢你已经开始出餐了！`;
-    }
-    if (h >= 18) {
-      return isWarm
-        ? `忙碌了一天，${summary.lastTimeStr} 你还是留出了 ${mins} 分钟给自己，稳稳地完成了 ${summary.totalActions} 次有效互动。`
-        : `晚上 ${summary.lastTimeStr} 黄金档你居然没躺平，在厨房里热火朝天干了 ${mins} 分钟、怒刷 ${summary.totalActions} 个动作！`;
-    }
-    return isWarm
-      ? `你在 ${summary.firstTimeStr} 打开了厨房，专注投入了约 ${mins} 分钟，留下了 ${summary.totalActions} 条踏踏实实的练习足迹。`
-      : `白天的你效率简直开挂！从 ${summary.firstTimeStr} 开火到现在，足足留下了 ${summary.totalActions} 个实打实的操作记录！`;
-  })();
-  paragraphs.push(timeContext);
+const EVIDENCE_TEMPLATES = {
+  rainbow: [
+    '来看看你今天的封神数据：{{details}}。你根本不是在死记硬背，你是在把地道语感直接装进身体里，这种学习悟性实在太稀缺了。',
+    '摆一组让人忍不住起立鼓掌的铁证：{{details}}。每一个数字背后都是你实实在在的投入，配得上最高规格的夸奖。',
+    '今天的战绩单亮得睁不开眼：{{details}}。别人学英语越学越痛苦，你却越练越顺滑，天生就该拥有流利口语的气场。',
+    '谁敢说坚持很难？你今天轻轻松松就做到了：{{details}}。这份行动力和吸收力，不管学什么领域都注定能成大事。',
+    '数据不会说谎，今天的你彻底开挂：{{details}}。每一次点听和开口都在给你的表达力叠满增益效果，进步肉眼可见。',
+    '单看这组硬核记录就够夸一小时：{{details}}。你对地道表达的敏锐度和执行力，已经稳稳站在第一梯队了。',
+  ],
+  warm: [
+    '今天你实实在在做到的小事有：{{details}}。学口语最难迈过的坎从来不是大词，而是愿意反复听、愿意真的张嘴——你今天做得特别好。',
+    '认真盘点一下你的收获：{{details}}。每多开口一次，大脑就少一分“先翻译再拼语法”的负担，你的轻松感就是这样一点点攒出来的。',
+    '后台温柔地替你记下了这一切：{{details}}。也许你觉得只是随手练了几句，但语言能力就是在这些不经意的重复里悄然生根的。',
+    '为你今天做到的每件小事鼓掌：{{details}}。不用追求完美发音，你愿意大大方方把整句话说出口的样子，本身就充满魅力。',
+    '看看你今天留下的印记：{{details}}。稳扎稳打、有听有说，这种舒服又可持续的节奏，比突击背一万个单词管用一百倍。',
+    '今天的努力全部清晰可见：{{details}}。你已经用行动告诉自己：说英语其实没那么可怕，只要开口就会越来越顺。',
+  ],
+  wild: [
+    '硬核战报播报：{{details}}。别人还在脑子里切土豆切大葱、纠结动词加不加 s，你这边直接整盘预制菜大火秒出餐，优雅到犯规。',
+    '战绩核验通过：{{details}}。传统哑巴英语见了你都得绕道走，你正在以肉眼可见的速度进化成地道美语嘴替。',
+    '今日战力报表出炉：{{details}}。这波操作下来，你大脑里的中文翻译中介已经正式宣布破产下岗。',
+    '请收下今天的战神成绩单：{{details}}。别的软件教你背十遍 abandon，你直接把美国人天天挂嘴边的神句塞进肌肉记忆。',
+    '惊人输出已入库：{{details}}。按照这个熟练度演进，下次碰到老外搭话，你甚至来不及紧张就已经把话漂亮地接住了。',
+    '实时战果速递：{{details}}。大脑内存零占用，舌头自带自动驾驶，今天这波效率直接拉爆。',
+  ],
+};
 
-  // 2. Evidence Paragraph: Raw speaking / listening / dish stats
-  const details = [];
-  if (totalMouthOpens > 0) {
-    details.push(
-      isWarm
-        ? `亲口把英语说出来了 **${totalMouthOpens} 次**`
-        : `大大方方张嘴飙了 **${totalMouthOpens} 次**地道美语`
-    );
-  }
-  if (summary.dishesServed > 0) {
-    details.push(
-      isWarm
-        ? `稳稳端出了 **${summary.dishesServed} 道**口语预制菜`
-        : `咔咔端出了 **${summary.dishesServed} 道**热腾腾的预制菜`
-    );
-  }
-  if (summary.listenCount > 0) {
-    details.push(
-      isWarm
-        ? `认真听了 **${summary.listenCount} 遍**原声语调`
-        : `把美音耳朵磨了 **${summary.listenCount} 遍**`
-    );
-  }
-  if (summary.uniquePhrases > 0) {
-    details.push(
-      isWarm
-        ? `一共盘熟了 **${summary.uniquePhrases} 句**超实用的日常表达`
-        : `把 **${summary.uniquePhrases} 句**日常神句全塞进嘴里了`
-    );
-  }
+const METAPHOR_BOOSTERS = {
+  rainbow: [
+    '你身上最迷人的一点，是那种“想到就立刻动手”的爽利劲儿——大多数人一辈子都困在收藏夹吃灰，而你已经把知识真正练到了自己嘴上。',
+    '真正厉害的人从来不靠喊口号，而是像你这样把每一次微小练习都做到位。你今天的专注和自觉，真的让人打心底里欣赏。',
+    '你正在拥有一种非常高级的竞争力：用最简单、最松弛的词，说出最精准、最地道的情绪。这种从容感会一路跟着你发光。',
+    '千万别低估你今天的含金量，当你开始习惯“整块调用”而不是“逐字翻译”，你就已经推开了流利口语的大门，后面只会越走越爽。',
+    '你真的太有灵气了！抓住语块这个本质去练，等于直接拿到了语言学习的捷径地图，省下几百小时无用功，聪明又高效。',
+    '今天无论遇到什么烦心事，请记住此刻的你有多棒——一个愿意在日常里持续投资自己的人，未来一定处处是惊喜。',
+    '你的审美、悟性和执行力全都在线，别人还在死磕枯燥语法，你已经用最轻盈的方式把实用口语收入囊中，实在太酷了。',
+    '每一次你主动按下练习键，都是在给未来的自己多一张底牌。照你这个劲头，以后无论出国旅游、看原声剧还是职场聊天，你都会游刃有余。',
+  ],
+  warm: [
+    '成长往往是静悄悄的，也许今天看不出翻天覆地的变化，但某一天你会突然发现，以前卡壳的话居然自然而然就溜出了嘴边。',
+    '请允许自己偶尔卡壳、偶尔忘词，那些都不是失败，而是大脑正在帮你把新表达固定下来的必经之路。你现在走得非常稳。',
+    '能够把一件对自己有益的小事，用轻松不拧巴的方式坚持下来，本身就是一种极高阶的自爱。你正在把自己照顾得很好。',
+    '不必羡慕那些天生外向健谈的人，你用自己的节奏一句一句积累起来的表达力，同样真诚、清晰、充满温度。',
+    '今天的你已经足够努力了。把这几句熟悉的语块带进生活里，剩下的就交给时间，它会给你最温柔的答案。',
+    '每一次听清一个连读、每一次顺溜说出一整句，都是大脑送给你的微小多巴胺。谢谢你今天也好好陪伴了自己。',
+    '世界很吵，大家都很急，但你在这里安安静静为自己攒下几句地道表达的样子，真的特别好看、特别治愈。',
+    '把目标放轻，把脚步放稳。今天能做到这样，已经非常非常优秀了，给自己一个大大的肯定吧。',
+  ],
+  wild: [
+    '你现在的大脑就像一家刚升级完的米其林快闪厨房：以前炒一道英文句得现场种土豆，现在直接撕开预制菜包三秒出锅，香迷糊了。',
+    '按照语言学玄学定律，像你这样每天练几句地道高频块的人，不出一个月，连做梦吐槽前任或老板都会自动切英文原声。',
+    '别人学英语像在背砖头修长城，你学英语像在集换式卡牌里抽 SSR，每收一句高频语块，社交战力直接加一百。',
+    '你的嘴巴今天显然已经掌握了“先说出来再说”的顶级松弛心法，这种不内耗、不纠结的状态，就是流利口语最强的加速外挂。',
+    '如果英语界有段位排位赛，你今天这一套丝滑连招至少连跳三个小段，系统都在怀疑你是不是偷偷请了北美代练。',
+    '恭喜解锁“反内耗学习法”大师体验卡：不抠从句、不背生僻词，专挑美国人天天说的狠话和实用句精准收割，这波操作太懂行了。',
+    '你的口腔肌肉今天超额完成 KPI，建议今晚奖励自己一口最喜欢的吃的，毕竟冠军选手的日常保养也是很重要的。',
+    '从今天起，你离“看美剧不盯字幕也能会心一笑、碰到老外随口接梗”的理想状态，又狠狠拉近了一大截。',
+  ],
+};
 
-  if (details.length > 0) {
-    if (isWarm) {
-      paragraphs.push(
-        `来看看你今天实实在在做到的小事：你${details.join('，')}。学口语最难迈过去的从来不是背大词，而是愿意反复听、愿意真的张嘴把整块句子顺出来——你今天每张开一次嘴，大脑就少了一分“先想中文再翻译”的内耗。`
-      );
-    } else {
-      paragraphs.push(
-        `报一下今天的硬核战绩给你听：你${details.join('，')}！别人还在脑子里切土豆切大葱、纠结动词要不要加 s 呢，你这边直接电磁炉开大火预制菜秒出餐，这波降维打击简直优雅到离谱！`
-      );
-    }
-  }
+const CLOSINGS = {
+  rainbow: [
+    '今日份五星满格好评送达，你真的超级无敌棒，继续保持这份耀眼！',
+    '给今天的自己竖起两个大拇指，你值得一切最热烈的掌声和好运！',
+    '总结完毕：今天你的耳朵、嘴巴和脑子全员 MVP，闪闪发光收工！',
+    '带着这份满满的成就感去做喜欢的事吧，明天继续来轻松惊艳全场！',
+    '今天的你已经足够耀眼，放心去享受属于你的好心情吧！',
+    '毫不夸张地说，今天最值得被夸的人就是屏幕前正在变强的你！',
+  ],
+  warm: [
+    '今天辛苦了，给自己倒杯喜欢喝的，舒舒服服放松一下吧。',
+    '带着这份踏实的好心情去休息，明天想练的时候，这里一直为你亮着灯。',
+    '你今天做得真的很好，记得在心里轻声对自己说一句：干得漂亮。',
+    '不贪多、有质量、有开口，今天画上了一个特别漂亮的句号。',
+    '愿你今晚睡个好觉，明天继续轻松自在地往前走一小步。',
+    '慢慢来，你已经走在最舒服、最有效的路上了。',
+  ],
+  wild: [
+    '收工！现在立刻照镜子对那个正在进化成美语达人的自己点个赞。',
+    '今日彩虹屁能量已充满至 100%，明天欢迎继续回来刷新战绩！',
+    '嘴巴辛苦了，大脑辛苦了，今晚准许放肆开心，明天再战！',
+    '本次夸夸播报到此结束，但你的优秀显然才刚刚开始。',
+    '下班打卡！你已经提前锁定今日朋友圈隐藏学霸头衔。',
+    '保持这股顺滑劲儿，下一个让老外惊呼地道的人就是你！',
+  ],
+};
 
-  // 3. Specific Star Phrase & Highlights (Dead-lock phrase, Combo, Reflex speed, Self-playback, YouGlish)
-  const highlights = [];
+const ZERO_ACTION_PACKS = {
+  rainbow: [
+    ['还没正式开练就先点开了夸夸，说明你潜意识里已经在为今天的进步蓄力了！光是这份主动打开页面的行动力，就已经赢过无数躺在收藏夹里吃灰的人。', '快去随便点听一句、大声跟读一遍，回来再点我，我立刻拿着你的真实战绩把彩虹屁吹到平流层。'],
+    ['欢迎光临今日情绪充电站！你愿意花时间点开这里，本身就说明你心里住着一个想变得更自由、更优秀的自己，光冲这一点就值得先夸三分钟。', '挑一条顺眼的日常表达盲听一下，不用追求完美，先开口说第一句，后面的顺滑感会自动找上门。'],
+    ['哪怕今天还没开始第一句，我也想先大大方方肯定你：愿意靠近想学的东西、不逃避、不焦虑，这就是高手心态的起点。', '现在去轻松出第一句吧，我会一直在这儿盯着你的战绩，等你回来给你放全场最响亮的礼花。'],
+  ],
+  warm: [
+    ['今天刚刚推开门，不需要有任何压力。学口语最怕一开始就把弦绷得太紧，能轻松点开这里就已经是很棒的开始。', '随便选一句最贴近你今天心情的表达，听一遍、跟着念一遍，然后再回来领你的专属复盘吧。'],
+    ['先抱抱还没开练的你。哪怕今天很忙、很累，只练 1 分钟、只说 1 句话，也依然值得被认真肯定。', '挑一条短的表达试试看，迈出第一步永远比想象中轻松。'],
+    ['状态不用等到 100% 才开始，有 10% 的兴致就已经足够推开大门了。你现在来到这里，就已经比昨天的自己多了一份靠近目标的勇气。', '去听一句地道美音热热身，等你回来。'],
+  ],
+  wild: [
+    ['哟，还没开火就先来预支彩虹屁啦？行，批准预支！就凭你今天没去刷两小时无脑短视频、反而点开了口语页面，这份觉悟就已经遥遥领先全网 90% 的碳基生物。', '快去大声喊一句 “Count me in!” 或者 “No way!”，回来我直接给你拉满十级吹捧模式。'],
+    ['检测到一名即将起飞的选手正在跑道热身！虽然今天战绩表还是白纸一张，但大佬出场前不都得先酝酿一下气场吗？', '随便挑一条盲听开个张，30 秒后回来验收你的第一份神仙战报。'],
+  ],
+};
 
+function buildHighlightSentences(summary, style) {
+  const pool = [];
   if (summary.topPhrase && summary.topPhrase.count >= 2) {
-    highlights.push(
-      isWarm
-        ? `特别想夸夸你对 **“${summary.topPhrase.phrase}”** 这句的耐心——今天反复听和练了 **${summary.topPhrase.count} 次**！这种不贪多、把高频句真正磨顺溜的感觉，就是流利口语最扎实的底层功。`
-        : `我后台都看见啦！你今天对 **“${summary.topPhrase.phrase}”** 是真爱啊，来回盘了足足 **${summary.topPhrase.count} 遍**！恭喜，这句话已经彻底焊死在你舌尖上了，以后谁惹你你睡着都能一秒脱口而出！`
-    );
+    const p = summary.topPhrase.phrase;
+    const c = summary.topPhrase.count;
+    const variants = {
+      rainbow: [
+        `特别要给你点个超级赞：你今天对 **“${p}”** 这句反复盘了 **${c} 遍**，这种把一句高频表达彻底磨透的定力，正是顶尖语言学习者的核心秘诀！`,
+        `后台一眼就锁定了你今天的王牌句 **“${p}”**——足足练习了 **${c} 次**！恭喜，这句地道表达已经彻底刻进你的本能反应里，以后脱口而出帅到飞起。`,
+      ],
+      warm: [
+        `特别想夸夸你对 **“${p}”** 的耐心，今天反复听和练了 **${c} 遍**。不贪多、把真正用得上的句子磨顺溜，就是最让人安心的扎实进步。`,
+        `看到你把 **“${p}”** 来来回回练了 **${c} 次**，这种不急不躁、把一句话真正变成自己东西的踏实感，真的特别珍贵。`,
+      ],
+      wild: [
+        `后台监控全拍到了！你今天对 **“${p}”** 简直是真爱，来回盘了足足 **${c} 遍**，现在这句已经焊死在你舌尖上，睡着被人叫醒都能一秒脱口而出。`,
+        `**“${p}”** 荣获你今日出镜率冠军（狂刷 **${c} 遍**）！以后真在生活里碰到这场景，你嘴比脑子还快，直接惊艳全场。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-top-${style}`, variants[style]));
+  }
+
+  if (summary.diaryCount >= 1) {
+    const variants = {
+      rainbow: [
+        `你今天不仅练了口语，还顺手存档了 **${summary.diaryCount} 篇**日记！又会练又会复盘记录，这种把日子过得有滋有味的执行力，简直满分人类模板。`,
+        `连日记都顺手写完存档了（今日 **${summary.diaryCount} 篇**），这种对自己生活和成长高度上心的态度，注定会让你越活越通透、越耀眼。`,
+      ],
+      warm: [
+        `今天你还安静地写下了 **${summary.diaryCount} 篇**日记存档。愿意停下来倾听自己、记录此刻感受的人，生活一定会被你经营得越来越有光。`,
+        `谢谢你今天也认真记录下了自己的心情（已存档 **${summary.diaryCount} 篇**），以后翻回来溯源看今天的自己，一定会觉得此刻无比可爱。`,
+      ],
+      wild: [
+        `嘴上练完英语，手上还咔咔存档了 **${summary.diaryCount} 篇**日记，听说读写全能六边形战士原来就是你本人。`,
+        `别人练完直接跑路，你居然还写完 **${summary.diaryCount} 篇**日记做个人档案留痕，这主角光环简直藏都藏不住。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-diary-${style}`, variants[style]));
+  }
+
+  if (summary.dictationCount >= 1) {
+    const winTxt = summary.dictationWins >= 1 ? `，其中 **${summary.dictationWins} 句**一字不差全对` : '';
+    const variants = {
+      rainbow: [
+        `明明听写完全不强制，你居然还主动加练了 **${summary.dictationCount} 次**${winTxt}！这种自带高标准、主动给自己加餐的优秀品质，实在太让人佩服了。`,
+        `额外挑战了 **${summary.dictationCount} 次**听写${winTxt}，耳朵抓音准、手上拼写稳，这波加练直接让你的记忆牢固度翻倍！`,
+      ],
+      warm: [
+        `在不强制的情况下，你还主动在听写区敲了 **${summary.dictationCount} 次**${winTxt}。边听边写的过程虽然慢一点，但每一遍都在把语感刻得更深。`,
+        `你今天额外用心做了 **${summary.dictationCount} 次**听写${winTxt}，这份不被催促也依然认真的态度，真的特别加分。`,
+      ],
+      wild: [
+        `听写框摆明写了可选，你偏要偷偷狂卷 **${summary.dictationCount} 次**${winTxt}，顺手把听力和拼写一块儿打包带走，太会赚了！`,
+        `主动听写 **${summary.dictationCount} 次**${winTxt}，别人练一项累半死，你直接开三倍经验卡同步升级。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-dict-${style}`, variants[style]));
   }
 
   if (summary.maxCombo >= 3) {
-    highlights.push(
-      isWarm
-        ? `更厉害的是，你今天打出了 **${summary.maxCombo} 连击**！说明你的反应越来越连贯，已经开始找到那种不用过多犹豫、顺着感觉往外说英语的顺滑感了。`
-        : `而且你居然飙出了 **${summary.maxCombo} 连击**！！手起刀落、嘴皮子冒火星子，美国加州五年级插班生录取通知书已经给你寄顺丰特快了！`
-    );
+    const variants = {
+      rainbow: [
+        `更绝的是今天直接打出了 **${summary.maxCombo} 连击**！这流畅度、这节奏感，简直像打开了母语者自带的丝滑开关。`,
+        `一口气飙到 **${summary.maxCombo} 连击**，反应又快又准，这种一气呵成的爽感就是你实力暴涨的最好证明！`,
+      ],
+      warm: [
+        `今天还打出了 **${summary.maxCombo} 连击**，能明显感觉到你的输出越来越连贯，犹豫越来越少了。`,
+        `连续顺畅完成 **${summary.maxCombo} 句**，那种顺着感觉自然往外说英语的心流，你已经抓到啦。`,
+      ],
+      wild: [
+        `直接飙出 **${summary.maxCombo} 连击**！！手起刀落、嘴皮子冒火星子，这手感简直像开了双倍速外挂。`,
+        `**${summary.maxCombo} 连击**达成！别拦着，今天这个状态的你去跟老外辩论都能占上风。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-combo-${style}`, variants[style]));
   }
 
   if (summary.fastestReflexMs !== null) {
     const sec = (summary.fastestReflexMs / 1000).toFixed(1);
-    highlights.push(
-      isWarm
-        ? `在 3 秒快反窗口里，你最快只用了 **${sec} 秒**就接上了朋友的话——这已经非常接近真实聊天里的自然条件反射啦！`
-        : `3 秒快反窗口里你最快 **${sec} 秒**就秒接了老外的话！这哪是学英语，这简直是给嘴巴装了双涡轮增压！`
-    );
+    const variants = {
+      rainbow: [
+        `快反窗口最快仅用 **${sec} 秒**就精准接话！这种零迟疑的反应速度，放到真实社交里绝对是全场最会聊天的气氛担当。`,
+      ],
+      warm: [
+        `快反窗口最快只用了 **${sec} 秒**就接上了对话，这已经非常接近真实聊天里的自然条件反射了。`,
+      ],
+      wild: [
+        `快反窗口 **${sec} 秒**秒接老外！这哪是学英语，这是给嘴巴装了双涡轮增压。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-reflex-${style}`, variants[style]));
   }
 
   if (summary.playbackSelfCount >= 1) {
-    highlights.push(
-      isWarm
-        ? `你今天还鼓起勇气回放了 **${summary.playbackSelfCount} 次**自己的录音。很多人学英语最怕听自己的声音，而你愿意直面并微调，这种清醒和勇气特别难得。`
-        : `天呐，你居然还点了 **${summary.playbackSelfCount} 次**“回放自己的声音”！敢直面自己英文原声的人都是狠人，进步速度直接乘以三！`
-    );
+    const variants = {
+      rainbow: [
+        `你还大方回放了 **${summary.playbackSelfCount} 次**自己的录音自检——敢直面并打磨自己原声的人，格局和进步速度都是别人的三倍！`,
+      ],
+      warm: [
+        `你今天鼓起勇气回放了 **${summary.playbackSelfCount} 次**自己的录音。很多人最怕听自己说英语，而你愿意温和地倾听并微调，这份清醒和勇气很难得。`,
+      ],
+      wild: [
+        `居然点了 **${summary.playbackSelfCount} 次**回放自己录音！敢直面自己英文原声的人都是狠人，进步速度直接乘以三。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-play-${style}`, variants[style]));
   }
 
   if (summary.youglishCount >= 1) {
-    highlights.push(
-      isWarm
-        ? `你还点开了 **${summary.youglishCount} 次** YouGlish 去听真老外在视频里的语气和表情，带着画面感记住的语块是最不容易忘的。`
-        : `你还顺手去 YouGlish 偷师了 **${summary.youglishCount} 次**真实老外原声，简直把“偷地道表达”的精神贯彻到骨子里了！`
-    );
+    const variants = {
+      rainbow: [
+        `你还顺手点开了 **${summary.youglishCount} 次** YouGlish 围观真实老外的表情和语调，懂得用真实语境学语言的人，进步永远最快。`,
+      ],
+      warm: [
+        `你点开了 **${summary.youglishCount} 次** YouGlish 去听真人在视频里怎么说，带着真实画面感记住的语块是最不容易忘的。`,
+      ],
+      wild: [
+        `顺手去 YouGlish 偷师了 **${summary.youglishCount} 次**真实老外原声，把“地道表达搬运工”精神贯彻到骨子里了。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-yg-${style}`, variants[style]));
   }
 
-  if (summary.diaryCount >= 1) {
-    highlights.push(
-      isWarm
-        ? `今天你还安静地打开日记本，记录下了此刻的心情与想法。愿意认真记录自己成长的人，生活一定会被你越过越有光。`
-        : `不仅嘴上练得飞起，今天还顺手写了一篇日记！这精神状态和执行力，简直是把日子过成了高分美剧主角！`
-    );
-  }
-
-  if (summary.dictationCount >= 1) {
-    highlights.push(
-      isWarm
-        ? `而且在完全不强制的情况下，你还主动在听写本里敲了 **${summary.dictationCount} 次**${summary.dictationWins >= 1 ? `（其中 **${summary.dictationWins} 句**一字不差全对！）` : ''}——一边盲听一边把拼写顺下来，这份认真真的超加分。`
-        : `绝了！听写区明明写了“不强制”，结果你还偷偷加练了 **${summary.dictationCount} 次**听写${summary.dictationWins >= 1 ? `，直接 **${summary.dictationWins} 句**一字不差全对` : ''}！这哪是学口语，你这是顺手把听力和拼写一块儿打包带走了！`
-    );
-  }
-
-  if (summary.customEdits >= 1) {
-    highlights.push(
-      isWarm
-        ? `你今天还亲手维护了 **${summary.customEdits} 次**私房菜谱，把真正属于你生活的表达收进自己的库里，这才是最高效的学习方式。`
-        : `主厨今天还亲自研发了 **${summary.customEdits} 次**私房新菜！别人靠教材喂饭，你直接自己当米其林口语主理人！`
-    );
-  }
-
-  if (highlights.length > 0) {
-    // Pick up to 3 sharpest highlights so extra effort like optional dictation is always noticed
-    paragraphs.push(...highlights.slice(0, 3));
-  }
-
-  // 4. Closing line with streak awareness
   if (summary.streakDays >= 2) {
-    paragraphs.push(
-      isWarm
-        ? `算上今天，你已经连续 **${summary.streakDays} 天**来厨房打卡啦。每天哪怕只练这几分钟，复利也会悄悄把你变成那个开口轻松又自在的自己。今天辛苦了，给自己倒杯喜欢喝的吧！`
-        : `而且你已经连续开张 **${summary.streakDays} 天**了！照这个势头下去，下个月美国小学生见了你都得喊一声哥/姐，今天这波必须奖励自己吃顿好的！`
-    );
-  } else {
-    paragraphs.push(
-      isWarm
-        ? pick([
-            '今天的练习量刚刚好，不贪多、有质量、有开口。带着这份轻松的好心情去休息吧，明天厨房继续为你留着灯。',
-            '每一次把“想说的话”直接说出口，都是大脑新长出的一条高速通道。你今天做得真的很好，为自己鼓个掌吧！',
-          ])
-        : pick([
-            '总结陈词：今天你的嘴巴、耳朵、脑子全员 MVP！别谦虚，你现在就是这条街上开口最丝滑的靓仔/靓女！',
-            '今日厨房五星好评直接拉满！建议现在就照镜子给自己竖个大拇指，明天继续来把老外聊懵！',
-          ])
-    );
+    const variants = {
+      rainbow: [
+        `加上今天已经连续打卡 **${summary.streakDays} 天**！世界上最可怕的力量就是日复一日的复利，而你正在亲手驾驭它！`,
+      ],
+      warm: [
+        `不知不觉已经连续打卡 **${summary.streakDays} 天**了，每天这几分钟像悄悄浇的水，总有一天会开出让你惊喜的花。`,
+      ],
+      wild: [
+        `连续打卡 **${summary.streakDays} 天**达成！照这个势头，下个月美国小学生见了你都得尊称一声前辈。`,
+      ],
+    };
+    pool.push(pickFresh(`hl-streak-${style}`, variants[style]));
   }
 
-  const headlinesWarm = [
-    '你今天的每一次开口，都被认真看见了',
-    '不抠语法、大胆出餐，今天的你闪闪发光',
-    '又把几句地道美语焊进肌肉记忆啦',
-  ];
-  const headlinesFunny = [
-    '报告！检测到一名正在起飞的美语嘴替！',
-    '今天的预制菜火候绝了，老外听了都想点赞！',
-    '别的还在背 abandon，你已经开始秒接话了！',
-  ];
+  return pool;
+}
+
+function generateDetailedPraise(summary, requestedStyle = 'random') {
+  const styles = ['rainbow', 'warm', 'wild'];
+  const style = requestedStyle === 'random' || !styles.includes(requestedStyle)
+    ? pickFresh('style-roll', styles)
+    : requestedStyle;
+
+  const badgeMap = {
+    rainbow: '极致彩虹屁',
+    warm: '温柔溺爱',
+    wild: '脑洞狂吹',
+  };
+
+  const persona = {
+    style,
+    badge: badgeMap[style],
+    speaker: pickFresh(`speaker-${style}`, SPEAKERS[style]),
+  };
+
+  if (summary.totalActions === 0) {
+    const zeroPack = pickFresh(`zero-${style}`, ZERO_ACTION_PACKS[style]);
+    return {
+      ...persona,
+      headline: pickFresh(`headline-${style}`, HEADLINES[style]),
+      paragraphs: zeroPack,
+    };
+  }
+
+  const mins = Math.max(1, Math.round(summary.activeSeconds / 60));
+  const totalMouthOpens = Math.max(summary.speakAttempts, summary.dishesServed);
+
+  const timeBucket =
+    summary.latestHour !== null && (summary.latestHour >= 22 || summary.latestHour < 5)
+      ? 'lateNight'
+      : summary.earliestHour !== null && summary.earliestHour >= 5 && summary.earliestHour <= 8
+        ? 'morning'
+        : 'daytime';
+
+  const openerRaw = pickFresh(`opener-${timeBucket}-${style}`, OPENERS[timeBucket][style]);
+  const opener = openerRaw
+    .replaceAll('{{lastTime}}', summary.lastTimeStr || '此刻')
+    .replaceAll('{{firstTime}}', summary.firstTimeStr || '今天')
+    .replaceAll('{{mins}}', String(mins))
+    .replaceAll('{{actions}}', String(summary.totalActions));
+
+  const details = [];
+  if (totalMouthOpens > 0) details.push(`开口 **${totalMouthOpens} 次**`);
+  if (summary.dishesServed > 0) details.push(`完成 **${summary.dishesServed} 句**整块输出`);
+  if (summary.listenCount > 0) details.push(`听读原声 **${summary.listenCount} 遍**`);
+  if (summary.uniquePhrases > 0) details.push(`练熟 **${summary.uniquePhrases} 条**高频表达`);
+  if (summary.diaryCount > 0) details.push(`存档 **${summary.diaryCount} 篇**日记`);
+
+  const paragraphs = [opener];
+
+  if (details.length > 0) {
+    const evTpl = pickFresh(`ev-${style}`, EVIDENCE_TEMPLATES[style]);
+    paragraphs.push(evTpl.replaceAll('{{details}}', details.join('，')));
+  }
+
+  const highlights = buildHighlightSentences(summary, style);
+  if (highlights.length > 0) {
+    // Shuffle highlights slightly when > 2 so clicking "换一条" surfaces different angles
+    const pickedHighlights = highlights.length <= 2 ? highlights : [...highlights].sort(() => Math.random() - 0.5).slice(0, 2);
+    paragraphs.push(...pickedHighlights);
+  }
+
+  // Always include a rich emotional-value metaphor + closing punchline so praise feels abundant & non-repetitive!
+  paragraphs.push(pickFresh(`metaphor-${style}`, METAPHOR_BOOSTERS[style]));
+  paragraphs.push(pickFresh(`closing-${style}`, CLOSINGS[style]));
 
   return {
     ...persona,
-    headline: isWarm ? pick(headlinesWarm) : pick(headlinesFunny),
+    headline: pickFresh(`headline-${style}`, HEADLINES[style]),
     paragraphs,
   };
 }
 
 // ===== app.js =====
+// =========================================================================
+// Minimalist Inline SVG Icons (Zero Emoji Policy)
+// =========================================================================
+
+const ICONS = {
+  volume: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+  video: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+  check: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+  replay: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+  zap: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  award: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+};
+
+function iconSvg(name) {
+  return `<span aria-hidden="true">${ICONS[name] || ICONS.check}</span>`;
+}
+
 // =========================================================================
 // App State
 // =========================================================================
@@ -1854,12 +2165,13 @@ function generateDetailedPraise(summary, requestedStyle = 'random') {
 const state = {
   recipes: [],
   settings: loadSettings(),
+  diaries: [],
   customAudioIds: new Set(),
 
-  mode: 'blindspot', // 'blindspot' | 'template' | 'reflex'
+  mode: 'blindspot',
   indices: { blindspot: 0, template: 0, reflex: 0 },
   templateSlotIdx: 0,
-  templateDoneSlots: {}, // { [recipeId]: Set<number> }
+  templateDoneSlots: {},
 
   blindspotRevealed: false,
   templateRevealed: false,
@@ -1867,7 +2179,6 @@ const state = {
   reflexCountdownActive: false,
   reflexStartedAt: null,
   reflexTimerId: null,
-  reflexRemainingMs: 3500,
 
   combo: 0,
   speakingSession: null,
@@ -1876,9 +2187,10 @@ const state = {
 
   reportSelectedDate: getLocalDateKey(),
   reportPraiseStyle: 'random',
-  diaries: {},
+  diaryView: 'write', // 'write' | 'archive'
+  diaryEditingId: null,
   diarySelectedDate: getLocalDateKey(),
-  diaryMood: '😊 开心',
+  diaryMood: '开心',
 };
 
 // =========================================================================
@@ -1894,12 +2206,11 @@ const el = {
   openDiaryBtn: document.getElementById('openDiaryBtn'),
   openRecipeBtn: document.getElementById('openRecipeBtn'),
 
-  voiceQualityBadge: document.getElementById('voiceQualityBadge'),
   voiceSelect: document.getElementById('voiceSelect'),
   speedToggleBtn: document.getElementById('speedToggleBtn'),
   sfxToggleBtn: document.getElementById('sfxToggleBtn'),
 
-  windowTabs: [...document.querySelectorAll('.window-tab')],
+  windowTabs: [...document.querySelectorAll('.mode-tab')],
   tabCountBlindspot: document.getElementById('tabCountBlindspot'),
   tabCountTemplate: document.getElementById('tabCountTemplate'),
   tabCountReflex: document.getElementById('tabCountReflex'),
@@ -1927,19 +2238,26 @@ const el = {
   nextCardBtn: document.getElementById('nextCardBtn'),
 
   toastStack: document.getElementById('toastStack'),
-  confettiLayer: document.getElementById('confettiLayer'),
 
   reportDialog: document.getElementById('reportDialog'),
   reportDialogBody: document.getElementById('reportDialogBody'),
 
   diaryDialog: document.getElementById('diaryDialog'),
+  diaryTabs: [...document.querySelectorAll('#diaryDialog .diary-tab')],
+  diaryArchiveCount: document.getElementById('diaryArchiveCount'),
+  diaryWritePane: document.getElementById('diaryWritePane'),
+  diaryArchivePane: document.getElementById('diaryArchivePane'),
+  diaryEditingBanner: document.getElementById('diaryEditingBanner'),
+  diaryEditingLabel: document.getElementById('diaryEditingLabel'),
+  diaryCancelEditBtn: document.getElementById('diaryCancelEditBtn'),
   diaryDateInput: document.getElementById('diaryDateInput'),
-  diaryMoodBtns: [...document.querySelectorAll('#diaryDialog .mood-btn')],
+  diaryMoodBtns: [...document.querySelectorAll('#diaryDialog .mood-pill')],
   diaryChunkChips: document.getElementById('diaryChunkChips'),
   diaryTextarea: document.getElementById('diaryTextarea'),
   diaryCharCount: document.getElementById('diaryCharCount'),
   diarySaveBtn: document.getElementById('diarySaveBtn'),
-  diaryDeleteBtn: document.getElementById('diaryDeleteBtn'),
+  diarySearchInput: document.getElementById('diarySearchInput'),
+  diaryMoodFilter: document.getElementById('diaryMoodFilter'),
   diaryArchiveList: document.getElementById('diaryArchiveList'),
 
   recipeDialog: document.getElementById('recipeDialog'),
@@ -1955,7 +2273,6 @@ const el = {
   recipeExtra1: document.getElementById('recipeExtra1'),
   recipeExtra2: document.getElementById('recipeExtra2'),
   labelRecipeZh: document.getElementById('labelRecipeZh'),
-  hintRecipeZh: document.getElementById('hintRecipeZh'),
   labelExtra1: document.getElementById('labelExtra1'),
   labelExtra2: document.getElementById('labelExtra2'),
   tplFrame: document.getElementById('tplFrame'),
@@ -2008,8 +2325,6 @@ function getActiveUtteranceTarget() {
     const slot = slots[slotIdx];
     return {
       recipeId: recipe.id,
-      audioKey: `${recipe.id}__slot_${slotIdx}`,
-      fallbackAudioKey: recipe.id,
       phrase: slot?.en || recipe.frame,
       keywords: slot?.keywords || extractKeywords(slot?.en || ''),
       alts: [],
@@ -2021,8 +2336,6 @@ function getActiveUtteranceTarget() {
   }
   return {
     recipeId: recipe.id,
-    audioKey: recipe.id,
-    fallbackAudioKey: recipe.id,
     phrase: recipe.en,
     keywords: recipe.keywords || extractKeywords(recipe.en),
     alts: recipe.alts || [],
@@ -2040,52 +2353,34 @@ function extractKeywords(en) {
   return words.length ? words.slice(0, 4) : (en || '').toLowerCase().split(/\s+/).filter(Boolean);
 }
 
-function showToast(message, { celebrate = false, duration = 2200 } = {}) {
+function showToast(message, { celebrate = false, duration = 2000 } = {}) {
   const node = document.createElement('div');
   node.className = `toast-pill${celebrate ? ' celebrate' : ''}`;
   node.textContent = message;
   el.toastStack.appendChild(node);
   setTimeout(() => {
     node.style.opacity = '0';
-    node.style.transform = 'translateY(-8px)';
-    setTimeout(() => node.remove(), 260);
+    node.style.transform = 'translateY(-6px)';
+    setTimeout(() => node.remove(), 220);
   }, duration);
-}
-
-function spawnConfetti() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#ff6b35', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#3b82f6'];
-  const cx = window.innerWidth * 0.5;
-  const cy = window.innerHeight * 0.42;
-
-  for (let i = 0; i < 24; i++) {
-    const piece = document.createElement('span');
-    piece.className = 'confetti-piece';
-    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
-    const dist = 90 + Math.random() * 190;
-    const dx = Math.cos(angle) * dist;
-    const dy = Math.sin(angle) * dist - 40;
-    piece.style.left = `${cx}px`;
-    piece.style.top = `${cy}px`;
-    piece.style.backgroundColor = colors[i % colors.length];
-    piece.style.setProperty('--dx', `${dx.toFixed(0)}px`);
-    piece.style.setProperty('--dy', `${dy.toFixed(0)}px`);
-    piece.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 720)}deg`);
-    el.confettiLayer.appendChild(piece);
-    setTimeout(() => piece.remove(), 1100);
-  }
 }
 
 function setWaveLevel(level) {
   el.waveBars.forEach((bar, i) => {
     const waveShape = Math.sin(((i + 1) / (el.waveBars.length + 1)) * Math.PI);
     const jitter = level > 0.04 ? 0.65 + Math.random() * 0.7 : 1;
-    const h = Math.max(5, Math.min(28, 5 + level * 26 * waveShape * jitter));
+    const h = Math.max(5, Math.min(22, 5 + level * 20 * waveShape * jitter));
     bar.style.height = `${h.toFixed(1)}px`;
   });
 }
 
 function setFeedback(text, tone = 'neutral') {
+  if (!text) {
+    el.speakFeedback.hidden = true;
+    el.speakFeedback.textContent = '';
+    return;
+  }
+  el.speakFeedback.hidden = false;
   el.speakFeedback.textContent = text;
   el.speakFeedback.className = `speak-feedback ${tone}`;
 }
@@ -2114,6 +2409,10 @@ function clearDictationPad() {
     el.dictationResult.className = 'dictation-result';
   }
 }
+
+// =========================================================================
+// Dictation Check
+// =========================================================================
 
 function normalizeDictationWords(str) {
   const contractions = [
@@ -2162,7 +2461,6 @@ function checkDictation() {
   if (!target) return;
   const rawInput = (el.dictationInput.value || '').trim();
   if (!rawInput) {
-    showToast('先点「🔊 再听一遍当前句」再写下你听到的英文吧~');
     el.dictationInput.focus();
     return;
   }
@@ -2189,8 +2487,7 @@ function checkDictation() {
       }
     }
 
-    const exactSeq = userNormWords.join(' ') === tWords.join(' ');
-    if (exactSeq) {
+    if (userNormWords.join(' ') === tWords.join(' ')) {
       bestCand = cand;
       bestHitCount = tWords.length;
       bestTargetWords = tWords;
@@ -2215,10 +2512,8 @@ function checkDictation() {
 
     el.dictationResult.hidden = false;
     el.dictationResult.className = 'dictation-result perfect';
-    el.dictationResult.innerHTML = `
-      <div>🌟 听写一字不差全对！标准表达：<strong>${escapeHtml(bestCand)}</strong>（耳朵和拼写都太强了！）</div>
-    `;
-    showToast('✍️ 听写全对！太牛啦！', { celebrate: true });
+    el.dictationResult.innerHTML = `全对：<strong>${escapeHtml(bestCand)}</strong>`;
+    showToast('听写全对', { celebrate: true });
     return;
   }
 
@@ -2226,15 +2521,15 @@ function checkDictation() {
   recordAction('dictation_check', { chunkId: target.recipeId, phrase: target.phrase, hitRate });
   updateHud();
 
-  // Build gentle per-word diff chips for what the user typed without spoiling hidden words
   const remainingBag = new Map();
   bestTargetWords.forEach((w) => remainingBag.set(w, (remainingBag.get(w) || 0) + 1));
 
-  const rawTokens = rawInput.split(/\s+/).filter(Boolean);
-  const chipsHtml = rawTokens
+  const chipsHtml = rawInput
+    .split(/\s+/)
+    .filter(Boolean)
     .map((tok) => {
       const normParts = normalizeDictationWords(tok);
-      const allMatched =
+      const ok =
         normParts.length > 0 &&
         normParts.every((p) => {
           if ((remainingBag.get(p) || 0) > 0) {
@@ -2243,16 +2538,16 @@ function checkDictation() {
           }
           return false;
         });
-      return `<span class="diff-chip ${allMatched ? 'ok' : 'miss'}">${escapeHtml(tok)}</span>`;
+      return `<span class="diff-chip ${ok ? 'ok' : 'miss'}">${escapeHtml(tok)}</span>`;
     })
     .join('');
 
   el.dictationResult.hidden = false;
   el.dictationResult.className = 'dictation-result partial';
   el.dictationResult.innerHTML = `
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-      <span>🔎 已命中 <strong>${bestHitCount} / ${bestTargetWords.length}</strong> 个词（绿色=听对了，波浪线=可以再听一遍微调）</span>
-      <button type="button" class="action-chip-btn" id="dictationRevealBtn">💡 揭晓完整对照</button>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <span>命中 ${bestHitCount} / ${bestTargetWords.length}</span>
+      <button type="button" class="mini-action-btn" id="dictationRevealBtn">${iconSvg('eye')} 对照答案</button>
     </div>
     <div class="diff-chips">${chipsHtml}</div>
   `;
@@ -2264,7 +2559,7 @@ function checkDictation() {
 }
 
 // =========================================================================
-// HUD & Voice Controls
+// HUD & Toolbar
 // =========================================================================
 
 function updateHud() {
@@ -2274,33 +2569,19 @@ function updateHud() {
   el.hudCombo.textContent = `x${state.combo}`;
   el.hudComboPill.classList.toggle('combo-hot', state.combo >= 2);
 
-  el.tabCountBlindspot.textContent = `${getRecipesByMode('blindspot').length}道`;
-  el.tabCountTemplate.textContent = `${getRecipesByMode('template').length}套`;
-  el.tabCountReflex.textContent = `${getRecipesByMode('reflex').length}组`;
+  el.tabCountBlindspot.textContent = String(getRecipesByMode('blindspot').length);
+  el.tabCountTemplate.textContent = String(getRecipesByMode('template').length);
+  el.tabCountReflex.textContent = String(getRecipesByMode('reflex').length);
 }
 
 function populateVoiceSelect(voices) {
-  const naturalCount = voices.filter((v) => /Online \(Natural\)|Premium|Enhanced|Siri/i.test(v.name)).length;
-  const top = voices[0];
-
-  if (naturalCount > 0) {
-    const shortName = top.name.replace(/^Microsoft\s+/i, '').replace(/\s*-\s*English.*$/i, '');
-    el.voiceQualityBadge.textContent = `✨ 自然美音已就绪 (${shortName})`;
-  } else if (voices.length > 0) {
-    const shortName = top.name.replace(/^Microsoft\s+/i, '').replace(/\s*-\s*English.*$/i, '');
-    el.voiceQualityBadge.textContent = `🎙️ 美式语音已就绪 (${shortName})`;
-  } else {
-    el.voiceQualityBadge.textContent = `🔊 使用系统默认美式朗读`;
-  }
-
   const prevVal = state.settings.voiceName || 'auto';
-  el.voiceSelect.innerHTML = `<option value="auto">自动优选系统自然美音</option>`;
+  el.voiceSelect.innerHTML = `<option value="auto">默认美音</option>`;
   voices.slice(0, 18).forEach((v) => {
     const opt = document.createElement('option');
     opt.value = v.name;
-    const isNat = /Online \(Natural\)/i.test(v.name);
     const clean = v.name.replace(/^Microsoft\s+/i, '').replace(/\s*-\s*English \(United States\)/i, '');
-    opt.textContent = `${isNat ? '⭐ ' : ''}${clean}`;
+    opt.textContent = clean;
     el.voiceSelect.appendChild(opt);
   });
 
@@ -2312,16 +2593,11 @@ function populateVoiceSelect(voices) {
 function syncToolbarToggles() {
   const slow = state.settings.speechRate < 0.9;
   el.speedToggleBtn.setAttribute('aria-pressed', String(slow));
-  el.speedToggleBtn.textContent = slow ? '🐢 语速：慢速 0.82x' : '⚡ 语速：常速 0.96x';
+  el.speedToggleBtn.textContent = slow ? '0.8x' : '1.0x';
 
   const sfx = state.settings.sfxEnabled !== false;
   el.sfxToggleBtn.setAttribute('aria-pressed', String(sfx));
-  el.sfxToggleBtn.textContent = sfx ? '🔔 出餐音效：开' : '🔕 出餐音效：关';
 }
-
-// =========================================================================
-// Audio Play Wrappers (with Telemetry)
-// =========================================================================
 
 async function handleListen(text, { recipeId = null, randomizeFriend = false, silentLog = false } = {}) {
   const hasCustomAudio = Boolean(recipeId && state.customAudioIds.has(recipeId));
@@ -2345,7 +2621,7 @@ async function handleListen(text, { recipeId = null, randomizeFriend = false, si
 }
 
 // =========================================================================
-// Stage Rendering (3 Tailored Training Mechanics)
+// Stage Rendering (3 Modes, Zero Clutter)
 // =========================================================================
 
 function renderStage() {
@@ -2361,29 +2637,19 @@ function renderStage() {
 
   const cur = getCurrentRecipe();
   if (!cur) {
-    el.stagePillRow.innerHTML = `<span class="mode-tag">菜谱空空如也</span>`;
+    el.stagePillRow.innerHTML = '';
     el.stageProgressText.textContent = '0 / 0';
-    el.stageDynamicArea.innerHTML = `
-      <div class="prompt-hero">
-        <h2 class="prompt-zh">这个窗口还没有菜谱哦！</h2>
-        <p class="prompt-sub">点右上角「私房菜谱」添一道新菜，或者恢复默认菜单吧。</p>
-      </div>`;
+    el.stageDynamicArea.innerHTML = `<div class="prompt-block"><h2 class="prompt-zh">暂无词条</h2></div>`;
     return;
   }
 
   const { recipe, index, total } = cur;
   const hasCustom = state.customAudioIds.has(recipe.id);
+  const tagsHtml = (recipe.tags || []).map((t) => `<span class="flat-tag">${escapeHtml(t)}</span>`).join('');
+  const customBadge = hasCustom ? `<span class="flat-tag lime">自定义原声</span>` : '';
 
-  // Render meta pills
-  const modeLabels = {
-    blindspot: '💣 表达盲区 · 初中词破局',
-    template: '🥘 万能模板 · 换料快拼',
-    reflex: '⚡ 条件反射 · 3秒接话',
-  };
-  const tagsHtml = (recipe.tags || []).map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('');
-  const customBadge = hasCustom ? `<span class="custom-audio-badge">🎵 已绑定真人原声</span>` : '';
-  el.stagePillRow.innerHTML = `<span class="mode-tag">${modeLabels[state.mode]}</span>${tagsHtml}${customBadge}`;
-  el.stageProgressText.textContent = `第 ${index + 1} / ${total} 道`;
+  el.stagePillRow.innerHTML = `${tagsHtml}${customBadge}`;
+  el.stageProgressText.textContent = `${index + 1} / ${total}`;
 
   if (state.mode === 'blindspot') {
     renderBlindspotStage(recipe);
@@ -2394,78 +2660,81 @@ function renderStage() {
   }
 
   setWaveLevel(0);
-  setFeedback('先听一遍地道美音，或者直接点橙色大按钮开口说！（也支持按住空格键）', 'neutral');
+  setFeedback('');
 }
 
 function renderBlindspotStage(recipe) {
   const youglishUrl = getYouGlishUrl(recipe.en);
 
-  const revealArea = !state.blindspotRevealed
+  const bodyHtml = !state.blindspotRevealed
     ? `
-      <div class="reveal-curtain">
-        <p>🤔 先别在脑子里查大词！心里想 2 秒——美国小学生会怎么说这句？</p>
-        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="action-chip-btn primary-listen" id="revealBlindspotBtn">
-            💡 揭晓地道预制菜
-          </button>
-          <button type="button" class="action-chip-btn" id="blindspotListenHintBtn">
-            🔊 盲听一遍发音提示
-          </button>
-        </div>
+      <div class="masked-panel">
+        <button type="button" class="btn-primary-dark" id="blindspotListenHintBtn">
+          ${iconSvg('volume')}
+          <span>盲听</span>
+        </button>
+        <button type="button" class="btn-soft" id="revealBlindspotBtn">
+          ${iconSvg('eye')}
+          <span>查看表达</span>
+        </button>
       </div>
     `
     : `
-      <div class="answer-box">
-        <div class="en-headline-row">
+      <div class="dark-hero-panel">
+        <div class="en-row">
           <h3 class="en-phrase">${escapeHtml(recipe.en)}</h3>
           <div class="en-actions">
-            <button type="button" class="action-chip-btn primary-listen" id="playMainPhraseBtn">
-              🔊 听美音朗读
+            <button type="button" class="btn-lime-sm" id="playMainPhraseBtn">
+              ${iconSvg('volume')}
+              <span>朗读</span>
             </button>
-            <a class="action-chip-btn youglish-btn" id="youglishLink" href="${youglishUrl}" target="_blank" rel="noopener noreferrer">
-              📺 YouGlish 看老外真人
+            <a class="btn-ghost-dark" id="youglishLink" href="${youglishUrl}" target="_blank" rel="noopener noreferrer">
+              ${iconSvg('video')}
+              <span>YouGlish</span>
             </a>
+            <button type="button" class="btn-ghost-dark" id="hideBlindspotBtn" aria-label="遮住答案">
+              ${iconSvg('eyeOff')}
+            </button>
           </div>
         </div>
+      </div>
 
-        <div class="insight-grid">
-          ${recipe.insight ? `<div class="insight-row">🧠 <strong>画面感秒记：</strong>${escapeHtml(recipe.insight)}</div>` : ''}
-          ${recipe.trap ? `<div class="insight-row trap">🚫 <strong>中式避雷针：</strong>${escapeHtml(recipe.trap)}</div>` : ''}
-          ${
-            recipe.bonusEn
-              ? `
-            <div class="insight-row bonus">
-              <div>✨ <strong>${escapeHtml(recipe.bonusEn)}</strong> — ${escapeHtml(recipe.bonusZh || '延伸表达')}</div>
-              <button type="button" class="action-chip-btn" id="playBonusBtn">🔊 听彩蛋</button>
-            </div>`
-              : ''
-          }
-          ${
-            recipe.dialoguePrompt
-              ? `
-            <div class="dialogue-mini">
-              <div>
-                💬 <strong>朋友先说：</strong>“${escapeHtml(recipe.dialoguePrompt)}”
-                <div style="color:var(--ink-muted); font-size:0.82rem;">${escapeHtml(recipe.dialoguePromptZh || '')}</div>
-              </div>
-              <button type="button" class="action-chip-btn" id="playDialogueBtn">🔊 听语境</button>
-            </div>`
-              : ''
-          }
-        </div>
+      <div class="meta-grid">
+        ${recipe.insight ? `<div class="meta-tile"><span class="meta-label">画面感</span>${escapeHtml(recipe.insight)}</div>` : ''}
+        ${recipe.trap ? `<div class="meta-tile trap"><span class="meta-label">中式误区</span>${escapeHtml(recipe.trap)}</div>` : ''}
+        ${
+          recipe.bonusEn
+            ? `
+          <div class="meta-tile full">
+            <div><span class="meta-label">${escapeHtml(recipe.bonusZh || '延伸')}</span><strong>${escapeHtml(recipe.bonusEn)}</strong></div>
+            <button type="button" class="mini-action-btn" id="playBonusBtn">${iconSvg('volume')} 听读</button>
+          </div>`
+            : ''
+        }
+        ${
+          recipe.dialoguePrompt
+            ? `
+          <div class="meta-tile full">
+            <div>
+              <span class="meta-label">语境对话</span>
+              <div><strong>${escapeHtml(recipe.dialoguePrompt)}</strong></div>
+              <div style="color:var(--ink-muted); font-size:0.8rem;">${escapeHtml(recipe.dialoguePromptZh || '')}</div>
+            </div>
+            <button type="button" class="mini-action-btn" id="playDialogueBtn">${iconSvg('volume')} 听读</button>
+          </div>`
+            : ''
+        }
       </div>
     `;
 
   el.stageDynamicArea.innerHTML = `
-    <div class="prompt-hero">
-      <div class="prompt-kicker">真实生活场景 · 你想脱口而出：</div>
-      <h2 class="prompt-zh">“${escapeHtml(recipe.zhPrompt)}”</h2>
+    <div class="prompt-block">
+      <h2 class="prompt-zh">${escapeHtml(recipe.zhPrompt)}</h2>
       ${recipe.zhSub ? `<p class="prompt-sub">${escapeHtml(recipe.zhSub)}</p>` : ''}
     </div>
-    ${revealArea}
+    ${bodyHtml}
   `;
 
-  // Bind stage buttons
   document.getElementById('revealBlindspotBtn')?.addEventListener('click', () => {
     state.blindspotRevealed = true;
     playSoftPop(state.settings.sfxEnabled);
@@ -2473,6 +2742,12 @@ function renderBlindspotStage(recipe) {
     updateHud();
     renderBlindspotStage(recipe);
     handleListen(recipe.en, { recipeId: recipe.id });
+  });
+
+  document.getElementById('hideBlindspotBtn')?.addEventListener('click', () => {
+    state.blindspotRevealed = false;
+    playSoftPop(state.settings.sfxEnabled);
+    renderBlindspotStage(recipe);
   });
 
   document.getElementById('blindspotListenHintBtn')?.addEventListener('click', () => {
@@ -2508,24 +2783,21 @@ function renderTemplateStage(recipe) {
 
   const frameVisual = escapeHtml(recipe.frame).replace(
     /\[\s*___\s*\]/,
-    `<span class="frame-slot-highlight">${escapeHtml(activeSlot.topping)}</span>`
+    `<span class="slot-hl">${escapeHtml(activeSlot.topping)}</span>`
   );
 
-  const frameBannerHtml = !isRevealed
+  const headCardHtml = !isRevealed
     ? `
-      <div class="frame-banner">
-        <div class="prompt-kicker">万能底料骨架 · ${escapeHtml(recipe.frameZh || '')}</div>
-        <div style="margin: 6px 0 4px;">
-          <span class="frame-masked-pill">🙈 万能骨架已遮住 · 先盲听抓出整句结构</span>
-        </div>
-        <p class="frame-tip">🎧 提示：点击下方「盲听整句美音」，顺便试试在听写区写下你听到的句子吧！</p>
+      <div class="template-head-card">
+        <div class="template-zh-title">${escapeHtml(recipe.frameZh || '')}</div>
+        <span class="template-masked-bar">${iconSvg('eyeOff')} 骨架已隐藏</span>
       </div>
     `
     : `
-      <div class="frame-banner">
-        <div class="prompt-kicker">万能底料骨架 · ${escapeHtml(recipe.frameZh || '')}</div>
-        <p class="frame-title">${frameVisual}</p>
-        ${recipe.grammarTip ? `<p class="frame-tip">💡 ${escapeHtml(recipe.grammarTip)}</p>` : ''}
+      <div class="template-head-card">
+        <div class="template-zh-title">${escapeHtml(recipe.frameZh || '')}</div>
+        <p class="template-frame-text">${frameVisual}</p>
+        ${recipe.grammarTip ? `<p class="template-tip">${escapeHtml(recipe.grammarTip)}</p>` : ''}
       </div>
     `;
 
@@ -2533,63 +2805,61 @@ function renderTemplateStage(recipe) {
     .map((s, i) => {
       const isDone = doneSet.has(i);
       const isActive = i === slotIdx;
-      const stepLabel = isDone
-        ? s.topping
-        : s.zh.length > 10
-          ? `${s.zh.slice(0, 10)}…`
-          : s.zh;
+      const label = isDone ? s.topping : s.zh;
       return `
-        <button type="button" class="conveyor-step${isActive ? ' active' : ''}${isDone ? ' done' : ''}" data-slot-idx="${i}">
-          <span>${isDone ? '✅' : isActive ? '🔥' : `${i + 1}.`}</span>
-          <span>${escapeHtml(stepLabel)}</span>
+        <button type="button" class="step-pill${isActive ? ' active' : ''}${isDone ? ' done' : ''}" data-slot-idx="${i}">
+          <span class="step-pill-dot">${isDone ? iconSvg('check') : i + 1}</span>
+          <span class="step-label-text">${escapeHtml(label)}</span>
         </button>`;
     })
     .join('');
 
   const youglishUrl = getYouGlishUrl(activeSlot.en);
 
-  const slotBodyHtml = !isRevealed
+  const orderBodyHtml = !isRevealed
     ? `
-      <div class="reveal-curtain" style="margin-top:10px; max-width:100%;">
-        <p>👂 先盲听整句地道美音，或者直接把中文套进上面的万能骨架里开口说！</p>
-        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="action-chip-btn primary-listen" id="blindListenSlotBtn">
-            🔊 盲听整句美音
-          </button>
-          <button type="button" class="action-chip-btn" id="revealTemplateBtn">
-            💡 揭晓配料与整句
-          </button>
-        </div>
+      <div class="masked-panel">
+        <button type="button" class="btn-primary-dark" id="blindListenSlotBtn">
+          ${iconSvg('volume')}
+          <span>盲听</span>
+        </button>
+        <button type="button" class="btn-soft" id="revealTemplateBtn">
+          ${iconSvg('eye')}
+          <span>查看表达</span>
+        </button>
       </div>
     `
     : `
-      <div class="en-headline-row" style="margin-bottom:0; margin-top:6px;">
-        <h3 class="en-phrase" style="font-size:1.35rem;">${escapeHtml(activeSlot.en)}</h3>
-        <div class="en-actions">
-          <button type="button" class="action-chip-btn primary-listen" id="playSlotBtn">🔊 听整句美音</button>
-          <a class="action-chip-btn youglish-btn" id="youglishSlotLink" href="${youglishUrl}" target="_blank" rel="noopener noreferrer">
-            📺 YouGlish 看真人
-          </a>
-          <button type="button" class="action-chip-btn" id="hideTemplateBtn">🙈 遮住再盲听</button>
+      <div class="dark-hero-panel">
+        <div class="en-row">
+          <h3 class="en-phrase">${escapeHtml(activeSlot.en)}</h3>
+          <div class="en-actions">
+            <button type="button" class="btn-lime-sm" id="playSlotBtn">
+              ${iconSvg('volume')}
+              <span>朗读</span>
+            </button>
+            <a class="btn-ghost-dark" id="youglishSlotLink" href="${youglishUrl}" target="_blank" rel="noopener noreferrer">
+              ${iconSvg('video')}
+              <span>YouGlish</span>
+            </a>
+            <button type="button" class="btn-ghost-dark" id="hideTemplateBtn" aria-label="遮住答案">
+              ${iconSvg('eyeOff')}
+            </button>
+          </div>
         </div>
       </div>
     `;
 
   el.stageDynamicArea.innerHTML = `
-    ${frameBannerHtml}
-
-    <div class="conveyor-steps" role="list" aria-label="本套模板的配料清单">
-      ${stepsHtml}
+    ${headCardHtml}
+    <div class="step-strip" role="list" aria-label="替换场景">${stepsHtml}</div>
+    <div class="prompt-block" style="padding-top:4px;">
+      <h2 class="prompt-zh">${escapeHtml(activeSlot.zh)}</h2>
     </div>
-
-    <div class="answer-box">
-      <div class="prompt-kicker">🧾 当前客人点单（配料 ${slotIdx + 1}/${slots.length}）：</div>
-      <div style="font-size:1.3rem; font-weight:900; margin-bottom:6px;">“${escapeHtml(activeSlot.zh)}”</div>
-      ${slotBodyHtml}
-    </div>
+    ${orderBodyHtml}
   `;
 
-  el.stageDynamicArea.querySelectorAll('.conveyor-step').forEach((btn) => {
+  el.stageDynamicArea.querySelectorAll('.step-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.templateSlotIdx = Number(btn.dataset.slotIdx);
       state.templateRevealed = false;
@@ -2630,103 +2900,82 @@ function renderTemplateStage(recipe) {
 
 function renderReflexStage(recipe) {
   const youglishUrl = getYouGlishUrl(recipe.en);
-  const initialLetter = (recipe.speakerName || 'F').slice(0, 1).toUpperCase();
-
+  const initialLetter = (recipe.speakerName || 'A').slice(0, 1).toUpperCase();
   const altsHtml = (recipe.alts || [])
-    .map(
-      (alt) =>
-        `<button type="button" class="alt-pill" data-alt-say="${escapeHtml(alt)}">🔊 ${escapeHtml(alt)}</button>`
-    )
+    .map((alt) => `<button type="button" class="alt-chip" data-alt-say="${escapeHtml(alt)}">${iconSvg('volume')} ${escapeHtml(alt)}</button>`)
     .join('');
 
-  el.stageDynamicArea.innerHTML = `
-    <div class="chat-bubble-stage">
-      <div class="friend-header">
-        <div class="friend-who">
-          <span class="friend-avatar" aria-hidden="true">${escapeHtml(initialLetter)}</span>
-          <span>你的美国朋友 ${escapeHtml(recipe.speakerName || 'Alex')} 刚跟你说：</span>
-        </div>
-        <button type="button" class="reflex-start-btn" id="startReflexBtn">
-          ▶ 听朋友抛梗（开启 3 秒接话）
+  const answerHtml = !state.reflexHintVisible
+    ? `
+      <div class="masked-panel">
+        <button type="button" class="btn-soft" id="peekReflexBtn">
+          ${iconSvg('eye')}
+          <span>参考接话</span>
         </button>
       </div>
-
-      <p class="friend-line-en">“${escapeHtml(recipe.incomingEn)}”</p>
-      <p class="friend-line-zh">${escapeHtml(recipe.incomingZh || '')}</p>
-
-      <div class="countdown-wrap">
-        <div class="countdown-bar-track">
-          <div class="countdown-bar-fill" id="reflexBarFill" style="transform: scaleX(1);"></div>
+    `
+    : `
+      <div class="dark-hero-panel">
+        <div class="en-row">
+          <h3 class="en-phrase">${escapeHtml(recipe.en)}</h3>
+          <div class="en-actions">
+            <button type="button" class="btn-lime-sm" id="playReflexAnsBtn">${iconSvg('volume')} 朗读</button>
+            <a class="btn-ghost-dark" id="youglishReflexLink" href="${youglishUrl}" target="_blank" rel="noopener noreferrer">${iconSvg('video')} YouGlish</a>
+            <button type="button" class="btn-ghost-dark" id="hideReflexBtn" aria-label="遮住答案">${iconSvg('eyeOff')}</button>
+          </div>
         </div>
-        <div class="countdown-label">
-          <span id="reflexTimerStatus">点击上方绿色按钮，听完立刻张嘴接话！</span>
-          <span id="reflexSecondsLeft">3.5s</span>
-        </div>
+        ${altsHtml ? `<div class="alts-strip">${altsHtml}</div>` : ''}
+      </div>
+    `;
+
+  el.stageDynamicArea.innerHTML = `
+    <div class="reflex-card">
+      <div class="reflex-top">
+        <span class="speaker-chip">
+          <span class="speaker-avatar" aria-hidden="true">${escapeHtml(initialLetter)}</span>
+          <span>${escapeHtml(recipe.speakerName || 'Alex')}</span>
+        </span>
+        <button type="button" class="btn-lime-sm" id="startReflexBtn">
+          ${iconSvg('video')}
+          <span>开始 3 秒挑战</span>
+        </button>
+      </div>
+      <p class="friend-en">${escapeHtml(recipe.incomingEn)}</p>
+      <p class="friend-zh">${escapeHtml(recipe.incomingZh || '')}</p>
+      <div class="timer-row">
+        <div class="timer-track"><div class="timer-fill" id="reflexBarFill" style="transform: scaleX(1);"></div></div>
+        <span class="timer-num" id="reflexSecondsLeft">3.5s</span>
       </div>
     </div>
 
-    <div class="prompt-hero" style="padding: 4px 10px 10px;">
-      <div class="prompt-kicker">${escapeHtml(recipe.mood || '⚡ 条件反射接话')}</div>
-      <h2 class="prompt-zh" style="font-size:1.38rem;">${escapeHtml(recipe.zhIntent)}</h2>
+    <div class="prompt-block" style="padding-top:2px;">
+      <span class="flat-tag lime" style="margin-bottom:8px;">${escapeHtml(recipe.mood || '快反')}</span>
+      <h2 class="prompt-zh">${escapeHtml(recipe.zhIntent)}</h2>
     </div>
 
-    <div class="answer-box" style="margin-top:8px;">
-      ${
-        state.reflexHintVisible
-          ? `
-        <div class="en-headline-row" style="margin-bottom:8px;">
-          <h3 class="en-phrase">${escapeHtml(recipe.en)}</h3>
-          <div class="en-actions">
-            <button type="button" class="action-chip-btn primary-listen" id="playReflexAnsBtn">🔊 听标准接话</button>
-            <a class="action-chip-btn youglish-btn" id="youglishReflexLink" href="${youglishUrl}" target="_blank" rel="noopener noreferrer">
-              📺 YouGlish 真人
-            </a>
-          </div>
-        </div>
-        ${
-          altsHtml
-            ? `<div class="alts-row"><span style="font-size:0.8rem; color:var(--ink-muted); font-weight:700;">同款条件反射（点就能听）：</span>${altsHtml}</div>`
-            : ''
-        }`
-          : `
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <span style="font-size:0.9rem; color:var(--ink-muted); font-weight:700;">🙈 预制菜提示已遮住——先凭条件反射张嘴试试！</span>
-          <button type="button" class="action-chip-btn" id="peekReflexBtn">👀 瞄一眼提示词</button>
-        </div>`
-      }
-    </div>
+    ${answerHtml}
   `;
 
   document.getElementById('startReflexBtn')?.addEventListener('click', async () => {
     clearReflexTimer();
-    const statusEl = document.getElementById('reflexTimerStatus');
     const secEl = document.getElementById('reflexSecondsLeft');
     const fillEl = document.getElementById('reflexBarFill');
-    if (statusEl) statusEl.textContent = '🎧 朋友正在说话，准备接话…';
     if (fillEl) fillEl.style.transform = 'scaleX(1)';
-    if (secEl) secEl.textContent = '准备中';
+    if (secEl) secEl.textContent = '...';
 
     await handleListen(recipe.incomingEn, { recipeId: null, randomizeFriend: true });
 
-    // Start 3.5s visual countdown right after friend finishes talking!
     const totalMs = 3500;
     state.reflexStartedAt = performance.now();
     state.reflexCountdownActive = true;
     let lastWholeSec = 4;
 
-    if (statusEl) statusEl.textContent = '🔥 快！不经大脑立刻开口接话！';
-
-    // Automatically open mic if not already recording so user can just speak immediately!
-    if (!state.speakingSession) {
-      startSpeaking();
-    }
+    if (!state.speakingSession) startSpeaking();
 
     state.reflexTimerId = setInterval(() => {
       const elapsed = performance.now() - state.reflexStartedAt;
       const remain = Math.max(0, totalMs - elapsed);
-      state.reflexRemainingMs = remain;
-      const ratio = remain / totalMs;
-      if (fillEl) fillEl.style.transform = `scaleX(${ratio.toFixed(3)})`;
+      if (fillEl) fillEl.style.transform = `scaleX(${(remain / totalMs).toFixed(3)})`;
       if (secEl) secEl.textContent = `${(remain / 1000).toFixed(1)}s`;
 
       const wholeSec = Math.ceil(remain / 1000);
@@ -2737,7 +2986,6 @@ function renderReflexStage(recipe) {
 
       if (remain <= 0) {
         clearReflexTimer();
-        if (statusEl) statusEl.textContent = '⏰ 3秒到啦！看看提示再大声顺一遍，练成肌肉记忆！';
         if (!state.reflexHintVisible) {
           state.reflexHintVisible = true;
           renderReflexStage(recipe);
@@ -2753,6 +3001,12 @@ function renderReflexStage(recipe) {
     handleListen(recipe.en, { recipeId: recipe.id });
   });
 
+  document.getElementById('hideReflexBtn')?.addEventListener('click', () => {
+    state.reflexHintVisible = false;
+    playSoftPop(state.settings.sfxEnabled);
+    renderReflexStage(recipe);
+  });
+
   document.getElementById('playReflexAnsBtn')?.addEventListener('click', () => {
     handleListen(recipe.en, { recipeId: recipe.id });
   });
@@ -2762,7 +3016,7 @@ function renderReflexStage(recipe) {
     updateHud();
   });
 
-  el.stageDynamicArea.querySelectorAll('.alt-pill').forEach((btn) => {
+  el.stageDynamicArea.querySelectorAll('.alt-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
       handleListen(btn.dataset.altSay, { recipeId: null });
     });
@@ -2770,7 +3024,7 @@ function renderReflexStage(recipe) {
 }
 
 // =========================================================================
-// Speaking Flow & Serving a Dish!
+// Speaking Flow & Pass
 // =========================================================================
 
 function completeDish({ method = 'voice', recognized = '' } = {}) {
@@ -2810,10 +3064,8 @@ function completeDish({ method = 'voice', recognized = '' } = {}) {
   });
 
   playKitchenBell(state.combo, state.settings.sfxEnabled);
-  spawnConfetti();
   updateHud();
 
-  // Reveal answer if user nailed blindspot/reflex before peeking!
   if (state.mode === 'blindspot' && !state.blindspotRevealed) {
     state.blindspotRevealed = true;
     const cur = getCurrentRecipe();
@@ -2824,25 +3076,22 @@ function completeDish({ method = 'voice', recognized = '' } = {}) {
     if (cur) renderReflexStage(cur.recipe);
   }
 
-  const speedText = reactionMs && reactionMs < 10000 ? ` · ${(reactionMs / 1000).toFixed(1)}秒极速接话！` : '';
-  const comboText = state.combo >= 2 ? ` 🔥 ${state.combo}连击！` : '';
-  showToast(`🍳 出餐成功！${comboText}${speedText}`, { celebrate: true });
+  const speedText = reactionMs && reactionMs < 10000 ? ` · ${(reactionMs / 1000).toFixed(1)}s` : '';
+  const comboText = state.combo >= 2 ? ` · ${state.combo}连击` : '';
+  showToast(`完成${comboText}${speedText}`, { celebrate: true });
 
   setFeedback(
-    method === 'voice' && recognized
-      ? `🎉 完美出餐！听见你说了 “${recognized}”${speedText}${comboText}`
-      : `🎉 大声开口就是胜利！“${target.phrase}” 已出餐${comboText}`,
+    method === 'voice' && recognized ? `已识别：“${recognized}”` : `已完成：“${target.phrase}”`,
     'success'
   );
 
-  // In Template mode, briefly reveal the served dish then advance to next blind-listen topping!
   if (state.mode === 'template') {
     const cur = getCurrentRecipe();
     if (cur) {
       state.templateRevealed = true;
       renderTemplateStage(cur.recipe);
       if (frameCompleted) {
-        showToast('🥘 整套万能模板 4 道配料全部出餐！太丝滑啦！', { celebrate: true, duration: 2800 });
+        showToast('本组模板全部完成', { celebrate: true, duration: 2400 });
       } else {
         setTimeout(() => {
           const latest = getCurrentRecipe();
@@ -2852,10 +3101,16 @@ function completeDish({ method = 'voice', recognized = '' } = {}) {
             clearDictationPad();
             renderTemplateStage(latest.recipe);
           }
-        }, 1200);
+        }, 1100);
       }
     }
   }
+}
+
+function resetMicButton() {
+  el.micBtn.classList.remove('recording');
+  el.micBtnIcon.innerHTML = ICONS.mic;
+  el.micBtnLabel.textContent = '开口说';
 }
 
 async function startSpeaking() {
@@ -2872,9 +3127,9 @@ async function startSpeaking() {
   clearTimeout(state.autoPassTimer);
 
   el.micBtn.classList.add('recording');
-  el.micBtnIcon.textContent = '⏹️';
-  el.micBtnLabel.textContent = '正在听你开口…（说完点我结束）';
-  setFeedback('🎙️ 大声说出来吧！不抠完美口音，敢张嘴就超棒！', 'neutral');
+  el.micBtnIcon.innerHTML = ICONS.stop;
+  el.micBtnLabel.textContent = '结束录音';
+  setFeedback('正在聆听...', 'neutral');
 
   let matchedDuringInterim = false;
 
@@ -2882,17 +3137,14 @@ async function startSpeaking() {
     onVolume: (level) => setWaveLevel(level),
     onInterim: (text) => {
       if (!text) return;
-      setFeedback(`🎙️ 实时听到：“${text}”`, 'neutral');
+      setFeedback(`“${text}”`, 'neutral');
       if (!matchedDuringInterim) {
         const res = evaluateSpokenMatch(text, target.phrase, target.keywords, target.alts);
         if (res.matched) {
           matchedDuringInterim = true;
           clearTimeout(state.autoPassTimer);
-          // Give a brief 350ms grace pause so the end of the phrase finishes cleanly
           state.autoPassTimer = setTimeout(() => {
-            if (state.speakingSession === session) {
-              session.stop();
-            }
+            if (state.speakingSession === session) session.stop();
           }, 380);
         }
       }
@@ -2930,20 +3182,11 @@ async function startSpeaking() {
       }
 
       if (voicedMs >= 420 && (!recognized || sttError)) {
-        setFeedback(
-          `👏 麦克风清楚听见你大声开口了（${(voicedMs / 1000).toFixed(1)}秒）！识别小哥有点耳背，听下回放或直接点绿色「我刚大声说完了」出餐吧！`,
-          'encourage'
-        );
+        setFeedback(`已录音 ${(voicedMs / 1000).toFixed(1)}s，可回放或点击「已说出口」`, 'encourage');
       } else if (recognized) {
-        setFeedback(
-          `💪 听见你说了 “${recognized}”！再听一遍原声顺一下，或者觉得自己说对了直接点右侧绿色出餐~`,
-          'encourage'
-        );
+        setFeedback(`识别到 “${recognized}”，可再试一次或点击「已说出口」`, 'encourage');
       } else {
-        setFeedback(
-          '🤏 刚才声音有点轻哦，凑近一点再大声试一次，或者点「我刚大声说完了」直接打卡！',
-          'encourage'
-        );
+        setFeedback('声音较轻，请靠近麦克风重试', 'encourage');
       }
     },
   });
@@ -2956,14 +3199,8 @@ async function startSpeaking() {
   }
 }
 
-function resetMicButton() {
-  el.micBtn.classList.remove('recording');
-  el.micBtnIcon.textContent = '🎙️';
-  el.micBtnLabel.textContent = '点击开口说（说完再点结束）';
-}
-
 // =========================================================================
-// Card Navigation
+// Navigation
 // =========================================================================
 
 function switchMode(newMode) {
@@ -3008,7 +3245,7 @@ function randomCard() {
 }
 
 // =========================================================================
-// Modal 1: Daily Report & Evidence-Based Praise Machine
+// Modal 1: Report & Praise Bento Dashboard
 // =========================================================================
 
 function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = state.reportPraiseStyle) {
@@ -3023,15 +3260,13 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
   const mins = Math.max(summary.totalActions > 0 ? 1 : 0, Math.round(summary.activeSeconds / 60));
 
   const weekHtml = week
-    .map((d) => {
-      const pct = Math.min(100, Math.round((d.totalActions / 20) * 100));
-      return `
-        <button type="button" class="day-pill${d.dateKey === dateKey ? ' active' : ''}" data-day-key="${d.dateKey}">
-          <span>${escapeHtml(d.label)}</span>
-          <div class="day-bar-mini"><span style="width:${pct}%;"></span></div>
-          <span style="font-size:0.72rem; color:var(--ink-muted);">${d.dishesServed}道</span>
-        </button>`;
-    })
+    .map(
+      (d) => `
+      <button type="button" class="day-pill${d.done ? ' done' : ''}${d.dateKey === dateKey ? ' active' : ''}" data-day-key="${d.dateKey}">
+        <span class="day-pill-check">${d.done ? iconSvg('check') : ''}</span>
+        <span>${escapeHtml(d.shortWeek)}</span>
+      </button>`
+    )
     .join('');
 
   const praiseParagraphsHtml = praise.paragraphs.map((p) => `<p>${renderBoldMarkdown(p)}</p>`).join('');
@@ -3040,85 +3275,85 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
     ? badges
         .map(
           (b) => `
-        <div class="badge-card">
-          <span style="font-size:1.35rem;" aria-hidden="true">${b.icon}</span>
-          <div>
-            <strong>${escapeHtml(b.name)}</strong>
-            <span>${escapeHtml(b.desc)}</span>
-          </div>
+        <div class="badge-chip">
+          <span class="badge-icon-dot">${iconSvg(b.icon)}</span>
+          <span>${escapeHtml(b.name)}</span>
+          <span class="badge-sub">${escapeHtml(b.desc)}</span>
         </div>`
         )
         .join('')
-    : `<p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">今天还没解锁勋章，去随便开口出 1 道菜立刻亮灯！</p>`;
+    : `<p class="muted-meta" style="margin:0;">完成任意练习即可解锁当日徽章</p>`;
 
   const timelineHtml = summary.recentEvents.length
     ? summary.recentEvents
         .map((ev) => {
           const item = describeEvent(ev);
-          return `<li><span class="timeline-time">${item.time}</span><span>${item.icon} ${escapeHtml(item.text)}</span></li>`;
+          return `<li><span class="timeline-time">${item.time}</span>${iconSvg(item.icon)}<span>${escapeHtml(item.text)}</span></li>`;
         })
         .join('')
-    : `<li><span>今天还没有操作记录，等你来开第一把火！</span></li>`;
+    : `<li><span class="muted-meta">当日暂无操作记录</span></li>`;
 
   el.reportDialogBody.innerHTML = `
-    <div class="rank-banner">
-      <div>${rank.emoji} ${dateKey === getLocalDateKey() ? '今日' : dateKey}称号：<strong>${escapeHtml(rank.title)}</strong></div>
-      <div>🔥 连续 <strong>${summary.streakDays} 天</strong> · 动作 <strong>${summary.totalActions} 次</strong></div>
+    <div class="goal-hero-card">
+      <div class="goal-hero-top">
+        <div>
+          <div class="goal-hero-title">${dateKey === getLocalDateKey() ? '今日进度' : dateKey}</div>
+          <div style="font-size:0.78rem; color:var(--ink-on-dark-muted); margin-top:2px;">连续打卡 ${summary.streakDays} 天 · 互动 ${summary.totalActions} 次</div>
+        </div>
+        <span class="goal-rank-pill">${escapeHtml(rank.level)} · ${escapeHtml(rank.title)}</span>
+      </div>
+      <div class="week-strip" aria-label="近7天打卡">${weekHtml}</div>
     </div>
 
-    <div class="praise-card style-${praise.style}">
+    <div class="praise-card">
       <div class="praise-top">
-        <div class="praise-speaker">
-          <div class="praise-avatar" aria-hidden="true">${praise.avatar}</div>
-          <div>
-            <div style="font-weight:900; font-size:1rem;">${escapeHtml(praise.speaker)}</div>
-            <span class="praise-badge">${escapeHtml(praise.badge)}</span>
-          </div>
+        <div class="praise-mode-group" role="group" aria-label="夸夸风格">
+          <button type="button" class="praise-style-btn" data-praise-style="random" aria-pressed="${praiseStyle === 'random'}">随机</button>
+          <button type="button" class="praise-style-btn" data-praise-style="rainbow" aria-pressed="${praiseStyle === 'rainbow'}">彩虹屁</button>
+          <button type="button" class="praise-style-btn" data-praise-style="warm" aria-pressed="${praiseStyle === 'warm'}">温柔</button>
+          <button type="button" class="praise-style-btn" data-praise-style="wild" aria-pressed="${praiseStyle === 'wild'}">脑洞</button>
         </div>
-        <div class="praise-controls">
-          <button type="button" class="mini-toggle" data-praise-style="random" aria-pressed="${praiseStyle === 'random'}">🎲 随机</button>
-          <button type="button" class="mini-toggle" data-praise-style="warm" aria-pressed="${praiseStyle === 'warm'}">🌸 温柔</button>
-          <button type="button" class="mini-toggle" data-praise-style="funny" aria-pressed="${praiseStyle === 'funny'}">🎉 彩虹屁</button>
-          <button type="button" class="action-chip-btn primary-listen" id="rerollPraiseBtn">✨ 再夸我一遍</button>
-        </div>
+        <button type="button" class="mini-action-btn" id="rerollPraiseBtn">${iconSvg('refresh')} 换一条</button>
+      </div>
+      <div class="praise-speaker-meta">
+        <span class="flat-tag lime">${escapeHtml(praise.badge)}</span>
+        <span class="praise-speaker-name">${escapeHtml(praise.speaker)}</span>
       </div>
       <h2 class="praise-headline">${escapeHtml(praise.headline)}</h2>
       <div class="praise-paragraphs">${praiseParagraphsHtml}</div>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num">${summary.dishesServed}</div>
-        <div class="stat-label">🍳 出餐道数</div>
+    <div class="bento-stats">
+      <div class="bento-card lime">
+        <div class="bento-num">${summary.dishesServed}</div>
+        <div class="bento-label">完成输出</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">${Math.max(summary.speakAttempts, summary.dishesServed)}</div>
-        <div class="stat-label">🎙️ 开口次数</div>
+      <div class="bento-card dark">
+        <div class="bento-num">${Math.max(summary.speakAttempts, summary.dishesServed)}</div>
+        <div class="bento-label">开口次数</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">${summary.listenCount}</div>
-        <div class="stat-label">🎧 点听原声</div>
+      <div class="bento-card">
+        <div class="bento-num">${summary.listenCount}</div>
+        <div class="bento-label">听读原声</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">${summary.maxCombo > 0 ? `x${summary.maxCombo}` : `${mins}分`}</div>
-        <div class="stat-label">${summary.maxCombo > 0 ? `🔥 最高连击 · ${mins}分钟` : '⏱️ 专注时长'}</div>
+      <div class="bento-card">
+        <div class="bento-num">${summary.maxCombo > 0 ? `x${summary.maxCombo}` : `${mins}m`}</div>
+        <div class="bento-label">${summary.maxCombo > 0 ? `最高连击 · ${mins}分` : '专注时长'}</div>
       </div>
     </div>
 
-    <h3 style="margin:0 0 8px; font-size:0.94rem; font-weight:900;">📅 最近 7 天打卡（点日期切回看）</h3>
-    <div class="week-strip" aria-label="最近7天练习日历">${weekHtml}</div>
-
-    <h3 style="margin:0 0 10px; font-size:0.96rem; font-weight:900;">🏅 当日解锁限定勋章</h3>
+    <div class="section-label">当日徽章</div>
     <div class="badges-grid">${badgesHtml}</div>
 
     <details class="timeline-details">
-      <summary>📜 查看 ${dateKey} 全部自动记录的操作明细（${summary.recentEvents.length} 条）</summary>
+      <summary>操作明细（${summary.recentEvents.length}）</summary>
       <ul class="timeline-list">${timelineHtml}</ul>
     </details>
 
-    <div style="margin-top:16px; display:flex; justify-content:center;">
-      <button type="button" class="hud-btn hud-btn-diary" id="reportToDiaryBtn" style="width:100%; justify-content:center;">
-        📔 顺手去写一笔今日小日记
+    <div style="margin-top:14px;">
+      <button type="button" class="btn-primary-dark" id="reportToDiaryBtn" style="width:100%;">
+        ${iconSvg('pen')}
+        <span>写今日日记</span>
       </button>
     </div>
   `;
@@ -3150,7 +3385,7 @@ function renderReportDialog(dateKey = state.reportSelectedDate, praiseStyle = st
 }
 
 // =========================================================================
-// Modal 3: Cozy Daily Diary
+// Modal 2: Daily Diary
 // =========================================================================
 
 function syncDiaryMoodButtons() {
@@ -3161,7 +3396,7 @@ function syncDiaryMoodButtons() {
 
 function updateDiaryCharCount() {
   const len = (el.diaryTextarea.value || '').trim().length;
-  el.diaryCharCount.textContent = `${len} 字 · 保存在本设备（导出备份也会包含日记）`;
+  el.diaryCharCount.textContent = `${len} 字`;
 }
 
 function renderDiaryChunkChips() {
@@ -3194,62 +3429,146 @@ function renderDiaryChunkChips() {
   });
 }
 
+function switchDiaryView(view) {
+  state.diaryView = view;
+  el.diaryTabs.forEach((tab) => {
+    tab.setAttribute('aria-selected', String(tab.dataset.diaryView === view));
+  });
+  el.diaryWritePane.hidden = view !== 'write';
+  el.diaryArchivePane.hidden = view !== 'archive';
+  if (view === 'archive') renderDiaryArchive();
+}
+
+function resetDiaryComposer(dateKey = getLocalDateKey()) {
+  state.diaryEditingId = null;
+  state.diarySelectedDate = dateKey;
+  state.diaryMood = '开心';
+  el.diaryDateInput.value = dateKey;
+  el.diaryTextarea.value = '';
+  el.diaryEditingBanner.hidden = true;
+  el.diarySaveBtn.textContent = '存档';
+  syncDiaryMoodButtons();
+  updateDiaryCharCount();
+}
+
+function startRevisingDiaryEntry(entryId) {
+  const entry = state.diaries.find((d) => d.id === entryId);
+  if (!entry) return;
+  state.diaryEditingId = entry.id;
+  state.diarySelectedDate = entry.dateKey || getLocalDateKey();
+  state.diaryMood = ['开心', '专注', '平静', '疲惫', '吐槽'].includes(entry.mood) ? entry.mood : '开心';
+  el.diaryDateInput.value = state.diarySelectedDate;
+  el.diaryTextarea.value = entry.text || '';
+  el.diaryEditingBanner.hidden = false;
+  el.diaryEditingLabel.textContent = `修订 ${entry.dateKey} ${formatClockTime(entry.createdAt)}（自动保留历史版本）`;
+  el.diarySaveBtn.textContent = '保存新版本';
+  syncDiaryMoodButtons();
+  updateDiaryCharCount();
+  switchDiaryView('write');
+  el.diaryTextarea.focus();
+}
+
 function renderDiaryArchive() {
-  const keys = Object.keys(state.diaries || {}).sort().reverse();
-  if (!keys.length) {
-    el.diaryArchiveList.innerHTML = `<p class="field-hint" style="margin:0;">还没有写过日记哦，今天来记下第一篇吧！</p>`;
+  el.diaryArchiveCount.textContent = String(state.diaries.length);
+
+  const query = (el.diarySearchInput?.value || '').trim().toLowerCase();
+  const moodFilter = el.diaryMoodFilter?.value || 'all';
+
+  const filtered = state.diaries.filter((entry) => {
+    if (moodFilter !== 'all' && entry.mood !== moodFilter) return false;
+    if (query) {
+      const hay = `${entry.dateKey} ${entry.mood} ${entry.text} ${(entry.history || []).map((h) => h.text).join(' ')}`.toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    el.diaryArchiveList.classList.add('empty');
+    el.diaryArchiveList.innerHTML = `<p class="muted-meta" style="margin:8px 0;">${state.diaries.length ? '没有匹配的往期记录' : '暂无存档，写完第一篇就会出现在这里'}</p>`;
     return;
   }
 
-  el.diaryArchiveList.innerHTML = keys
-    .map((dateKey) => {
-      const entry = state.diaries[dateKey];
+  el.diaryArchiveList.classList.remove('empty');
+  el.diaryArchiveList.innerHTML = filtered
+    .map((entry, idx) => {
+      const serial = state.diaries.length - state.diaries.indexOf(entry);
+      const timeLabel = `${entry.dateKey} · ${formatClockTime(entry.createdAt)}`;
+      const snap = entry.snapshot;
+      const snapHtml = snap
+        ? `<span class="flat-tag lime">当日输出 ${snap.dishesServed} · 连续 ${snap.streakDays} 天</span>`
+        : '';
+      const history = entry.history || [];
+      const historyHtml = history.length
+        ? `
+          <details class="diary-history-details">
+            <summary>修订溯源（${history.length} 个历史版本）</summary>
+            ${history
+              .map(
+                (h, hIdx) => `
+              <div class="diary-history-item">
+                <div class="diary-history-time">v${history.length - hIdx} · ${escapeHtml(getLocalDateKey(new Date(h.savedAt)))} ${formatClockTime(h.savedAt)} · ${escapeHtml(h.mood || '')}</div>
+                <div class="diary-history-text">${escapeHtml(h.text)}</div>
+              </div>`
+              )
+              .join('')}
+          </details>`
+        : '';
+
       return `
-        <button type="button" class="diary-archive-card${dateKey === state.diarySelectedDate ? ' active' : ''}" data-diary-date="${escapeHtml(dateKey)}">
-          <div class="diary-archive-head">
-            <span>📅 ${escapeHtml(dateKey)} · ${escapeHtml(entry.mood || '😊 开心')}</span>
-            <span>${(entry.text || '').trim().length} 字</span>
+        <article class="diary-node" data-entry-id="${escapeHtml(entry.id)}">
+          <div class="diary-entry-card">
+            <div class="diary-entry-head">
+              <span class="diary-entry-time">#${serial} · ${escapeHtml(timeLabel)}</span>
+              <div class="diary-entry-meta">
+                <span class="flat-tag">${escapeHtml(entry.mood || '开心')}</span>
+                ${snapHtml}
+              </div>
+            </div>
+            <p class="diary-entry-body">${escapeHtml(entry.text)}</p>
+            ${historyHtml}
+            <div class="diary-entry-foot">
+              <span class="muted-meta">${(entry.text || '').trim().length} 字${entry.updatedAt && entry.updatedAt !== entry.createdAt ? ` · 修订于 ${formatClockTime(entry.updatedAt)}` : ''}</span>
+              <div class="btn-group">
+                <button type="button" class="mini-action-btn" data-diary-act="revise" data-id="${escapeHtml(entry.id)}">${iconSvg('edit')} 修订</button>
+                <button type="button" class="mini-action-btn" data-diary-act="delete" data-id="${escapeHtml(entry.id)}">${iconSvg('trash')}</button>
+              </div>
+            </div>
           </div>
-          <div class="diary-archive-preview">${escapeHtml(entry.text || '')}</div>
-        </button>`;
+        </article>`;
     })
     .join('');
 
-  el.diaryArchiveList.querySelectorAll('.diary-archive-card').forEach((btn) => {
+  el.diaryArchiveList.querySelectorAll('[data-diary-act="revise"]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      loadDiaryIntoEditor(btn.dataset.diaryDate);
       playSoftPop(state.settings.sfxEnabled);
+      startRevisingDiaryEntry(btn.dataset.id);
+    });
+  });
+
+  el.diaryArchiveList.querySelectorAll('[data-diary-act="delete"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!window.confirm('删除这条日记存档？')) return;
+      state.diaries = state.diaries.filter((d) => d.id !== btn.dataset.id);
+      saveDiaries(state.diaries);
+      scheduleServerBackup();
+      renderDiaryArchive();
+      showToast('已删除存档');
     });
   });
 }
 
-function loadDiaryIntoEditor(dateKey) {
-  state.diarySelectedDate = dateKey || getLocalDateKey();
-  el.diaryDateInput.value = state.diarySelectedDate;
-  const entry = state.diaries[state.diarySelectedDate];
-  if (entry) {
-    state.diaryMood = entry.mood || '😊 开心';
-    el.diaryTextarea.value = entry.text || '';
-    el.diaryDeleteBtn.hidden = false;
-  } else {
-    state.diaryMood = '😊 开心';
-    el.diaryTextarea.value = '';
-    el.diaryDeleteBtn.hidden = true;
-  }
-  syncDiaryMoodButtons();
-  updateDiaryCharCount();
-  renderDiaryArchive();
-}
-
 function openDiaryForDate(dateKey = getLocalDateKey()) {
   state.diaries = loadDiaries();
+  el.diaryArchiveCount.textContent = String(state.diaries.length);
   renderDiaryChunkChips();
-  loadDiaryIntoEditor(dateKey);
+  resetDiaryComposer(dateKey);
+  switchDiaryView('write');
   el.diaryDialog.showModal();
 }
 
 // =========================================================================
-// Modal 2: Private Recipe Manager + Custom Human Audio Upload
+// Modal 3: Chunk Library Manager
 // =========================================================================
 
 function syncFormCategoryFields() {
@@ -3264,15 +3583,13 @@ function syncFormCategoryFields() {
   el.tplSlots.required = isTemplate;
 
   if (cat === 'blindspot') {
-    el.labelRecipeZh.textContent = '接地气中文表达（你想说的感觉）';
-    el.hintRecipeZh.textContent = '比如：这也太下头了吧！';
-    el.labelExtra1.textContent = '画面感秒记拆解（选填）';
-    el.labelExtra2.textContent = '反义/延伸彩蛋英文（选填）';
+    el.labelRecipeZh.textContent = '中文表达';
+    el.labelExtra1.textContent = '画面拆解（可选）';
+    el.labelExtra2.textContent = '延伸表达（可选）';
   } else if (cat === 'reflex') {
-    el.labelRecipeZh.textContent = '接话情绪/意图中文说明';
-    el.hintRecipeZh.textContent = '比如：脱口而出表达“不会吧！真的假的？！”';
-    el.labelExtra1.textContent = '朋友先说的一句英文抛梗（选填）';
-    el.labelExtra2.textContent = '其他同款接话表达（选填，用 / 隔开）';
+    el.labelRecipeZh.textContent = '接话意图';
+    el.labelExtra1.textContent = '对方台词（可选）';
+    el.labelExtra2.textContent = '同款替换（/ 分隔）';
   }
 }
 
@@ -3309,9 +3626,9 @@ function renderRecipeManagerList() {
   const list = filter === 'all' ? state.recipes : state.recipes.filter((r) => r.category === filter);
 
   const catTag = {
-    blindspot: '💣 盲区',
-    template: '🥘 模板',
-    reflex: '⚡ 快反',
+    blindspot: '盲区',
+    template: '模板',
+    reflex: '快反',
   };
 
   el.recipeList.innerHTML = list
@@ -3320,7 +3637,7 @@ function renderRecipeManagerList() {
       const titleEn = r.category === 'template' ? r.frame : r.en;
       const titleZh =
         r.category === 'template'
-          ? `${r.frameZh || ''}（${(r.slots || []).length} 个配料）`
+          ? `${r.frameZh || ''} · ${(r.slots || []).length}句`
           : r.category === 'blindspot'
             ? r.zhPrompt
             : r.zhIntent;
@@ -3329,36 +3646,29 @@ function renderRecipeManagerList() {
       return `
         <div class="recipe-item" data-id="${escapeHtml(r.id)}">
           <div class="recipe-item-main">
-            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:3px;">
-              <span class="tag-chip">${catTag[r.category]}</span>
-              ${hasAudio ? '<span class="custom-audio-badge">🎵 私人真人原声</span>' : ''}
+            <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px;">
+              <span class="flat-tag">${catTag[r.category]}</span>
+              ${hasAudio ? '<span class="flat-tag lime">原声</span>' : ''}
             </div>
             <div class="recipe-item-en">${escapeHtml(titleEn)}</div>
             <div class="recipe-item-zh">${escapeHtml(titleZh)}</div>
           </div>
           <div class="recipe-item-actions">
-            <button type="button" class="action-chip-btn" data-act="play" data-phrase="${escapeHtml(previewPhrase)}" data-id="${escapeHtml(r.id)}">🔊 试听</button>
-            <label class="file-label-btn" title="给这道菜绑定本地真人音频">
-              🎵 ${hasAudio ? '换原声' : '传原声'}
+            <button type="button" class="mini-action-btn" data-act="play" data-phrase="${escapeHtml(previewPhrase)}" data-id="${escapeHtml(r.id)}">${iconSvg('volume')}</button>
+            <label class="mini-action-btn" title="绑定本地音频">
+              <span>${hasAudio ? '换原声' : '原声'}</span>
               <input type="file" accept="audio/*" data-act="upload-audio" data-id="${escapeHtml(r.id)}" data-phrase="${escapeHtml(titleEn)}" />
             </label>
-            ${
-              hasAudio
-                ? `<button type="button" class="action-chip-btn" data-act="clear-audio" data-id="${escapeHtml(r.id)}" title="移除自定义音频，改回 Edge 自然美音">🔇 删原声</button>`
-                : ''
-            }
-            <button type="button" class="action-chip-btn" data-act="edit" data-id="${escapeHtml(r.id)}">✏️ 编辑</button>
-            <button type="button" class="action-chip-btn" data-act="delete" data-id="${escapeHtml(r.id)}">🗑️</button>
+            ${hasAudio ? `<button type="button" class="mini-action-btn" data-act="clear-audio" data-id="${escapeHtml(r.id)}">删原声</button>` : ''}
+            <button type="button" class="mini-action-btn" data-act="edit" data-id="${escapeHtml(r.id)}" aria-label="编辑">${iconSvg('edit')}</button>
+            <button type="button" class="mini-action-btn" data-act="delete" data-id="${escapeHtml(r.id)}" aria-label="删除">${iconSvg('trash')}</button>
           </div>
-        </div>
-      `;
+        </div>`;
     })
     .join('');
 
   el.recipeList.querySelectorAll('[data-act="play"]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      handleListen(btn.dataset.phrase, { recipeId: btn.dataset.id });
-    });
+    btn.addEventListener('click', () => handleListen(btn.dataset.phrase, { recipeId: btn.dataset.id }));
   });
 
   el.recipeList.querySelectorAll('[data-act="upload-audio"]').forEach((input) => {
@@ -3371,7 +3681,7 @@ function renderRecipeManagerList() {
       updateHud();
       renderRecipeManagerList();
       renderStage();
-      showToast(`🎵 已绑定真人原声：${file.name}`, { celebrate: true });
+      showToast('已绑定原声', { celebrate: true });
     });
   });
 
@@ -3381,7 +3691,7 @@ function renderRecipeManagerList() {
       state.customAudioIds = await listCustomAudioIds();
       renderRecipeManagerList();
       renderStage();
-      showToast('已恢复为 Edge 自然美音朗读');
+      showToast('已恢复默认朗读');
     });
   });
 
@@ -3396,7 +3706,7 @@ function renderRecipeManagerList() {
     btn.addEventListener('click', async () => {
       const target = state.recipes.find((x) => x.id === btn.dataset.id);
       if (!target) return;
-      if (!window.confirm(`确定要从菜单里删除「${target.en || target.frame}」吗？`)) return;
+      if (!window.confirm(`删除「${target.en || target.frame}」？`)) return;
       state.recipes = state.recipes.filter((x) => x.id !== btn.dataset.id);
       saveRecipes(state.recipes);
       await deleteCustomAudio(btn.dataset.id);
@@ -3405,7 +3715,7 @@ function renderRecipeManagerList() {
       updateHud();
       renderRecipeManagerList();
       renderStage();
-      showToast('已从私房菜谱移除');
+      showToast('已删除');
     });
   });
 }
@@ -3457,16 +3767,14 @@ function installAccessibleFormAriaSync(form) {
 }
 
 // =========================================================================
-// Event Binding & Boot
+// Events & Instant Synchronous Boot (0ms button responsiveness on mobile!)
 // =========================================================================
 
 function bindEvents() {
-  // Window tabs
   el.windowTabs.forEach((tab) => {
     tab.addEventListener('click', () => switchMode(tab.dataset.mode));
   });
 
-  // Optional Dictation Pad (all 3 windows)
   el.dictationCheckBtn.addEventListener('click', checkDictation);
   el.dictationClearBtn.addEventListener('click', () => {
     clearDictationPad();
@@ -3483,9 +3791,7 @@ function bindEvents() {
     }
   });
 
-  // Speaking console
   el.micBtn.addEventListener('click', startSpeaking);
-
   el.manualPassBtn.addEventListener('click', () => {
     if (state.speakingSession) state.speakingSession.stop();
     completeDish({ method: 'manual' });
@@ -3499,14 +3805,12 @@ function bindEvents() {
     const target = getActiveUtteranceTarget();
     recordAction('playback_self', { chunkId: target?.recipeId, phrase: target?.phrase });
     updateHud();
-    showToast('🔁 正在回放你刚才说的英文！');
   });
 
   el.prevCardBtn.addEventListener('click', () => stepCard(-1));
   el.nextCardBtn.addEventListener('click', () => stepCard(1));
   el.randomCardBtn.addEventListener('click', randomCard);
 
-  // Spacebar shortcut to toggle mic when not typing in form/dialog
   window.addEventListener('keydown', (e) => {
     if (e.code !== 'Space' || e.repeat) return;
     if (el.reportDialog.open || el.recipeDialog.open || el.diaryDialog.open) return;
@@ -3516,7 +3820,6 @@ function bindEvents() {
     startSpeaking();
   });
 
-  // Voice & Speed & SFX controls
   el.voiceSelect.addEventListener('change', () => {
     state.settings.voiceName = el.voiceSelect.value;
     saveSettings(state.settings);
@@ -3540,22 +3843,26 @@ function bindEvents() {
     scheduleServerBackup();
   });
 
-  // Report Dialog
   el.openReportBtn.addEventListener('click', () => {
     recordAction('view_report', {});
     renderReportDialog(getLocalDateKey(), state.settings.praiseStyle || 'random');
     el.reportDialog.showModal();
   });
 
-  // Diary Dialog
   el.openDiaryBtn.addEventListener('click', () => {
     openDiaryForDate(getLocalDateKey());
   });
 
-  el.diaryDateInput.addEventListener('change', () => {
-    if (el.diaryDateInput.value) {
-      loadDiaryIntoEditor(el.diaryDateInput.value);
-    }
+  el.diaryTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      playSoftPop(state.settings.sfxEnabled);
+      switchDiaryView(tab.dataset.diaryView);
+    });
+  });
+
+  el.diaryCancelEditBtn.addEventListener('click', () => {
+    resetDiaryComposer(getLocalDateKey());
+    playSoftPop(state.settings.sfxEnabled);
   });
 
   el.diaryMoodBtns.forEach((btn) => {
@@ -3567,42 +3874,76 @@ function bindEvents() {
   });
 
   el.diaryTextarea.addEventListener('input', updateDiaryCharCount);
+  el.diarySearchInput.addEventListener('input', renderDiaryArchive);
+  el.diaryMoodFilter.addEventListener('change', renderDiaryArchive);
 
   el.diarySaveBtn.addEventListener('click', () => {
     const text = (el.diaryTextarea.value || '').trim();
     const dateKey = el.diaryDateInput.value || getLocalDateKey();
     if (!text) {
-      showToast('先随便写两句心情或英文再保存吧~');
       el.diaryTextarea.focus();
       return;
     }
-    state.diaries[dateKey] = {
-      text,
+
+    const now = Date.now();
+    if (state.diaryEditingId) {
+      const idx = state.diaries.findIndex((d) => d.id === state.diaryEditingId);
+      if (idx !== -1) {
+        const old = state.diaries[idx];
+        const history = Array.isArray(old.history) ? [...old.history] : [];
+        if (old.text !== text || old.mood !== state.diaryMood) {
+          history.unshift({
+            text: old.text,
+            mood: old.mood,
+            savedAt: old.updatedAt || old.createdAt,
+          });
+        }
+        state.diaries[idx] = {
+          ...old,
+          dateKey,
+          mood: state.diaryMood,
+          text,
+          updatedAt: now,
+          history,
+        };
+      }
+      saveDiaries(state.diaries);
+      scheduleServerBackup();
+      playKitchenBell(1, state.settings.sfxEnabled);
+      showToast('已保存新版本（旧版已留档）', { celebrate: true });
+      resetDiaryComposer(getLocalDateKey());
+      switchDiaryView('archive');
+      return;
+    }
+
+    // Append a brand-new archived entry every single time!
+    const daySummary = getDailySummary(dateKey);
+    const entry = {
+      id: `diary-${now}-${Math.random().toString(36).slice(2, 6)}`,
+      dateKey,
+      createdAt: now,
+      updatedAt: now,
       mood: state.diaryMood,
-      updatedAt: Date.now(),
+      text,
+      snapshot: {
+        dishesServed: daySummary.dishesServed,
+        speakAttempts: Math.max(daySummary.speakAttempts, daySummary.dishesServed),
+        streakDays: daySummary.streakDays,
+      },
+      history: [],
     };
+    state.diaries.unshift(entry);
     saveDiaries(state.diaries);
     recordAction('diary_write', { mood: state.diaryMood, chars: text.length });
     scheduleServerBackup();
     updateHud();
-    el.diaryDeleteBtn.hidden = false;
-    renderDiaryArchive();
+    el.diaryArchiveCount.textContent = String(state.diaries.length);
+    resetDiaryComposer(getLocalDateKey());
     playKitchenBell(1, state.settings.sfxEnabled);
-    showToast(`📔 ${dateKey} 的日记已保存！`, { celebrate: true });
+    showToast(`已存档 #${state.diaries.length}`, { celebrate: true });
+    switchDiaryView('archive');
   });
 
-  el.diaryDeleteBtn.addEventListener('click', () => {
-    const dateKey = state.diarySelectedDate;
-    if (!state.diaries[dateKey]) return;
-    if (!window.confirm(`确定删除 ${dateKey} 这篇日记吗？`)) return;
-    delete state.diaries[dateKey];
-    saveDiaries(state.diaries);
-    scheduleServerBackup();
-    loadDiaryIntoEditor(dateKey);
-    showToast('已删除该篇日记');
-  });
-
-  // Recipe Manager Dialog
   el.openRecipeBtn.addEventListener('click', () => {
     el.recipeForm.hidden = true;
     renderRecipeManagerList();
@@ -3637,11 +3978,8 @@ function bindEvents() {
     let newRecipe;
     if (cat === 'template') {
       const frame = el.tplFrame.value.trim();
-      const frameZh = el.tplFrameZh.value.trim() || '自定义万能模板';
-      const lines = el.tplSlots.value
-        .split('\n')
-        .map((l) => l.trim())
-        .filter(Boolean);
+      const frameZh = el.tplFrameZh.value.trim() || '自定义模板';
+      const lines = el.tplSlots.value.split('\n').map((l) => l.trim()).filter(Boolean);
       const slots = lines
         .map((line) => {
           const parts = line.split('|').map((p) => p.trim());
@@ -3657,7 +3995,7 @@ function bindEvents() {
         .filter(Boolean);
 
       if (!slots.length) {
-        showToast('请按「中文 | 配料 | 完整英文句」格式至少写一行哦~');
+        showToast('请按「中文 | 槽位词 | 英文」格式填写');
         return;
       }
 
@@ -3666,8 +4004,8 @@ function bindEvents() {
         category: 'template',
         frame,
         frameZh,
-        grammarTip: existing?.grammarTip || '你的私房万能底料，换配料连说三遍直接焊死！',
-        tags: existing?.tags || ['私房菜'],
+        grammarTip: existing?.grammarTip || '',
+        tags: existing?.tags || ['自定义'],
         slots,
       };
     } else if (cat === 'blindspot') {
@@ -3681,30 +4019,27 @@ function bindEvents() {
         en,
         insight: el.recipeExtra1.value.trim(),
         bonusEn: el.recipeExtra2.value.trim(),
-        bonusZh: el.recipeExtra2.value.trim() ? '延伸表达' : '',
+        bonusZh: el.recipeExtra2.value.trim() ? '延伸' : '',
         dialoguePrompt: existing?.dialoguePrompt || '',
         dialoguePromptZh: existing?.dialoguePromptZh || '',
         keywords: extractKeywords(en),
-        tags: existing?.tags || ['私房菜'],
+        tags: existing?.tags || ['自定义'],
       };
     } else {
       const en = el.recipeEn.value.trim();
-      const alts = el.recipeExtra2.value
-        .split('/')
-        .map((s) => s.trim())
-        .filter(Boolean);
+      const alts = el.recipeExtra2.value.split('/').map((s) => s.trim()).filter(Boolean);
       newRecipe = {
         id,
         category: 'reflex',
-        mood: existing?.mood || '⚡ 私房快反',
+        mood: existing?.mood || '快反',
         speakerName: existing?.speakerName || 'Alex',
         incomingEn: el.recipeExtra1.value.trim() || 'Guess what just happened to me today!',
-        incomingZh: existing?.incomingZh || '（点击上方听朋友抛梗）',
+        incomingZh: existing?.incomingZh || '',
         zhIntent: el.recipeZh.value.trim(),
         en,
         alts,
         keywords: extractKeywords([en, ...alts].join(' ')),
-        tags: existing?.tags || ['私房菜'],
+        tags: existing?.tags || ['自定义'],
       };
     }
 
@@ -3730,20 +4065,19 @@ function bindEvents() {
     updateHud();
     renderRecipeManagerList();
     renderStage();
-    showToast(existing ? '✏️ 菜谱已更新！' : '➕ 新菜谱已加入厨房菜单！', { celebrate: true });
+    showToast('已保存', { celebrate: true });
   });
 
-  // Export / Import / Reset
   el.exportDataBtn.addEventListener('click', () => {
     const json = exportAllDataJson();
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `chunk-kitchen-backup-${getLocalDateKey()}.json`;
+    a.download = `chunk-backup-${getLocalDateKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('💾 已导出全部学习记录与私房菜谱！');
+    showToast('已导出备份');
   });
 
   el.importDataInput.addEventListener('change', async () => {
@@ -3754,39 +4088,39 @@ function bindEvents() {
       importAllDataJson(text);
       state.recipes = loadRecipes();
       state.settings = loadSettings();
+      state.diaries = loadDiaries();
       syncToolbarToggles();
       updateHud();
       renderRecipeManagerList();
       renderStage();
-      showToast('📂 备份已成功导入恢复！', { celebrate: true });
+      showToast('已导入恢复', { celebrate: true });
     } catch {
-      showToast('❌ 导入失败，请确认选择的是正确的 JSON 备份文件');
+      showToast('备份文件格式有误');
     } finally {
       el.importDataInput.value = '';
     }
   });
 
   el.resetDefaultBtn.addEventListener('click', () => {
-    if (!window.confirm('确定恢复初始 18 组美国日常精选菜单吗？（你的每日统计记录会保留）')) return;
+    if (!window.confirm('恢复默认词库？（练习记录与日记会保留）')) return;
     state.recipes = structuredClone(DEFAULT_RECIPES);
     saveRecipes(state.recipes);
     scheduleServerBackup();
     updateHud();
     renderRecipeManagerList();
     renderStage();
-    showToast('🔄 已恢复初始精选菜单');
+    showToast('已恢复默认词库');
   });
 
   installDialogLightDismissFallback();
   installAccessibleFormAriaSync(el.recipeForm);
 }
 
-async function boot() {
-  await tryHydrateFromServerBackup();
+function boot() {
+  // Synchronous instant boot so every button works at 0ms on every mobile browser
   state.recipes = loadRecipes();
   state.settings = loadSettings();
   state.diaries = loadDiaries();
-  state.customAudioIds = await listCustomAudioIds();
 
   initVoices(populateVoiceSelect);
   syncToolbarToggles();
@@ -3797,6 +4131,22 @@ async function boot() {
 
   updateHud();
   renderStage();
+
+  // Non-blocking background hydration for local server & IndexedDB custom audio
+  listCustomAudioIds().then((ids) => {
+    state.customAudioIds = ids;
+    if (ids.size > 0) renderStage();
+  });
+
+  tryHydrateFromServerBackup().then((hydrated) => {
+    if (hydrated) {
+      state.recipes = loadRecipes();
+      state.settings = loadSettings();
+      state.diaries = loadDiaries();
+      updateHud();
+      renderStage();
+    }
+  });
 }
 
 boot();

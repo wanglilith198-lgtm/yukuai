@@ -3,409 +3,408 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ff6b35" />
+    <meta name="theme-color" content="#9EC646" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="口语厨房" />
-    <title>口语预制菜厨房 · Chunk Kitchen</title>
+    <meta name="apple-mobile-web-app-title" content="Chunk" />
+    <title>Chunk · 口语语块</title>
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="stylesheet" href="./styles.css?v=mxlz8iwa" />
+    <link rel="stylesheet" href="./styles.css?v=mxm0pawv" />
   </head>
   <body>
-    <header class="kitchen-header">
+    <header class="app-header">
       <div class="header-inner">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">🍳</div>
-          <div>
-            <p class="brand-title">口语预制菜厨房</p>
-            <p class="brand-sub">不切土豆切大葱 · 美国日常高频语块开口训练</p>
-          </div>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22">
+              <path d="M5 13 A11 11 0 0 0 27 13 Z" fill="#141812" />
+              <path d="M5 25 A11 11 0 0 1 27 25 Z" fill="#FFFFFF" />
+              <circle cx="16" cy="9.5" r="1.8" fill="#9EC646" />
+            </svg>
+          </span>
+          <span class="brand-name">Chunk</span>
+          <span class="hud-stat-pill" aria-label="今日统计">
+            <span>今日 <strong id="hudDishes">0</strong></span>
+            <span class="pill-sep" aria-hidden="true"></span>
+            <span id="hudComboPill"><strong id="hudCombo">x0</strong></span>
+          </span>
         </div>
 
-        <div class="hud-group">
-          <div class="hud-pill" title="今日已出餐道数">
-            <span aria-hidden="true">🍽️</span>
-            <span>今日出餐 <strong id="hudDishes">0</strong></span>
-          </div>
-          <div class="hud-pill" id="hudComboPill" title="当前连击数">
-            <span aria-hidden="true">🔥</span>
-            <span>连击 <strong id="hudCombo">x0</strong></span>
-          </div>
-          <button type="button" class="hud-btn hud-btn-praise" id="openReportBtn">
-            <span aria-hidden="true">🏆</span>
-            <span>领夸夸</span>
-            <span class="praise-dot" id="hudActionDot">0</span>
+        <nav class="header-actions" aria-label="功能导航">
+          <button type="button" class="nav-pill nav-pill-dark" id="openReportBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+            <span>夸夸</span>
+            <span class="nav-count-dot" id="hudActionDot">0</span>
           </button>
-          <button type="button" class="hud-btn hud-btn-diary" id="openDiaryBtn">
-            <span aria-hidden="true">📔</span>
-            <span>写日记</span>
+
+          <button type="button" class="nav-pill" id="openDiaryBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>日记</span>
           </button>
-          <button type="button" class="hud-btn" id="openRecipeBtn">
-            <span aria-hidden="true">📖</span>
-            <span>私房菜谱</span>
+
+          <button type="button" class="nav-pill" id="openRecipeBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+            <span>词库</span>
           </button>
-        </div>
+        </nav>
       </div>
     </header>
 
     <main class="main-wrap">
-      <!-- Voice & Speed Strip -->
-      <section class="voice-strip" aria-label="语音与音效设置">
-        <div class="voice-strip-left">
-          <span class="voice-badge" id="voiceQualityBadge">🎙️ 正在匹配 Edge 自然美音…</span>
-          <label for="voiceSelect" class="visually-hidden">选择朗读声音</label>
-          <select id="voiceSelect" class="voice-select" aria-label="选择美式朗读声音">
-            <option value="auto">自动优选 Edge 自然美音</option>
+      <!-- Segmented Mode Switcher (TODU Flat Pill Style) -->
+      <div class="mode-switcher" role="tablist" aria-label="练习模式">
+        <button type="button" class="mode-tab" role="tab" data-mode="blindspot" aria-selected="true">
+          <span>表达盲区</span>
+          <span class="mode-count" id="tabCountBlindspot">6</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="template" aria-selected="false">
+          <span>万能模板</span>
+          <span class="mode-count" id="tabCountTemplate">5</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-mode="reflex" aria-selected="false">
+          <span>条件反射</span>
+          <span class="mode-count" id="tabCountReflex">7</span>
+        </button>
+      </div>
+
+      <!-- Compact Voice & Audio Controls -->
+      <section class="utility-bar" aria-label="语音设置">
+        <div class="utility-voice-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+          <label for="voiceSelect" class="visually-hidden">选择朗读音色</label>
+          <select id="voiceSelect" class="voice-select" aria-label="选择朗读音色">
+            <option value="auto">默认美音</option>
           </select>
         </div>
-        <div class="voice-strip-right">
-          <button type="button" class="mini-toggle" id="speedToggleBtn" aria-pressed="false">
-            🐢 语速：常速 0.96x
+
+        <div class="utility-right">
+          <button type="button" class="chip-toggle" id="speedToggleBtn" aria-pressed="false" title="切换语速">
+            1.0x
           </button>
-          <button type="button" class="mini-toggle" id="sfxToggleBtn" aria-pressed="true">
-            🔔 出餐音效：开
+          <button type="button" class="icon-circle-btn" id="sfxToggleBtn" aria-pressed="true" aria-label="开关提示音" title="开关提示音">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
           </button>
         </div>
       </section>
 
-      <!-- Three Chunk Windows -->
-      <div class="window-tabs" role="tablist" aria-label="三大语块训练窗口">
-        <button
-          type="button"
-          class="window-tab"
-          role="tab"
-          data-mode="blindspot"
-          aria-selected="true"
-        >
-          <span class="tab-top">
-            <span>💣 排雷窗口 · 表达盲区</span>
-            <span class="tab-count" id="tabCountBlindspot">6道</span>
-          </span>
-          <span class="tab-desc">初中词说出地道情绪，打破中式硬翻</span>
-        </button>
-
-        <button
-          type="button"
-          class="window-tab"
-          role="tab"
-          data-mode="template"
-          aria-selected="false"
-        >
-          <span class="tab-top">
-            <span>🥘 加料流水线 · 万能模板</span>
-            <span class="tab-count" id="tabCountTemplate">5套</span>
-          </span>
-          <span class="tab-desc">焊死万能底料，换个配料连出十句</span>
-        </button>
-
-        <button
-          type="button"
-          class="window-tab"
-          role="tab"
-          data-mode="reflex"
-          aria-selected="false"
-        >
-          <span class="tab-top">
-            <span>⚡ 3秒快反 · 条件反射</span>
-            <span class="tab-count" id="tabCountReflex">7组</span>
-          </span>
-          <span class="tab-desc">老外抛梗立刻接话，不经大脑脱口而出</span>
-        </button>
-      </div>
-
-      <!-- Main Interactive Kitchen Stage -->
+      <!-- Main Flat Stage Card -->
       <section class="stage-card" id="stageCard" data-mode="blindspot" aria-live="polite">
-        <div class="stage-meta">
-          <div class="stage-pill-row" id="stagePillRow"></div>
-          <span class="stage-progress-text" id="stageProgressText">第 1 / 6 道</span>
+        <div class="stage-top-bar">
+          <div class="stage-tags" id="stagePillRow"></div>
+          <span class="stage-index" id="stageProgressText">1 / 6</span>
         </div>
 
-        <!-- Dynamic Stage Content (rendered by app.js per mode) -->
+        <!-- Mode Content -->
         <div id="stageDynamicArea"></div>
 
-        <!-- Optional Dictation Pad (Available on all 3 windows, completely non-mandatory) -->
-        <div class="dictation-box" aria-label="选填顺手听写区">
-          <div class="dictation-header">
-            <div class="dictation-title-group">
-              <span class="dictation-title">✍️ 顺手听写小本子</span>
-              <span class="dictation-opt-tag">选填 · 想写就写，不强制</span>
-            </div>
-            <button type="button" class="mini-toggle" id="dictationReplayBtn">
-              🔊 再听一遍当前句
+        <!-- Inline Optional Dictation Input (Clean, zero-clutter) -->
+        <div class="dictation-bar" aria-label="可选听写">
+          <label for="dictationInput" class="visually-hidden">听写英文</label>
+          <input
+            type="text"
+            id="dictationInput"
+            class="dictation-input"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="听写练习（可选，回车核对）"
+          />
+          <div class="dictation-actions">
+            <button type="button" class="icon-square-btn" id="dictationReplayBtn" aria-label="重听当前句" title="重听">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+            </button>
+            <button type="button" class="icon-square-btn accent" id="dictationCheckBtn" aria-label="核对拼写" title="核对">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </button>
+            <button type="button" class="icon-square-btn" id="dictationClearBtn" aria-label="清空听写" title="清空">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
             </button>
           </div>
-          <div class="dictation-row">
-            <label for="dictationInput" class="visually-hidden">听写英文句子</label>
-            <input
-              type="text"
-              id="dictationInput"
-              class="dictation-input"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              placeholder="边盲听边敲下听到的英文… 按回车核对（不写也可以直接下面开口出餐）"
-            />
-            <button type="button" class="action-chip-btn primary-listen" id="dictationCheckBtn">
-              🔎 核对拼写
-            </button>
-            <button type="button" class="action-chip-btn" id="dictationClearBtn">
-              🧹 清空
-            </button>
-          </div>
-          <div id="dictationResult" class="dictation-result" hidden></div>
         </div>
+        <div id="dictationResult" class="dictation-result" hidden></div>
 
-        <!-- Unified Speaking Console -->
-        <div class="speak-console">
-          <div class="speak-main-row">
-            <button type="button" class="mic-btn" id="micBtn">
-              <span aria-hidden="true" id="micBtnIcon">🎙️</span>
-              <span id="micBtnLabel">点击开口说（说完再点结束）</span>
+        <!-- Speaking Action Dock -->
+        <div class="speak-dock">
+          <div class="speak-btn-row">
+            <button type="button" class="btn-primary-dark mic-btn" id="micBtn">
+              <span id="micBtnIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+              </span>
+              <span id="micBtnLabel">开口说</span>
             </button>
 
-            <button type="button" class="manual-pass-btn" id="manualPassBtn">
-              <span aria-hidden="true">✅</span>
-              <span>我刚大声说完了 · 出餐！</span>
+            <button type="button" class="btn-primary-lime" id="manualPassBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>已说出口</span>
             </button>
 
-            <button type="button" class="secondary-btn" id="playbackSelfBtn" hidden>
-              <span aria-hidden="true">🔁</span>
-              <span>回放我的声音</span>
+            <button type="button" class="btn-soft" id="playbackSelfBtn" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span>回放</span>
             </button>
           </div>
 
-          <div class="wave-and-caption">
+          <div class="wave-wrap" id="waveWrap">
             <div class="wave-bars" id="waveBars" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span><span></span>
             </div>
-            <div class="speak-feedback neutral" id="speakFeedback">
-              先听一遍地道美音，或者直接点橙色大按钮开口说！（也可以按住键盘空格键直接说）
-            </div>
+            <div class="speak-feedback" id="speakFeedback" hidden></div>
           </div>
 
-          <div class="stage-nav-row">
-            <span class="nav-hint">💡 提示：你的每次点听、开口、回放和出餐，后台都会自动记下来放进今日夸夸里！</span>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="secondary-btn" id="prevCardBtn">⬅️ 上一道</button>
-              <button type="button" class="secondary-btn" id="randomCardBtn">🎲 随机抽一道</button>
-              <button type="button" class="secondary-btn" id="nextCardBtn">下一道 ➡️</button>
-            </div>
+          <div class="card-nav">
+            <button type="button" class="icon-circle-btn dark" id="prevCardBtn" aria-label="上一条">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button type="button" class="btn-soft shuffle-btn" id="randomCardBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8" /><line x1="4" y1="20" x2="21" y2="3" /><polyline points="21 16 21 21 16 21" /><line x1="15" y1="15" x2="21" y2="21" /><line x1="4" y1="4" x2="9" y2="9" />
+              </svg>
+              <span>随机</span>
+            </button>
+            <button type="button" class="icon-circle-btn dark" id="nextCardBtn" aria-label="下一条">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Floating Toast & Confetti Layers -->
+    <!-- Toast Layer -->
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
-    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
-    <!-- Modal 1: Daily Activity Report & Praise Machine -->
-    <dialog id="reportDialog" class="dialog-spacious" closedby="any" aria-labelledby="reportDialogTitle">
+    <!-- Modal 1: Praise & Daily Progress Bento Dashboard -->
+    <dialog id="reportDialog" closedby="any" aria-labelledby="reportDialogTitle">
       <div class="dialog-head">
-        <h1 id="reportDialogTitle">🏆 今日厨房战报 &amp; 专属夸夸</h1>
+        <h1 id="reportDialogTitle">夸夸</h1>
         <form method="dialog">
-          <button type="submit" class="dialog-close-btn" aria-label="关闭战报弹窗">✕</button>
+          <button type="submit" class="icon-circle-btn dark" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </form>
       </div>
       <div class="dialog-body" id="reportDialogBody"></div>
     </dialog>
 
-    <!-- Modal 3: Cozy Daily Diary -->
-    <dialog id="diaryDialog" class="dialog-spacious" closedby="any" aria-labelledby="diaryDialogTitle">
+    <!-- Modal 2: Daily Diary (Append-Only Archiving + Traceable Timeline) -->
+    <dialog id="diaryDialog" closedby="any" aria-labelledby="diaryDialogTitle">
       <div class="dialog-head">
-        <h1 id="diaryDialogTitle">📔 每日小日记 · 随手记心情/造句</h1>
+        <h1 id="diaryDialogTitle">日记</h1>
         <form method="dialog">
-          <button type="submit" class="dialog-close-btn" aria-label="关闭日记弹窗">✕</button>
+          <button type="submit" class="icon-circle-btn dark" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </form>
       </div>
       <div class="dialog-body">
-        <div class="diary-meta-row">
-          <label class="diary-date-label">
-            <span>📅 日期</span>
-            <input type="date" id="diaryDateInput" class="diary-date-input" />
-          </label>
-          <div class="mood-strip" role="radiogroup" aria-label="今日心情">
-            <button type="button" class="mood-btn" data-mood="😊 开心" aria-pressed="true">😊 开心</button>
-            <button type="button" class="mood-btn" data-mood="🔥 干劲满" aria-pressed="false">🔥 干劲满</button>
-            <button type="button" class="mood-btn" data-mood="😌 平静" aria-pressed="false">😌 平静</button>
-            <button type="button" class="mood-btn" data-mood="😴 有点累" aria-pressed="false">😴 有点累</button>
-            <button type="button" class="mood-btn" data-mood="🤯 想吐槽" aria-pressed="false">🤯 想吐槽</button>
+        <div class="diary-tab-bar" role="tablist" aria-label="日记视图">
+          <button type="button" class="diary-tab" role="tab" id="diaryTabWrite" data-diary-view="write" aria-selected="true">
+            <span>写一篇</span>
+          </button>
+          <button type="button" class="diary-tab" role="tab" id="diaryTabArchive" data-diary-view="archive" aria-selected="false">
+            <span>往期溯源</span>
+            <span class="mode-count" id="diaryArchiveCount">0</span>
+          </button>
+        </div>
+
+        <!-- View 1: Write / Revise -->
+        <div id="diaryWritePane">
+          <div class="diary-editing-banner" id="diaryEditingBanner" hidden>
+            <span id="diaryEditingLabel">修订存档</span>
+            <button type="button" class="mini-action-btn" id="diaryCancelEditBtn">新建一篇</button>
+          </div>
+
+          <div class="diary-top-row">
+            <input type="date" id="diaryDateInput" class="flat-input diary-date-input" aria-label="选择日期" />
+            <div class="mood-strip" role="radiogroup" aria-label="心情">
+              <button type="button" class="mood-pill" data-mood="开心" aria-pressed="true">开心</button>
+              <button type="button" class="mood-pill" data-mood="专注" aria-pressed="false">专注</button>
+              <button type="button" class="mood-pill" data-mood="平静" aria-pressed="false">平静</button>
+              <button type="button" class="mood-pill" data-mood="疲惫" aria-pressed="false">疲惫</button>
+              <button type="button" class="mood-pill" data-mood="吐槽" aria-pressed="false">吐槽</button>
+            </div>
+          </div>
+
+          <div class="diary-chips-wrap">
+            <div class="diary-chips-row" id="diaryChunkChips"></div>
+          </div>
+
+          <label for="diaryTextarea" class="visually-hidden">日记正文</label>
+          <textarea
+            id="diaryTextarea"
+            class="diary-textarea"
+            rows="7"
+            placeholder="写下此刻的想法，或用刚练过的英文语块造句"
+          ></textarea>
+
+          <div class="diary-footer-bar">
+            <span class="muted-meta" id="diaryCharCount">0 字</span>
+            <div class="btn-group">
+              <button type="button" class="btn-primary-dark" id="diarySaveBtn">存档</button>
+            </div>
           </div>
         </div>
 
-        <div class="diary-inspire-box">
-          <div class="diary-inspire-label">✨ 灵感加料（可选 · 点一下直接塞进日记，中英混写超好玩）：</div>
-          <div class="diary-chips-row" id="diaryChunkChips"></div>
-        </div>
-
-        <label for="diaryTextarea" class="visually-hidden">今日日记内容</label>
-        <textarea
-          id="diaryTextarea"
-          class="diary-textarea"
-          rows="7"
-          placeholder="今天发生了什么有意思的事？或者随手用刚学的英文语块吐槽两句~（纯中文、纯英文、中英夹杂都可以！）"
-        ></textarea>
-
-        <div class="diary-action-bar">
-          <span class="field-hint" id="diaryCharCount">0 字 · 保存在本设备</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="secondary-btn" id="diaryDeleteBtn" hidden>🗑️ 删除这篇</button>
-            <button type="button" class="hud-btn hud-btn-praise" id="diarySaveBtn">💾 保存日记</button>
+        <!-- View 2: Traceable Timeline Archive -->
+        <div id="diaryArchivePane" hidden>
+          <div class="diary-filter-bar">
+            <label for="diarySearchInput" class="visually-hidden">搜索往期日记</label>
+            <input type="search" id="diarySearchInput" class="flat-input diary-search-input" placeholder="搜索关键词或英文语块" />
+            <select id="diaryMoodFilter" class="flat-select diary-mood-filter" aria-label="按心情筛选">
+              <option value="all">全部心情</option>
+              <option value="开心">开心</option>
+              <option value="专注">专注</option>
+              <option value="平静">平静</option>
+              <option value="疲惫">疲惫</option>
+              <option value="吐槽">吐槽</option>
+            </select>
           </div>
-        </div>
 
-        <div class="diary-archive-section">
-          <h2 class="diary-archive-title">📚 往期日记本（点任意一篇查看或修改）</h2>
-          <div class="diary-archive-list" id="diaryArchiveList"></div>
+          <div class="diary-timeline" id="diaryArchiveList"></div>
         </div>
       </div>
     </dialog>
 
-    <!-- Modal 2: Private Recipe Manager + Real Human Audio Upload -->
+    <!-- Modal 3: Chunk Library Manager -->
     <dialog id="recipeDialog" closedby="any" aria-labelledby="recipeDialogTitle">
       <div class="dialog-head">
-        <h1 id="recipeDialogTitle">📖 私房菜谱管理 &amp; 真人原声</h1>
+        <h1 id="recipeDialogTitle">词库管理</h1>
         <form method="dialog">
-          <button type="submit" class="dialog-close-btn" aria-label="关闭菜谱管理弹窗">✕</button>
+          <button type="submit" class="icon-circle-btn dark" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </form>
       </div>
       <div class="dialog-body">
-        <div class="recipe-toolbar">
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="hud-btn" id="toggleAddFormBtn">➕ 添一道新菜谱</button>
-            <select id="recipeFilterSelect" class="voice-select" aria-label="按分类筛选菜谱">
-              <option value="all">全部三类菜谱</option>
-              <option value="blindspot">💣 表达盲区型</option>
-              <option value="template">🥘 万能模板型</option>
-              <option value="reflex">⚡ 条件反射型</option>
-            </select>
-          </div>
-          <span class="field-hint">支持给任意一道菜绑定你自己的真人音频（mp3 / m4a / wav）</span>
+        <div class="lib-toolbar">
+          <button type="button" class="btn-primary-dark" id="toggleAddFormBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>新增</span>
+          </button>
+          <select id="recipeFilterSelect" class="flat-select" aria-label="筛选分类">
+            <option value="all">全部</option>
+            <option value="blindspot">表达盲区</option>
+            <option value="template">万能模板</option>
+            <option value="reflex">条件反射</option>
+          </select>
         </div>
 
-        <!-- Add / Edit Form -->
         <form id="recipeForm" class="recipe-form" hidden novalidate>
           <input type="hidden" id="editRecipeId" value="" />
           <div class="form-field">
-            <label for="recipeCategory">语块类型</label>
-            <select id="recipeCategory" required>
-              <option value="blindspot">💣 表达盲区型（中式直觉排雷）</option>
-              <option value="template">🥘 万能模板型（固定骨架 + 多个配料）</option>
-              <option value="reflex">⚡ 条件反射型（老外抛梗 + 3秒接话）</option>
+            <label for="recipeCategory">分类</label>
+            <select id="recipeCategory" class="flat-select" required>
+              <option value="blindspot">表达盲区</option>
+              <option value="template">万能模板</option>
+              <option value="reflex">条件反射</option>
             </select>
           </div>
 
-          <!-- Fields for Blindspot & Reflex -->
           <div id="simpleRecipeFields">
             <div class="form-field">
-              <label for="recipeZh" id="labelRecipeZh">接地气中文表达 / 场景意图</label>
-              <span class="field-hint" id="hintRecipeZh">比如：这也太下头了吧！</span>
-              <input
-                type="text"
-                id="recipeZh"
-                required
-                data-error="errRecipeZh"
-                placeholder="输入你想说的中文感觉"
-              />
-              <div id="errRecipeZh" class="error-msg">❌ 请先写一句你想表达的中文意思。</div>
+              <label for="recipeZh" id="labelRecipeZh">中文表达</label>
+              <input type="text" id="recipeZh" class="flat-input" required data-error="errRecipeZh" placeholder="如：这也太下头了吧" />
+              <div id="errRecipeZh" class="error-msg">请填写中文表达</div>
             </div>
 
-            <div class="form-field" style="margin-top: 10px;">
-              <label for="recipeEn" id="labelRecipeEn">地道英文语块</label>
-              <span class="field-hint">比如：That's such a turn-off.</span>
-              <input
-                type="text"
-                id="recipeEn"
-                required
-                data-error="errRecipeEn"
-                placeholder="输入对应的地道美语语块"
-              />
-              <div id="errRecipeEn" class="error-msg">❌ 请填写对应的地道英文句子。</div>
+            <div class="form-field">
+              <label for="recipeEn">英文语块</label>
+              <input type="text" id="recipeEn" class="flat-input" required data-error="errRecipeEn" placeholder="如：That's such a turn-off." />
+              <div id="errRecipeEn" class="error-msg">请填写英文语块</div>
             </div>
 
-            <div class="form-field" style="margin-top: 10px;" id="extraFieldWrap1">
-              <label for="recipeExtra1" id="labelExtra1">画面感拆解 / 老外抛梗英文句</label>
-              <input
-                type="text"
-                id="recipeExtra1"
-                placeholder="选填：帮自己秒记住的画面感，或朋友先说的一句英文"
-              />
+            <div class="form-field">
+              <label for="recipeExtra1" id="labelExtra1">画面拆解（可选）</label>
+              <input type="text" id="recipeExtra1" class="flat-input" placeholder="选填" />
             </div>
 
-            <div class="form-field" style="margin-top: 10px;" id="extraFieldWrap2">
-              <label for="recipeExtra2" id="labelExtra2">延伸彩蛋 / 备选接话（用 / 分隔）</label>
-              <input
-                type="text"
-                id="recipeExtra2"
-                placeholder="选填：如 That's a real turn-on. 或 You're kidding! / Get out of here!"
-              />
+            <div class="form-field">
+              <label for="recipeExtra2" id="labelExtra2">延伸表达（可选）</label>
+              <input type="text" id="recipeExtra2" class="flat-input" placeholder="选填，多条用 / 分隔" />
             </div>
           </div>
 
-          <!-- Fields for Template -->
           <div id="templateRecipeFields" hidden>
             <div class="form-field">
-              <label for="tplFrame">万能模板骨架（用 [ ___ ] 表示配料槽）</label>
-              <span class="field-hint">比如：I'm having a hard time [ ___ ].</span>
-              <input
-                type="text"
-                id="tplFrame"
-                data-error="errTplFrame"
-                placeholder="例如：I'm so glad [ ___ ]."
-              />
-              <div id="errTplFrame" class="error-msg">❌ 请填写万能模板骨架。</div>
+              <label for="tplFrame">模板骨架（槽位用 [ ___ ]）</label>
+              <input type="text" id="tplFrame" class="flat-input" data-error="errTplFrame" placeholder="I'm having a hard time [ ___ ]." />
+              <div id="errTplFrame" class="error-msg">请填写模板骨架</div>
             </div>
 
-            <div class="form-field" style="margin-top: 10px;">
-              <label for="tplFrameZh">模板中文含义</label>
-              <input type="text" id="tplFrameZh" placeholder="例如：我太庆幸/太开心…" />
+            <div class="form-field">
+              <label for="tplFrameZh">中文含义</label>
+              <input type="text" id="tplFrameZh" class="flat-input" placeholder="很难搞定…" />
             </div>
 
-            <div class="form-field" style="margin-top: 10px;">
-              <label for="tplSlots">配料清单（每行一条，格式：中文 | 配料 | 完整英文句）</label>
-              <span class="field-hint">每行用竖线 | 隔开，至少填 1 行</span>
-              <textarea
-                id="tplSlots"
-                rows="4"
-                data-error="errTplSlots"
-                placeholder="我太开心你来了 | you came | I'm so glad you came.&#10;幸好我带伞了 | I brought an umbrella | I'm so glad I brought an umbrella."
-              ></textarea>
-              <div id="errTplSlots" class="error-msg">❌ 请至少填写一行配料（中文 | 配料 | 完整英文句）。</div>
+            <div class="form-field">
+              <label for="tplSlots">替换句（每行：中文 | 槽位词 | 完整英文）</label>
+              <textarea id="tplSlots" class="flat-input" rows="4" data-error="errTplSlots" placeholder="最近老睡不着 | falling asleep | I'm having a hard time falling asleep."></textarea>
+              <div id="errTplSlots" class="error-msg">请至少填写一行替换句</div>
             </div>
           </div>
 
           <div class="form-field">
-            <label for="recipeAudioFile">🎵 选填：绑定私人真人原声（mp3 / m4a / wav）</label>
-            <span class="field-hint">上传后这道菜将优先播放你的真人音频，没上传则自动使用 Edge 自然美音</span>
+            <label for="recipeAudioFile">自定义原声（可选）</label>
             <input type="file" id="recipeAudioFile" accept="audio/*" />
           </div>
 
           <div class="form-actions">
-            <button type="button" class="secondary-btn" id="cancelFormBtn">取消</button>
-            <button type="submit" class="hud-btn hud-btn-praise">💾 保存到厨房菜单</button>
+            <button type="button" class="btn-soft" id="cancelFormBtn">取消</button>
+            <button type="submit" class="btn-primary-dark">保存</button>
           </div>
         </form>
 
-        <!-- Existing Recipes List -->
         <div class="recipe-list" id="recipeList"></div>
 
-        <!-- Backup / Export / Reset Footer -->
         <div class="backup-footer">
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="secondary-btn" id="exportDataBtn">💾 导出全部记录与菜谱 (.json)</button>
-            <label class="file-label-btn">
-              📂 导入备份
+          <div class="btn-group">
+            <button type="button" class="btn-soft" id="exportDataBtn">导出备份</button>
+            <label class="btn-soft file-label-btn">
+              <span>导入备份</span>
               <input type="file" id="importDataInput" accept="application/json,.json" />
             </label>
           </div>
-          <button type="button" class="secondary-btn" id="resetDefaultBtn">🔄 重置初始菜单</button>
+          <button type="button" class="btn-soft" id="resetDefaultBtn">恢复默认</button>
         </div>
       </div>
     </dialog>
 
-    <script defer src="./kitchen.js?v=mxlz8iwa"></script>
+    <script defer src="./kitchen.js?v=mxm0pawv"></script>
   </body>
 </html>

@@ -1,11 +1,11 @@
 {
-  "name": "口语预制菜厨房 · Chunk Kitchen",
-  "short_name": "口语厨房",
-  "description": "不切土豆切大葱，日常高频美语语块开口训练与每日夸夸",
+  "name": "Chunk · 口语语块",
+  "short_name": "Chunk",
+  "description": "日常高频美语语块开口训练",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fffaf0",
-  "theme_color": "#ff6b35",
+  "background_color": "#EFF6E4",
+  "theme_color": "#9EC646",
   "icons": [
     {
       "src": "./icon.svg",
